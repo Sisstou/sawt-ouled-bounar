@@ -14,7 +14,12 @@ menuToggle?.addEventListener("click", () => {
 });
 
 mainNav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
+  link.addEventListener("click", () => {
+    setMenuOpen(false);
+    if (window.matchMedia("(max-width: 650px)").matches) {
+      menuToggle?.focus({ preventScroll: true });
+    }
+  });
 });
 
 document.addEventListener("keydown", (event) => {
