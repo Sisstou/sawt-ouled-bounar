@@ -12,21 +12,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="صوت سكان حي أولاد بونار - الرئيسية">
       <span class="brand-mark" aria-hidden="true">ص</span>
       <span><strong>صوت سكان</strong><small>حي أولاد بونار · جيجل</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false">☰</button>
     <nav id="mainNav" aria-label="القائمة الرئيسية">
-      <a href="#issues">الانشغالات</a>
+      <a href="#home">الرئيسية</a>
+      <a href="#issues">مجالات الانشغال</a>
+      <a href="#tracking">متابعة بلاغ</a>
+      <a href="#services">دليل الخدمات</a>
       <a href="#statistics">الإحصائيات</a>
       <a href="#participate">شاركنا</a>
-      <a href="#about">عن المبادرة</a>
     </nav>
   </header>
 
-  <main id="home">
+  <main id="home" tabindex="-1">
     <section class="hero">
       <div class="hero-content">
         <span class="eyebrow">مبادرة مجتمعية · حي أولاد بونار</span>
@@ -79,6 +82,42 @@
       </div>
     </section>
 
+    <section class="section information-section" id="tracking">
+      <div class="section-heading">
+        <div><span class="eyebrow">الشفافية والمتابعة</span><h2>متابعة انشغال</h2><p>ستتمكن من معرفة آخر وضعية لطلبك باستعمال رقم مرجعي، دون كشف بياناتك الشخصية.</p></div>
+        <span class="status-pill">الخدمة قيد الإعداد</span>
+      </div>
+      <div class="empty-state">
+        <span class="empty-state-icon" aria-hidden="true">⌕</span>
+        <div><h3>خدمة المتابعة لم تُفعّل بعد</h3><p>لن نطلب منك إدخال رقم أو بيانات شخصية قبل جاهزية نظام آمن للتحقق من الطلبات.</p></div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="section-heading">
+        <div><span class="eyebrow">معلومات محلية</span><h2>دليل الخدمات والمرافق</h2><p>مساحة مخصصة للتعريف بالخدمات والمرافق التي يحتاجها سكان الحي.</p></div>
+        <span class="status-pill">قيد جمع المعلومات والتحقق</span>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><span aria-hidden="true">🏥</span><h3>الصحة والخدمات الطبية</h3><p>معلومات المرافق الصحية وأوقات الاستقبال بعد التحقق منها.</p></article>
+        <article class="service-card"><span aria-hidden="true">🚌</span><h3>النقل والتنقل</h3><p>معلومات خطوط النقل ونقاط التوقف المعتمدة.</p></article>
+        <article class="service-card"><span aria-hidden="true">🏫</span><h3>التعليم والمرافق</h3><p>المؤسسات التعليمية والمرافق العمومية في المنطقة.</p></article>
+        <article class="service-card"><span aria-hidden="true">🛠️</span><h3>الحرف والخدمات اليومية</h3><p>دليل محلي للخدمات المهنية والتجارية بعد مراجعة بياناتها.</p></article>
+      </div>
+      <p class="muted small">لا يتضمن هذا الإصدار أسماء أو أرقام اتصال غير متحقق منها. ستُنشر بيانات الدليل بعد مراجعتها.</p>
+    </section>
+
+    <section class="section process-section" aria-labelledby="processTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">آلية العمل</span><h2 id="processTitle">كيف ستتم معالجة الانشغالات؟</h2><p>مسار واضح يحافظ على خصوصية السكان ويفصل بين البلاغ الخاص والملخص العام.</p></div>
+      </div>
+      <div class="process-grid">
+        <article class="process-card"><span>01</span><h3>إرسال المشاركة</h3><p>يُرسل السكان وصفاً موجزاً وموقعاً تقريبياً بعد تفعيل الاستقبال الآمن.</p></article>
+        <article class="process-card"><span>02</span><h3>مراجعة إدارية</h3><p>تراجع الإدارة المعلومات وتتحقق منها، وتبقي بيانات التواصل سرية.</p></article>
+        <article class="process-card"><span>03</span><h3>متابعة وملخص عام</h3><p>تُحدّث الحالة، ولا يُنشر إلا ملخص منقح لا يكشف هوية صاحبه.</p></article>
+      </div>
+    </section>
+
     <section class="participation-section" id="participate">
       <div class="participation-copy">
         <span class="eyebrow">مساهمتك مهمة</span>
@@ -118,7 +157,7 @@
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span></footer>
+  <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span><a href="mailto:cityouledbounar@gmail.com">تواصل مع الإدارة</a></footer>
   <script src="app.js"></script>
 </body>
 </html>
