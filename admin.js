@@ -1,0 +1,96 @@
+const demoReports = [
+  {id:"DEMO-001",category:"النظافة والنفايات",summary:"ملاحظة افتراضية حول انتظام رفع النفايات في نقطة عامة.",date:"2026/11/24",status:"new"},
+  {id:"DEMO-002",category:"الطرقات والأرصفة",summary:"مثال توضيحي لطلب معاينة مقطع من الطريق.",date:"2026/11/22",status:"review"},
+  {id:"DEMO-003",category:"الكهرباء والإنارة",summary:"ملخص افتراضي حول إنارة مساحة عمومية.",date:"2026/11/20",status:"progress"},
+  {id:"DEMO-004",category:"مياه الشرب",summary:"مثال غير حقيقي لملاحظة تخص التزود بالمياه.",date:"2026/11/18",status:"done"},
+  {id:"DEMO-005",category:"النقل والمواصلات",summary:"ملاحظة نموذجية حول نقطة توقف للنقل.",date:"2026/11/16",status:"review"},
+  {id:"DEMO-006",category:"الشواطئ والمساحات",summary:"مثال توضيحي بخصوص نظافة مساحة عامة.",date:"2026/11/14",status:"new"},
+  {id:"DEMO-007",category:"الصرف الصحي",summary:"ملخص افتراضي لمعاينة شبكة صرف.",date:"2026/11/12",status:"progress"},
+  {id:"DEMO-008",category:"المدارس والمرافق",summary:"مثال افتراضي لملاحظة حول مرفق عمومي.",date:"2026/11/10",status:"done"}
+];
+const statusInfo = {
+  new:{label:"جديد",className:"status-new"},
+  review:{label:"قيد المراجعة",className:"status-review"},
+  progress:{label:"قيد المعالجة",className:"status-progress"},
+  done:{label:"تمت المعالجة",className:"status-done"}
+};
+const categoryData = [
+  ["النظافة والنفايات",5],["الطرقات والأرصفة",4],["الكهرباء والإنارة",3],
+  ["مياه الشرب",3],["النقل والمواصلات",2],["مجالات أخرى",2]
+];
+const pageTitles = {overview:"نظرة عامة",reports:"إدارة الانشغالات",analytics:"الإحصائيات والتحليل",directory:"دليل الخدمات"};
+const $ = (selector) => document.querySelector(selector);
+
+function countByStatus(status){return demoReports.filter(report=>report.status===status).length;}
+function updateMetrics(){
+  $("#metricTotal").textContent=demoReports.length;
+  $("#metricNew").textContent=countByStatus("new")+countByStatus("review");
+  $("#metricProgress").textContent=countByStatus("progress");
+  $("#metricDone").textContent=countByStatus("done");
+  $("#navPending").textContent=countByStatus("new")+countByStatus("review");
+}
+function statusMarkup(status){
+  const info=statusInfo[status];
+  return '<span class="status-pill '+info.className+'">'+info.label+'</span>';
+}
+function renderSummary(target){
+  const total=demoReports.length;
+  $(target).innerHTML=Object.keys(statusInfo).map(key=>{
+    const count=countByStatus(key);
+    const percent=total?Math.round(count/total*100):0;
+    return '<div class="summary-row"><span>'+statusInfo[key].label+'</span><div class="track"><span style="width:'+percent+'%"></span></div><strong>'+count+'</strong></div>';
+  }).join("");
+}
+function renderRecent(){
+  $("#recentReports").innerHTML=demoReports.slice(0,4).map(report=>
+    '<div class="recent-item"><div><b>'+report.category+'</b><p>'+report.id+' · '+report.summary+'</p></div><div class="recent-meta">'+statusMarkup(report.status)+'</div></div>'
+  ).join("");
+}
+function renderRows(){
+  const query=$("#reportSearch").value.trim().toLowerCase();
+  const status=$("#statusFilter").value;
+  const rows=demoReports.filter(report=>
+    (status==="all"||report.status===status)&&
+    (report.id.toLowerCase().includes(query)||report.category.toLowerCase().includes(query))
+  );
+  $("#reportRows").innerHTML=rows.map(report=>
+    '<tr><td><b>'+report.id+'</b></td><td>'+report.category+'</td><td>'+report.summary+'</td><td>'+report.date+'</td><td>'+statusMarkup(report.status)+'</td><td><button class="row-action" data-cycle="'+report.id+'">تغيير الحالة</button></td></tr>'
+  ).join("");
+  $("#emptyMessage").hidden=rows.length!==0;
+}
+function renderCategories(){
+  const max=Math.max(...categoryData.map(item=>item[1]));
+  $("#categoryBars").innerHTML=categoryData.map(([name,count])=>
+    '<div class="bar-row"><span>'+name+'</span><div class="bar-track"><span style="width:'+(count/max*100)+'%"></span></div><strong>'+count+'</strong></div>'
+  ).join("");
+}
+function renderAll(){
+  updateMetrics();renderSummary("#statusSummary");renderSummary("#analyticsStatus");renderRecent();renderRows();renderCategories();
+}
+function showView(view){
+  document.querySelectorAll(".view").forEach(section=>section.classList.toggle("active",section.id==="view-"+view));
+  document.querySelectorAll(".nav-item").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+  $("#pageTitle").textContent=pageTitles[view]||pageTitles.overview;
+  $("#sidebar").classList.remove("open");
+  $("#mobileMenu").setAttribute("aria-expanded","false");
+}
+document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+document.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.open)));
+$("#reportSearch").addEventListener("input",renderRows);
+$("#statusFilter").addEventListener("change",renderRows);
+$("#reportRows").addEventListener("click",event=>{
+  const button=event.target.closest("[data-cycle]");
+  if(!button)return;
+  const report=demoReports.find(item=>item.id===button.dataset.cycle);
+  if(!report)return;
+  const order=["new","review","progress","done"];
+  report.status=order[(order.indexOf(report.status)+1)%order.length];
+  renderAll();
+});
+$("#mobileMenu").addEventListener("click",()=>{
+  const open=!$("#sidebar").classList.contains("open");
+  $("#sidebar").classList.toggle("open",open);
+  $("#mobileMenu").setAttribute("aria-expanded",String(open));
+});
+$("#todayLabel").textContent=new Intl.DateTimeFormat("ar-DZ",{dateStyle:"medium"}).format(new Date());
+renderAll();
