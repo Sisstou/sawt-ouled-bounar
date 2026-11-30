@@ -3,3 +3,10 @@
 @media(max-width:760px){.admin-shell{display:block}.sidebar{position:fixed;z-index:30;top:38px;right:0;bottom:0;width:260px;min-height:0;transform:translateX(105%);visibility:hidden;transition:transform .2s;box-shadow:-12px 0 30px #0002}.sidebar.open{transform:translateX(0);visibility:visible}.topbar{height:80px;padding:0 17px;justify-content:flex-start}.mobile-menu{display:block;flex:0 0 42px}.topbar-meta{margin-right:auto;font-size:9px}.date-label{display:none}.topbar h1{font-size:18px}.content-wrap{padding:20px 15px}.dashboard-grid,.analytics-grid{grid-template-columns:1fr}.workflow{flex-wrap:wrap}.workflow>div{min-width:38%}.workflow>i{display:none}.welcome-row{align-items:flex-start}.metric-card{padding:13px}.metric-card strong{font-size:22px}.panel{padding:16px}.toolbar{align-items:stretch;flex-direction:column}.search-box{max-width:none}.filter-label{justify-content:space-between}.filter-label select{flex:1}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-banner{font-size:9px;gap:7px}}
 @media(max-width:390px){.metric-grid{gap:8px}.metric-card{grid-template-columns:30px 1fr;padding:11px 9px}.metric-icon{width:29px;height:29px}.metric-label{font-size:9px}.directory-grid{grid-template-columns:1fr}.welcome-row h2{font-size:17px}.sample-tag{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Accessibility refinements */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.nav-item[aria-current="page"]{box-shadow:inset -3px 0 0 var(--gold)}
+.nav-item,.text-button,.row-action,.mobile-menu{min-height:44px}
+.row-action{padding:8px 12px}
+@media(max-width:760px){.sidebar{overflow-y:auto;overscroll-behavior:contain}}
+@media(prefers-contrast:more){:focus-visible{outline:3px solid currentColor;outline-offset:3px}.status-pill{border:1px solid currentColor}}
