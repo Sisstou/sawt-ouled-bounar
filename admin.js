@@ -61,7 +61,7 @@ function renderRows(){
     (report.id.toLowerCase().includes(query)||report.category.toLowerCase().includes(query))
   );
   $("#reportRows").innerHTML=rows.map(report=>
-    '<tr><td><b>'+escapeHTML(report.id)+'</b></td><td>'+escapeHTML(report.category)+'</td><td>'+escapeHTML(report.summary)+'</td><td>'+escapeHTML(report.date)+'</td><td>'+statusMarkup(report.status)+'</td><td><button class="row-action" data-cycle="'+escapeHTML(report.id)+'">تغيير الحالة</button></td></tr>'
+    '<tr><td><b>'+escapeHTML(report.id)+'</b></td><td>'+escapeHTML(report.category)+'</td><td>'+escapeHTML(report.summary)+'</td><td>'+escapeHTML(report.date)+'</td><td>'+statusMarkup(report.status)+'</td><td><button type="button" class="row-action" data-cycle="'+escapeHTML(report.id)+'">تغيير الحالة</button></td></tr>'
   ).join("");
   $("#emptyMessage").hidden=rows.length!==0;
 }
@@ -72,8 +72,11 @@ function renderCategories(){
     '<div class="bar-row"><span>'+escapeHTML(name)+'</span><div class="bar-track"><span style="width:'+(count/max*100)+'%"></span></div><strong>'+count+'</strong></div>'
   ).join("");
 }
-function renderAll(){
-  updateMetrics();renderSummary("#statusSummary");renderSummary("#analyticsStatus");renderRecent();renderRows();renderCategories();
+function renderAll(){updateMetrics();renderSummary("#statusSummary");renderSummary("#analyticsStatus");renderRecent();renderRows();renderCategories();}
+function setSidebarOpen(isOpen){
+  $("#sidebar").classList.toggle("open",isOpen);
+  $("#mobileMenu").setAttribute("aria-expanded",String(isOpen));
+  $("#mobileMenu").setAttribute("aria-label",isOpen?"إغلاق قائمة الإدارة":"فتح قائمة الإدارة");
 }
 function showView(view){
   document.querySelectorAll(".view").forEach(section=>section.classList.toggle("active",section.id==="view-"+view));
@@ -84,8 +87,7 @@ function showView(view){
     else button.removeAttribute("aria-current");
   });
   $("#pageTitle").textContent=pageTitles[view]||pageTitles.overview;
-  $("#sidebar").classList.remove("open");
-  $("#mobileMenu").setAttribute("aria-expanded","false");
+  setSidebarOpen(false);
   if(window.matchMedia("(max-width: 760px)").matches) $("#mobileMenu").focus();
 }
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
@@ -101,18 +103,18 @@ $("#reportRows").addEventListener("click",event=>{
   report.status=order[(order.indexOf(report.status)+1)%order.length];
   renderAll();
   $("#actionAnnouncement").textContent="تم تحديث الحالة التجريبية للسجل "+report.id+" إلى "+statusInfo[report.status].label+". التغيير محلي وغير محفوظ.";
-  $("#reportRows [data-cycle=\""+report.id+"\"]")?.focus();
+  const updatedButton=Array.from($("#reportRows").querySelectorAll("[data-cycle]")).find(item=>item.dataset.cycle===report.id);
+  if(updatedButton) updatedButton.focus();
+  else $("#statusFilter").focus();
 });
 $("#mobileMenu").addEventListener("click",()=>{
   const open=!$("#sidebar").classList.contains("open");
-  $("#sidebar").classList.toggle("open",open);
-  $("#mobileMenu").setAttribute("aria-expanded",String(open));
+  setSidebarOpen(open);
   if(open) $("#sidebar .nav-item")?.focus();
 });
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape" && $("#sidebar").classList.contains("open")){
-    $("#sidebar").classList.remove("open");
-    $("#mobileMenu").setAttribute("aria-expanded","false");
+    setSidebarOpen(false);
     $("#mobileMenu").focus();
   }
 });
