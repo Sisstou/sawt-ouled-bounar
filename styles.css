@@ -61,3 +61,18 @@ footer{font-size:12px}
   :root{--muted:#344b43;--line:#9eafa4}
   .status-pill{border:1px solid currentColor}
 }
+
+
+/* قسم أخبار الحي والاستبيان */
+.news-section{background:#fff}
+.news-empty{display:flex;align-items:center;gap:18px;padding:25px;border:1px dashed #c9d7ce;border-radius:16px;background:#f8faf7}
+.news-empty-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:var(--mint);font-size:27px}
+.news-empty h3{margin:0 0 5px;font-size:17px}
+.news-empty p{margin:0;color:var(--muted);font-size:14px}
+.survey-form select,.survey-form textarea{background:#f7f9f6;color:#344b43}
+.survey-form .form-footnote{line-height:1.8}
+@media(max-width:650px){
+  .news-empty{align-items:flex-start;padding:18px;gap:13px}
+  .news-empty h3{font-size:16px}
+  .news-empty p{font-size:13px}
+}
