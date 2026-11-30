@@ -77,6 +77,20 @@
       <p class="muted small">لن نعرض أرقاماً تقديرية على أنها بيانات حقيقية. ستظهر الإحصائيات بعد تشغيل التسجيل الآمن.</p>
     </section>
 
+    <section class="section survey-results-section" id="survey-results" aria-labelledby="surveyResultsTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">رأي السكان</span><h2 id="surveyResultsTitle">نتائج استبيان الأولويات</h2><p>ملخصات مجمعة فقط، دون أسماء أو إجابات فردية.</p></div>
+        <span class="status-pill" id="surveyResultsStatus">غير متصل</span>
+      </div>
+      <div id="surveyResultsContent" class="survey-results-content" aria-live="polite">
+        <div class="empty-state">
+          <span class="empty-state-icon" aria-hidden="true">▥</span>
+          <div><h3>لا توجد نتائج منشورة بعد</h3><p>سيظهر هذا القسم بعد إنشاء الاستبيان وربط مصدر إحصائي آمن واعتماد النتائج.</p></div>
+        </div>
+      </div>
+      <p class="muted small">تُخفى الفئات التي يقل عدد إجاباتها عن 3. لا تُعرض الإجابات النصية الحرة أو جدول الردود.</p>
+    </section>
+
     <section class="section" id="issues">
       <div class="section-heading">
         <div><span class="eyebrow">ما الذي يحتاج إلى تحسين؟</span><h2>مجالات الانشغال في الحي</h2><p>اختر المجال للاطلاع على وصفه، ثم أرسل ملاحظتك عند تفعيل استقبال المشاركات.</p></div>
@@ -176,5 +190,6 @@
   <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span><a href="mailto:cityouledbounar@gmail.com">تواصل مع الإدارة</a></footer>
   <script src="app.js"></script>
   <script src="news.js"></script>
+  <script src="survey-results.js"></script>
 </body>
 </html>
