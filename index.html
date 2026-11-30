@@ -54,9 +54,11 @@
         <div><span class="eyebrow">مستجدات محلية</span><h2 id="newsTitle">أخبار وإعلانات الحي</h2><p>مساحة لنشر الأخبار والتنبيهات والمبادرات المتعلقة بحي أولاد بونار.</p></div>
         <span class="status-pill">قسم الأخبار</span>
       </div>
-      <div class="news-empty">
-        <span class="news-empty-icon" aria-hidden="true">📰</span>
-        <div><h3>لا توجد أخبار منشورة حالياً</h3><p>ستظهر هنا الأخبار والإعلانات بعد مراجعتها واعتمادها من إدارة المبادرة.</p></div>
+      <div id="newsList" class="news-list" aria-live="polite">
+        <div class="news-empty">
+          <span class="news-empty-icon" aria-hidden="true">📰</span>
+          <div><h3>جارٍ تحميل أخبار الحي</h3><p>تُعرض هنا الأخبار التي راجعتها إدارة المبادرة واعتمدتها للنشر.</p></div>
+        </div>
       </div>
       <p class="muted small">لإرسال خبر أو إعلان للنشر، تواصل مع إدارة المبادرة. لا تُرسل معلومات شخصية أو بيانات حساسة في الأخبار العامة.</p>
     </section>
@@ -173,5 +175,6 @@
 
   <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span><a href="mailto:cityouledbounar@gmail.com">تواصل مع الإدارة</a></footer>
   <script src="app.js"></script>
+  <script src="news.js"></script>
 </body>
 </html>
