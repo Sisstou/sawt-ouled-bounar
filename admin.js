@@ -23,6 +23,10 @@ function getCategoryData(){
 }
 const pageTitles = {overview:"نظرة عامة",reports:"إدارة الانشغالات",analytics:"الإحصائيات والتحليل",directory:"دليل الخدمات"};
 const $ = (selector) => document.querySelector(selector);
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g, character => {
+  const entities = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+  return entities[character];
+});
 
 function countByStatus(status){return demoReports.filter(report=>report.status===status).length;}
 function updateMetrics(){
@@ -46,7 +50,7 @@ function renderSummary(target){
 }
 function renderRecent(){
   $("#recentReports").innerHTML=demoReports.slice(0,4).map(report=>
-    '<div class="recent-item"><div><b>'+report.category+'</b><p>'+report.id+' · '+report.summary+'</p></div><div class="recent-meta">'+statusMarkup(report.status)+'</div></div>'
+    '<div class="recent-item"><div><b>'+escapeHTML(report.category)+'</b><p>'+escapeHTML(report.id)+' · '+escapeHTML(report.summary)+'</p></div><div class="recent-meta">'+statusMarkup(report.status)+'</div></div>'
   ).join("");
 }
 function renderRows(){
@@ -57,7 +61,7 @@ function renderRows(){
     (report.id.toLowerCase().includes(query)||report.category.toLowerCase().includes(query))
   );
   $("#reportRows").innerHTML=rows.map(report=>
-    '<tr><td><b>'+report.id+'</b></td><td>'+report.category+'</td><td>'+report.summary+'</td><td>'+report.date+'</td><td>'+statusMarkup(report.status)+'</td><td><button class="row-action" data-cycle="'+report.id+'">تغيير الحالة</button></td></tr>'
+    '<tr><td><b>'+escapeHTML(report.id)+'</b></td><td>'+escapeHTML(report.category)+'</td><td>'+escapeHTML(report.summary)+'</td><td>'+escapeHTML(report.date)+'</td><td>'+statusMarkup(report.status)+'</td><td><button class="row-action" data-cycle="'+escapeHTML(report.id)+'">تغيير الحالة</button></td></tr>'
   ).join("");
   $("#emptyMessage").hidden=rows.length!==0;
 }
@@ -65,7 +69,7 @@ function renderCategories(){
   const categoryData=getCategoryData();
   const max=Math.max(1,...categoryData.map(item=>item[1]));
   $("#categoryBars").innerHTML=categoryData.map(([name,count])=>
-    '<div class="bar-row"><span>'+name+'</span><div class="bar-track"><span style="width:'+(count/max*100)+'%"></span></div><strong>'+count+'</strong></div>'
+    '<div class="bar-row"><span>'+escapeHTML(name)+'</span><div class="bar-track"><span style="width:'+(count/max*100)+'%"></span></div><strong>'+count+'</strong></div>'
   ).join("");
 }
 function renderAll(){
@@ -73,10 +77,16 @@ function renderAll(){
 }
 function showView(view){
   document.querySelectorAll(".view").forEach(section=>section.classList.toggle("active",section.id==="view-"+view));
-  document.querySelectorAll(".nav-item").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+  document.querySelectorAll(".nav-item").forEach(button=>{
+    const selected=button.dataset.view===view;
+    button.classList.toggle("active",selected);
+    if(selected) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
   $("#pageTitle").textContent=pageTitles[view]||pageTitles.overview;
   $("#sidebar").classList.remove("open");
   $("#mobileMenu").setAttribute("aria-expanded","false");
+  if(window.matchMedia("(max-width: 760px)").matches) $("#mobileMenu").focus();
 }
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 document.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.open)));
@@ -90,6 +100,8 @@ $("#reportRows").addEventListener("click",event=>{
   const order=["new","review","progress","done"];
   report.status=order[(order.indexOf(report.status)+1)%order.length];
   renderAll();
+  $("#actionAnnouncement").textContent="تم تحديث الحالة التجريبية للسجل "+report.id+" إلى "+statusInfo[report.status].label+". التغيير محلي وغير محفوظ.";
+  $("#reportRows [data-cycle=\""+report.id+"\"]")?.focus();
 });
 $("#mobileMenu").addEventListener("click",()=>{
   const open=!$("#sidebar").classList.contains("open");
