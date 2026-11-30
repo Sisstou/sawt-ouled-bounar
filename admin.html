@@ -19,7 +19,7 @@
       <a class="brand" href="index.html"><span class="brand-mark">ص</span><span><b>صوت سكان</b><small>حي أولاد بونار · الإدارة</small></span></a>
       <div class="side-label">مساحة العمل</div>
       <nav class="side-nav" aria-label="قائمة لوحة الإدارة">
-        <button class="nav-item active" data-view="overview"><span>▦</span> نظرة عامة</button>
+        <button class="nav-item active" data-view="overview" aria-current="page"><span>▦</span> نظرة عامة</button>
         <button class="nav-item" data-view="reports"><span>▤</span> الانشغالات <i id="navPending">0</i></button>
         <button class="nav-item" data-view="analytics"><span>▥</span> الإحصائيات</button>
         <button class="nav-item" data-view="directory"><span>⌖</span> دليل الخدمات</button>
@@ -72,7 +72,8 @@
                 <select id="statusFilter"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="review">قيد المراجعة</option><option value="progress">قيد المعالجة</option><option value="done">تمت المعالجة</option></select>
               </label>
             </div>
-            <div class="table-wrap"><table><thead><tr><th>المرجع التجريبي</th><th>المجال</th><th>ملخص منقح</th><th>تاريخ افتراضي</th><th>الحالة</th><th>إجراء المعاينة</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+            <div class="table-wrap"><table><caption class="sr-only">قائمة الانشغالات الافتراضية وحالاتها وإجراءات المعاينة</caption><thead><tr><th scope="col">المرجع التجريبي</th><th scope="col">المجال</th><th scope="col">ملخص منقح</th><th scope="col">تاريخ افتراضي</th><th scope="col">الحالة</th><th scope="col">إجراء المعاينة</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+            <p class="sr-only" id="actionAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
             <p class="table-note">أي تغيير للحالة هنا يبقى في ذاكرة الصفحة فقط، ولا يُحفظ ولا يُرسل إلى خادم.</p>
             <div class="empty-message" id="emptyMessage" hidden>لا توجد نتائج مطابقة للبحث.</div>
           </section>
