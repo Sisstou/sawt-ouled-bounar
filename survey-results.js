@@ -22,6 +22,11 @@
     contentNode.replaceChildren(wrapper);
   };
 
+  const isISODate = (value) =>
+    typeof value === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    !Number.isNaN(Date.parse(value));
+
   fetch("survey-results.json", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error("Survey results unavailable");
@@ -29,41 +34,52 @@
     })
     .then((data) => {
       if (!data || data.status !== "published" ||
-          !Number.isInteger(data.responseCount) || data.responseCount < 3 ||
+          !Number.isSafeInteger(data.responseCount) || data.responseCount < 3 ||
           !Array.isArray(data.categories)) {
         showEmpty("سيظهر هذا القسم بعد اعتماد نتائج مجمعة من مصدر آمن.");
         return;
       }
 
-      const visible = data.categories.filter((item) =>
-        item && typeof item.label === "string" &&
-        Number.isInteger(item.count) && item.count >= 3 &&
-        item.count <= data.responseCount
-      );
-      if (!visible.length) {
-        showEmpty("لا توجد فئات مستوفية لحد النشر الأدنى حالياً.");
+      const seenLabels = new Set();
+      const validCategories = data.categories.filter((item) => {
+        if (!item || typeof item.label !== "string" || !item.label.trim() ||
+            !Number.isSafeInteger(item.count) || item.count < 3 ||
+            item.count > data.responseCount || seenLabels.has(item.label.trim())) {
+          return false;
+        }
+        seenLabels.add(item.label.trim());
+        return true;
+      });
+
+      const totalCategoryCount = validCategories.reduce((sum, item) => sum + item.count, 0);
+      if (!validCategories.length || totalCategoryCount > data.responseCount) {
+        showEmpty("تعذر اعتماد الملخص: راجع الأعداد وتأكد أنها لسؤال اختيار واحد.");
         return;
       }
+
+      const period = data.period;
+      const hasValidPeriod = period && isISODate(period.from) &&
+        isISODate(period.to) && period.from <= period.to;
 
       statusNode.textContent = "نتائج مجمعة";
       const fragment = document.createDocumentFragment();
       const meta = document.createElement("p");
       meta.className = "survey-results-meta";
       meta.textContent = "عدد الردود: " + formatNumber(data.responseCount);
-      if (data.period && data.period.from && data.period.to) {
-        meta.textContent += " · الفترة: " + data.period.from + " — " + data.period.to;
+      if (hasValidPeriod) {
+        meta.textContent += " · الفترة: " + period.from + " — " + period.to;
       }
       fragment.append(meta);
 
       const grid = document.createElement("div");
       grid.className = "survey-results-grid";
-      visible.forEach((item) => {
+      validCategories.forEach((item) => {
         const card = document.createElement("article");
         card.className = "survey-result-card";
         const head = document.createElement("div");
         head.className = "survey-result-head";
         const label = document.createElement("span");
-        label.textContent = item.label;
+        label.textContent = item.label.trim();
         const value = document.createElement("strong");
         const percent = Math.round((item.count / data.responseCount) * 100);
         value.textContent = formatNumber(percent) + "٪";
@@ -71,7 +87,7 @@
         const track = document.createElement("div");
         track.className = "survey-result-track";
         track.setAttribute("role", "img");
-        track.setAttribute("aria-label", item.label + ": " + formatNumber(percent) + " بالمئة");
+        track.setAttribute("aria-label", item.label.trim() + ": " + formatNumber(percent) + " بالمئة");
         const fill = document.createElement("div");
         fill.className = "survey-result-fill";
         fill.style.width = percent + "%";
