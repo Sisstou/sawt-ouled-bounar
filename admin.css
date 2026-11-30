@@ -10,3 +10,57 @@
 .row-action{padding:8px 12px}
 @media(max-width:760px){.sidebar{overflow-y:auto;overscroll-behavior:contain}}
 @media(prefers-contrast:more){:focus-visible{outline:3px solid currentColor;outline-offset:3px}.status-pill{border:1px solid currentColor}}
+
+
+/* تحسين القراءة والتباين في لوحة الإدارة */
+:root{--muted:#4f625a;--line:#d5dfd8}
+body{font-size:15px}
+.demo-banner{font-size:13px;color:#624817}
+.brand small{font-size:12px;color:#d5e2db}
+.side-label{font-size:12px;color:#c5d7ce}
+.nav-item{font-size:14px}
+.nav-item i{font-size:11px}
+.admin-profile small{font-size:12px;color:#d0ded7}
+.back-link{font-size:13px}
+.eyebrow{font-size:12px;color:#79551f}
+.topbar-meta{font-size:13px}
+.welcome-row h2{font-size:21px}
+.welcome-row p,.panel-heading p{font-size:13px;color:#4f625a}
+.sample-tag{font-size:12px;color:#684b1d}
+.metric-label{font-size:13px;color:#4f625a}
+.metric-card small{font-size:11px;color:#52645d}
+.panel-heading h3{font-size:16px}
+.text-button{font-size:13px}
+.recent-item b{font-size:13px}
+.recent-item p{font-size:12px;color:#4f625a}
+.status-pill{font-size:11px;font-weight:600}
+.summary-row{font-size:12px}
+.summary-row strong{font-size:13px}
+.privacy-hint b{font-size:13px}
+.privacy-hint p{font-size:12px;color:#4f625a}
+.workflow b{font-size:13px}
+.workflow small{font-size:11px;color:#4f625a}
+.search-box input,.filter-label,.filter-label select{font-size:13px}
+th{font-size:12px;color:#43574f}
+td,td b{font-size:12px}
+.row-action{font-size:12px}
+.table-note,.empty-message{font-size:12px;color:#4f625a}
+.bar-row{font-size:12px}
+.directory-card h3{font-size:15px}
+.directory-card p{font-size:12px;color:#4f625a}
+.directory-card small{font-size:11px;color:#684b1d}
+.admin-footer{font-size:11px;color:#52645d}
+@media(max-width:760px){
+  .demo-banner{font-size:11px}
+  .topbar-meta{font-size:11px}
+  .topbar h1{font-size:19px}
+}
+@media(max-width:390px){
+  .metric-label{font-size:11px}
+  .sample-tag{font-size:10px}
+  .directory-card p{font-size:12px}
+}
+@media(prefers-contrast:more){
+  :root{--muted:#344b43;--line:#9eafa4}
+  .status-pill,.sample-tag{border:1px solid currentColor}
+}
