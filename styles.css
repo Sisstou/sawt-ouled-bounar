@@ -85,3 +85,15 @@ footer{font-size:12px}
 .news-meta{font-size:12px;color:#79551f;font-weight:700;margin:0}
 .news-empty{grid-column:1/-1}
 @media(max-width:650px){.news-list{grid-template-columns:1fr}.news-card{padding:18px}}
+
+
+/* Aggregate survey results: privacy-first empty and published states */
+.survey-results-section{background:#f4f6f1}
+.survey-results-content{min-height:130px}
+.survey-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.survey-result-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.survey-result-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.survey-result-track{height:9px;margin-top:12px;border-radius:99px;background:#e8eee8;overflow:hidden}
+.survey-result-fill{height:100%;border-radius:99px;background:var(--green-2)}
+.survey-results-meta{margin:0 0 15px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.survey-results-grid{grid-template-columns:1fr}}
