@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <meta name="robots" content="noindex,nofollow">
+  <title>لوحة الإدارة التجريبية | صوت سكان حي أولاد بونار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <a class="skip-link" href="#dashboardMain">تجاوز إلى لوحة المعلومات</a>
+  <div class="demo-banner"><span>نسخة تجريبية ببيانات افتراضية فقط</span><strong>لا يوجد تسجيل دخول أو اتصال بقاعدة بيانات</strong></div>
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">ص</span><span><b>صوت سكان</b><small>حي أولاد بونار · الإدارة</small></span></a>
+      <div class="side-label">مساحة العمل</div>
+      <nav class="side-nav" aria-label="قائمة لوحة الإدارة">
+        <button class="nav-item active" data-view="overview"><span>▦</span> نظرة عامة</button>
+        <button class="nav-item" data-view="reports"><span>▤</span> الانشغالات <i id="navPending">0</i></button>
+        <button class="nav-item" data-view="analytics"><span>▥</span> الإحصائيات</button>
+        <button class="nav-item" data-view="directory"><span>⌖</span> دليل الخدمات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-profile"><span class="profile-avatar">م</span><span><b>مساحة الإدارة</b><small>عرض توضيحي فقط</small></span></div>
+        <a class="back-link" href="index.html">← العودة إلى الموقع العام</a>
+      </div>
+    </aside>
+
+    <main class="main-area" id="dashboardMain" tabindex="-1">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="فتح قائمة الإدارة" aria-expanded="false">☰</button>
+        <div><span class="eyebrow">منصة صوت سكان حي أولاد بونار</span><h1 id="pageTitle">نظرة عامة</h1></div>
+        <div class="topbar-meta"><span class="demo-dot"></span> بيانات تجريبية <span class="date-label" id="todayLabel"></span></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row"><div><h2>ملخص النشاط</h2><p>لوحة معاينة لمسار الإدارة والإحصائيات قبل ربط أي خدمة خلفية.</p></div><span class="sample-tag">عينة توضيحية</span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><span class="metric-icon">▤</span><span class="metric-label">إجمالي الانشغالات</span><strong id="metricTotal">—</strong><small>سجلات افتراضية</small></article>
+            <article class="metric-card"><span class="metric-icon amber">◷</span><span class="metric-label">تحتاج إلى مراجعة</span><strong id="metricNew">—</strong><small>ضمن بيانات العرض</small></article>
+            <article class="metric-card"><span class="metric-icon blue">↗</span><span class="metric-label">قيد المعالجة</span><strong id="metricProgress">—</strong><small>ضمن بيانات العرض</small></article>
+            <article class="metric-card"><span class="metric-icon green">✓</span><span class="metric-label">تمت معالجتها</span><strong id="metricDone">—</strong><small>ضمن بيانات العرض</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel priority-panel">
+              <div class="panel-heading"><div><h3>آخر الانشغالات التجريبية</h3><p>ملخصات منقحة دون أسماء أو أرقام اتصال</p></div><button class="text-button" data-open="reports">عرض الكل ←</button></div>
+              <div id="recentReports" class="recent-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h3>التوزيع حسب الحالة</h3><p>توضيح بصري للبيانات الافتراضية</p></div></div>
+              <div id="statusSummary" class="status-summary"></div>
+              <div class="privacy-hint"><b>مبدأ الخصوصية</b><p>الإحصائيات العامة يجب أن تكون مجمعة، مع إخفاء أي فئة يقل عددها عن 3.</p></div>
+            </section>
+          </div>
+          <section class="panel workflow-panel">
+            <div class="panel-heading"><div><h3>مسار معالجة الانشغال</h3><p>نموذج تشغيلي مقترح — لا ينفذ إجراءات حقيقية</p></div></div>
+            <div class="workflow"><div><span>1</span><b>استلام</b><small>تسجيل آمن بعد التفعيل</small></div><i>←</i><div><span>2</span><b>مراجعة</b><small>التحقق والتنقيح</small></div><i>←</i><div><span>3</span><b>إحالة ومتابعة</b><small>تحديث الحالة داخلياً</small></div><i>←</i><div><span>4</span><b>ملخص عام</b><small>نشر بيانات مجمعة فقط</small></div></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="welcome-row"><div><h2>إدارة الانشغالات</h2><p>استعراض سجلات تجريبية وتغيير حالتها محلياً للمعاينة.</p></div><span class="sample-tag">لا توجد بلاغات حقيقية</span></div>
+          <section class="panel">
+            <div class="toolbar">
+              <label class="search-box"><span>⌕</span><input id="reportSearch" type="search" placeholder="ابحث بالرقم أو المجال..." aria-label="ابحث في الانشغالات"></label>
+              <label class="filter-label">الحالة
+                <select id="statusFilter"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="review">قيد المراجعة</option><option value="progress">قيد المعالجة</option><option value="done">تمت المعالجة</option></select>
+              </label>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>المرجع التجريبي</th><th>المجال</th><th>ملخص منقح</th><th>تاريخ افتراضي</th><th>الحالة</th><th>إجراء المعاينة</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+            <p class="table-note">أي تغيير للحالة هنا يبقى في ذاكرة الصفحة فقط، ولا يُحفظ ولا يُرسل إلى خادم.</p>
+            <div class="empty-message" id="emptyMessage" hidden>لا توجد نتائج مطابقة للبحث.</div>
+          </section>
+        </section>
+
+        <section class="view" id="view-analytics">
+          <div class="welcome-row"><div><h2>الإحصائيات والتحليل</h2><p>مخططات عرض تجريبية لتصوّر لوحة المؤشرات.</p></div><span class="sample-tag">بيانات افتراضية</span></div>
+          <div class="analytics-grid">
+            <section class="panel"><div class="panel-heading"><div><h3>الانشغالات حسب المجال</h3><p>توزيع توضيحي غير مرتبط ببيانات السكان</p></div></div><div id="categoryBars" class="bar-list"></div></section>
+            <section class="panel"><div class="panel-heading"><div><h3>الحالات الحالية</h3><p>عدد السجلات حسب الحالة</p></div></div><div id="analyticsStatus" class="status-summary"></div></section>
+          </div>
+          <div class="privacy-hint wide-hint"><b>ضابط النشر العام</b><p>لا تُعرض تفاصيل البلاغات أو أوصافها أو مواقعها الدقيقة. تُخفى الفئات ذات العدد الأقل من 3 في أي إحصاء موجه للجمهور، ولا يُعتمد هذا العرض قبل احتساب التجميع على الخادم.</p></div>
+        </section>
+
+        <section class="view" id="view-directory">
+          <div class="welcome-row"><div><h2>دليل الخدمات والمرافق</h2><p>هيكل مبدئي لتجميع بيانات المرافق بعد التحقق منها.</p></div><span class="sample-tag">لا توجد جهات مدرجة</span></div>
+          <div class="directory-grid">
+            <article class="directory-card"><span>🏥</span><h3>الصحة والخدمات الطبية</h3><p>جهات صحية ومعلومات استقبال موثقة.</p><small>بانتظار التحقق</small></article>
+            <article class="directory-card"><span>🚌</span><h3>النقل والتنقل</h3><p>الخطوط ونقاط التوقف ومواعيد الخدمة.</p><small>بانتظار التحقق</small></article>
+            <article class="directory-card"><span>🏫</span><h3>التعليم والمرافق</h3><p>المؤسسات التعليمية والمرافق العمومية.</p><small>بانتظار التحقق</small></article>
+            <article class="directory-card"><span>🛠️</span><h3>الحرف والخدمات اليومية</h3><p>المهن والخدمات المحلية بعد مراجعة بياناتها.</p><small>بانتظار التحقق</small></article>
+          </div>
+          <div class="privacy-hint wide-hint"><b>قبل نشر أي معلومة</b><p>يجب التحقق من اسم الجهة وموقعها ووسيلة الاتصال وموافقة صاحب النشاط عند الحاجة. لا تُنشأ بيانات اتصال افتراضية.</p></div>
+        </section>
+        <footer class="admin-footer">صوت سكان حي أولاد بونار · واجهة إدارية تجريبية · لا تتصل بقاعدة بيانات</footer>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
