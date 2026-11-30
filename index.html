@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b35">
-  <meta name="description" content="منصة مجتمعية لسكان حي أولاد بونار لعرض الانشغالات ومتابعة الخدمات وتحسين الحي.">
+  <meta name="description" content="موقع صوت سكان حي أولاد بونار لنشر أخبار الحي واستطلاع آراء السكان حول الأولويات والخدمات.">
   <title>صوت سكان حي أولاد بونار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,11 +21,12 @@
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false">☰</button>
     <nav id="mainNav" aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a>
+      <a href="#news">أخبار الحي</a>
       <a href="#issues">مجالات الانشغال</a>
       <a href="#tracking">متابعة بلاغ</a>
       <a href="#services">دليل الخدمات</a>
       <a href="#statistics">الإحصائيات</a>
-      <a href="#participate">شاركنا</a>
+      <a href="#participate">الاستبيان</a>
     </nav>
   </header>
 
@@ -46,6 +47,18 @@
         <div class="house"><span></span><i></i></div>
         <div class="art-label">أولاد بونار<br><small>صوت واحد · حي أفضل</small></div>
       </div>
+    </section>
+
+    <section class="section news-section" id="news" aria-labelledby="newsTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">مستجدات محلية</span><h2 id="newsTitle">أخبار وإعلانات الحي</h2><p>مساحة لنشر الأخبار والتنبيهات والمبادرات المتعلقة بحي أولاد بونار.</p></div>
+        <span class="status-pill">قسم الأخبار</span>
+      </div>
+      <div class="news-empty">
+        <span class="news-empty-icon" aria-hidden="true">📰</span>
+        <div><h3>لا توجد أخبار منشورة حالياً</h3><p>ستظهر هنا الأخبار والإعلانات بعد مراجعتها واعتمادها من إدارة المبادرة.</p></div>
+      </div>
+      <p class="muted small">لإرسال خبر أو إعلان للنشر، تواصل مع إدارة المبادرة. لا تُرسل معلومات شخصية أو بيانات حساسة في الأخبار العامة.</p>
     </section>
 
     <section class="stats-strip" id="statistics" aria-labelledby="statsTitle">
@@ -122,32 +135,33 @@
       <div class="participation-copy">
         <span class="eyebrow">مساهمتك مهمة</span>
         <h2>لنرتّب الأولويات<br>بصوت السكان.</h2>
-        <p>سيكون بإمكان السكان إرسال الانشغال مع وصف مختصر ومكانه. ستُراجع المشاركات قبل نشر ملخصاتها أو إدراجها في الإحصائيات.</p>
+        <p>استبيان بسيط لمعرفة أولويات السكان وآرائهم حول الخدمات والمبادرات التي يحتاجها الحي. المشاركة ستكون دون طلب الاسم أو رقم الهاتف.</p>
         <ul class="trust-list">
           <li><span>✓</span> عرض الإحصائيات بشكل إجمالي فقط</li>
           <li><span>✓</span> عدم نشر أسماء السكان أو أرقام هواتفهم</li>
-          <li><span>✓</span> مراجعة إدارية قبل اعتماد المشاركة</li>
+          <li><span>✓</span> استبيان مختصر لا يطلب الاسم أو رقم الهاتف</li>
         </ul>
       </div>
-      <form class="participation-form" id="participationForm">
-        <div class="form-title"><span class="eyebrow">نموذج المشاركة</span><h3>تسجيل انشغال</h3></div>
-        <div class="notice notice-warning"><strong>التسجيل غير مفعّل بعد</strong><br>هذا النموذج للمعاينة فقط. لا تدخل اسمك أو رقم هاتفك أو أي معلومات شخصية الآن.</div>
-        <label for="issueCategory">مجال الانشغال</label>
-        <select id="issueCategory" name="category" disabled>
-          <option>اختر مجال الانشغال</option>
-          <option>الكهرباء والإنارة</option><option>مياه الشرب</option><option>الصرف الصحي</option>
-          <option>الطرقات والأرصفة</option><option>النظافة والنفايات</option><option>النقل والمواصلات</option>
-          <option>الأمن والسلامة</option><option>الشواطئ والمساحات</option><option>المدارس والمرافق</option>
-          <option>التهيئة والعمران</option><option>الشباب والمجتمع</option><option>انشغال آخر</option>
+      <form class="participation-form survey-form" id="participationForm">
+        <div class="form-title"><span class="eyebrow">استبيان السكان</span><h3>ما أولويات حيّنا؟</h3></div>
+        <div class="notice notice-warning"><strong>الاستبيان قيد الإعداد</strong><br>لن تُرسل الإجابات أو تُحفظ في هذه النسخة التجريبية. لا تكتب أي معلومات شخصية.</div>
+        <label for="surveyPriority">ما المجال الذي يحتاج إلى اهتمام أكبر؟</label>
+        <select id="surveyPriority" name="priority" disabled>
+          <option value="">اختر أولوية</option>
+          <option>النظافة ورفع النفايات</option><option>الطرقات والأرصفة</option>
+          <option>الإنارة العمومية</option><option>مياه الشرب والصرف الصحي</option>
+          <option>النقل والمواصلات</option><option>الشواطئ والمساحات العامة</option>
+          <option>الشباب والأنشطة</option><option>مجال آخر</option>
         </select>
-        <label for="issueDetails">وصف الانشغال</label>
-        <textarea id="issueDetails" rows="4" placeholder="اكتب وصفاً مختصراً ومكان الانشغال..." disabled></textarea>
-        <label for="residentName">الاسم</label>
-        <input id="residentName" type="text" autocomplete="name" placeholder="الاسم الكامل" disabled>
-        <label for="residentPhone">رقم الهاتف</label>
-        <input id="residentPhone" type="tel" autocomplete="tel" placeholder="رقم الهاتف" disabled>
-        <button class="button button-primary submit-button" type="button" disabled>سيتم فتح التسجيل بعد تأمين قاعدة البيانات</button>
-        <p class="form-footnote">لن نطلب رقم التعريف الوطني أو صورة وثيقة الهوية أو توقيعاً إلكترونياً.</p>
+        <label for="surveyFrequency">كيف تقيّم توفر الخدمات في الحي؟</label>
+        <select id="surveyFrequency" name="service_level" disabled>
+          <option value="">اختر إجابة</option>
+          <option>جيدة</option><option>مقبولة</option><option>تحتاج إلى تحسين</option><option>ضعيفة</option>
+        </select>
+        <label for="surveySuggestion">اقتراح أو ملاحظة عامة (اختياري)</label>
+        <textarea id="surveySuggestion" name="suggestion" rows="4" placeholder="اكتب اقتراحاً عاماً دون ذكر أسماء أو أرقام أو معلومات خاصة..." disabled></textarea>
+        <button class="button button-primary submit-button" type="button" disabled>سيُفتح الاستبيان بعد ربطه بنموذج آمن</button>
+        <p class="form-footnote">المشاركة ستكون اختيارية ودون طلب الاسم أو رقم الهاتف أو وثائق الهوية.</p>
       </form>
     </section>
 
