@@ -64,3 +64,9 @@ td,td b{font-size:12px}
   :root{--muted:#344b43;--line:#9eafa4}
   .status-pill,.sample-tag{border:1px solid currentColor}
 }
+
+/* ضبط تباين شارات الحالات وفق WCAG AA */
+.status-new{color:#805719}
+.status-review{color:#405d7b}
+.status-progress{color:#28665e}
+.status-done{color:#28643e}
