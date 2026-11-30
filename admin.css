@@ -70,3 +70,15 @@ td,td b{font-size:12px}
 .status-review{color:#405d7b}
 .status-progress{color:#28665e}
 .status-done{color:#28643e}
+
+/* الحد من النصوص الصغيرة المتبقية */
+.metric-card small{font-size:12px;color:#4f625a}
+.status-pill{font-size:12px}
+.workflow small{font-size:12px;color:#4f625a}
+.nav-item i{font-size:12px}
+.directory-card small{font-size:12px}
+.admin-footer{font-size:12px}
+@media(max-width:390px){
+  .sample-tag{font-size:12px}
+  .metric-label{font-size:12px}
+}
