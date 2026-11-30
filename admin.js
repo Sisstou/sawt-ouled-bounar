@@ -14,10 +14,13 @@ const statusInfo = {
   progress:{label:"قيد المعالجة",className:"status-progress"},
   done:{label:"تمت المعالجة",className:"status-done"}
 };
-const categoryData = [
-  ["النظافة والنفايات",5],["الطرقات والأرصفة",4],["الكهرباء والإنارة",3],
-  ["مياه الشرب",3],["النقل والمواصلات",2],["مجالات أخرى",2]
-];
+function getCategoryData(){
+  const counts=demoReports.reduce((result,report)=>{
+    result[report.category]=(result[report.category]||0)+1;
+    return result;
+  },{});
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ar"));
+}
 const pageTitles = {overview:"نظرة عامة",reports:"إدارة الانشغالات",analytics:"الإحصائيات والتحليل",directory:"دليل الخدمات"};
 const $ = (selector) => document.querySelector(selector);
 
@@ -59,7 +62,8 @@ function renderRows(){
   $("#emptyMessage").hidden=rows.length!==0;
 }
 function renderCategories(){
-  const max=Math.max(...categoryData.map(item=>item[1]));
+  const categoryData=getCategoryData();
+  const max=Math.max(1,...categoryData.map(item=>item[1]));
   $("#categoryBars").innerHTML=categoryData.map(([name,count])=>
     '<div class="bar-row"><span>'+name+'</span><div class="bar-track"><span style="width:'+(count/max*100)+'%"></span></div><strong>'+count+'</strong></div>'
   ).join("");
@@ -91,6 +95,14 @@ $("#mobileMenu").addEventListener("click",()=>{
   const open=!$("#sidebar").classList.contains("open");
   $("#sidebar").classList.toggle("open",open);
   $("#mobileMenu").setAttribute("aria-expanded",String(open));
+  if(open) $("#sidebar .nav-item")?.focus();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && $("#sidebar").classList.contains("open")){
+    $("#sidebar").classList.remove("open");
+    $("#mobileMenu").setAttribute("aria-expanded","false");
+    $("#mobileMenu").focus();
+  }
 });
 $("#todayLabel").textContent=new Intl.DateTimeFormat("ar-DZ",{dateStyle:"medium"}).format(new Date());
 renderAll();
