@@ -1,0 +1,136 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+
+class Element {
+  constructor(tag = 'div') {
+    this.tagName = tag.toUpperCase(); this.children = []; this.attributes = {};
+    this.style = {}; this.className = ''; this._text = '';
+  }
+  set textContent(value) { this._text = String(value); this.children = []; }
+  get textContent() { return this._text + this.children.map((x) => x.textContent).join(''); }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = [...nodes]; this._text = ''; }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
+  appendChild(node) { this.children.push(node); return node; }
+}
+function runScript(filename, { ids, payload, fetchError, httpOk = true } = {}) {
+  const elements = Object.fromEntries((ids || []).map((id) => [id, new Element()]));
+  let fetchCalls = 0;
+  const document = {
+    getElementById: (id) => elements[id] || null,
+    createElement: (tag) => new Element(tag),
+    createDocumentFragment: () => new Element('#fragment'),
+  };
+  const fetch = async () => {
+    fetchCalls++;
+    if (fetchError) throw fetchError;
+    return { ok: httpOk, json: async () => payload };
+  };
+  const context = { document, fetch, Intl, Date, Number, Set, Array, Error, Promise, Math, JSON };
+  vm.runInNewContext(read(filename), context, { filename });
+  return new Promise((resolve) => setImmediate(() => resolve({ elements, fetchCalls })));
+}
+const newsItem = (overrides = {}) => ({
+  published: true, date: '2026-11-30', category: 'إعلان',
+  title: 'خبر تجريبي', summary: 'ملخص تجريبي', ...overrides,
+});
+
+test('news: no-op when target container is absent', async () => {
+  const result = await runScript('news.js', { ids: [], payload: [newsItem()] });
+  assert.equal(result.fetchCalls, 0);
+});
+test('news: displays only valid published items in descending date order', async () => {
+  const result = await runScript('news.js', { ids: ['newsList'], payload: [
+    newsItem({ title: 'الأقدم', date: '2026-11-01' }),
+    newsItem({ title: 'غير منشور', published: false }),
+    newsItem({ title: 'الأحدث', date: '2026-11-30' }),
+    newsItem({ title: 'تاريخ غير صالح', date: '2026-02-31' }),
+  ] });
+  const text = result.elements.newsList.textContent;
+  assert.ok(text.indexOf('الأحدث') < text.indexOf('الأقدم'));
+  assert.ok(!text.includes('غير منشور'));
+  assert.ok(!text.includes('تاريخ غير صالح'));
+});
+test('news: rejects invalid title, summary and category lengths', async () => {
+  const result = await runScript('news.js', { ids: ['newsList'], payload: [
+    newsItem({ title: '   ' }), newsItem({ summary: 'x'.repeat(701) }),
+    newsItem({ category: 'x'.repeat(51) }),
+  ] });
+  assert.match(result.elements.newsList.textContent, /لا توجد أخبار منشورة/);
+});
+test('news: renders untrusted text as text, not HTML', async () => {
+  const result = await runScript('news.js', { ids: ['newsList'], payload: [newsItem({ title: '<img src=x onerror=alert(1)>' })] });
+  assert.match(result.elements.newsList.textContent, /<img src=x onerror=alert\(1\)>/);
+  assert.equal(result.elements.newsList.children[0].children[0].children[1].tagName, 'H3');
+});
+test('news: handles HTTP and network failures with a safe message', async () => {
+  const http = await runScript('news.js', { ids: ['newsList'], httpOk: false });
+  const network = await runScript('news.js', { ids: ['newsList'], fetchError: new Error('offline') });
+  assert.match(http.elements.newsList.textContent, /تعذّر تحميل الأخبار/);
+  assert.match(network.elements.newsList.textContent, /تعذّر تحميل الأخبار/);
+});
+
+test('survey: no-op when either target node is absent', async () => {
+  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus'] });
+  assert.equal(result.fetchCalls, 0);
+});
+test('survey: not_connected state remains private and displays no results', async () => {
+  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
+    status: 'not_connected', responseCount: null, period: { from: null, to: null }, categories: [],
+  } });
+  assert.match(result.elements.surveyResultsContent.textContent, /لا توجد نتائج منشورة/);
+  assert.equal(result.elements.surveyResultsStatus.textContent, 'غير متصل');
+});
+test('survey: renders valid aggregate counts and valid date period', async () => {
+  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
+    status: 'published', responseCount: 10,
+    period: { from: '2026-11-01', to: '2026-11-30' },
+    categories: [{ label: 'النظافة', count: 5 }, { label: 'الإنارة', count: 3 }],
+  } });
+  assert.equal(result.elements.surveyResultsStatus.textContent, 'نتائج مجمعة');
+  assert.match(result.elements.surveyResultsContent.textContent, /50/);
+  assert.match(result.elements.surveyResultsContent.textContent, /2026-11-01/);
+});
+test('survey: rejects unpublished, too-small and structurally invalid summaries', async () => {
+  for (const payload of [
+    { status: 'not_connected', responseCount: 10, categories: [{ label: 'أ', count: 5 }] },
+    { status: 'published', responseCount: 2, categories: [{ label: 'أ', count: 2 }] },
+    { status: 'published', responseCount: 10, categories: 'bad' },
+  ]) {
+    const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload });
+    assert.match(result.elements.surveyResultsContent.textContent, /لا توجد نتائج منشورة/);
+  }
+});
+test('survey: hides rare, duplicate and invalid categories and rejects totals above response count', async () => {
+  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
+    status: 'published', responseCount: 10, categories: [
+      { label: 'نادرة', count: 2 }, { label: 'ظاهرة', count: 4 },
+      { label: ' ظاهرة ', count: 3 }, { label: 'غير صالحة', count: 11 },
+    ],
+  } });
+  assert.match(result.elements.surveyResultsContent.textContent, /ظاهرة/);
+  assert.ok(!result.elements.surveyResultsContent.textContent.includes('نادرة'));
+  const over = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
+    status: 'published', responseCount: 5, categories: [{ label: 'أ', count: 3 }, { label: 'ب', count: 3 }],
+  } });
+  assert.match(over.elements.surveyResultsContent.textContent, /تعذر اعتماد الملخص/);
+});
+test('survey: ignores invalid periods and safely renders labels as text', async () => {
+  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
+    status: 'published', responseCount: 3, period: { from: '2026-02-31', to: '2026-01-01' },
+    categories: [{ label: '<svg onload=alert(1)>', count: 3 }],
+  } });
+  assert.ok(!result.elements.surveyResultsContent.textContent.includes('الفترة:'));
+  assert.match(result.elements.surveyResultsContent.textContent, /<svg onload=alert\(1\)>/);
+});
+test('survey: handles feed failures safely', async () => {
+  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], httpOk: false });
+  assert.match(result.elements.surveyResultsContent.textContent, /تعذر تحميل الملخص/);
+});
