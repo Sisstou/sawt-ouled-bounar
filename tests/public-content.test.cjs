@@ -175,8 +175,34 @@ test('experimental issue flow: every newly generated reference is registered for
   assert.match(script, /let nextDemoNumber = 9/);
 });
 
-test('experimental tracking: does not treat inherited object properties as demo records', () => {
-  const script = read('app.js');
-  assert.match(script, /Object\.create\(null\)/);
-  assert.match(script, /hasOwnProperty\.call\(demoTrackingData, reference\)/);
+test('experimental tracking: accepts valid records and rejects inherited or unknown references behaviorally', async () => {
+  const result = await runScript('app.js', {
+    ids: ['issueForm', 'issueCategory', 'issueFormStatus', 'trackingForm', 'trackingReference', 'trackingStatus'],
+  });
+  const { elements } = result;
+  const submit = (id) => elements[id].listeners.submit({ preventDefault() {} });
+
+  elements.trackingReference.value = 'demo-001';
+  submit('trackingForm');
+  assert.match(elements.trackingStatus.textContent, /DEMO-001 · قيد المراجعة/);
+  assert.match(elements.trackingStatus.textContent, /لا تمثل هذه النتيجة بلاغاً حقيقياً/);
+
+  for (const reference of ['toString', 'constructor', '__proto__', 'DEMO-999']) {
+    elements.trackingReference.value = reference;
+    submit('trackingForm');
+    assert.match(elements.trackingStatus.textContent, /المرجع غير موجود في المعاينة/);
+  }
+
+  elements.issueCategory.value = 'النظافة والنفايات';
+  submit('issueForm');
+  assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-009/);
+  assert.match(elements.issueFormStatus.textContent, /لم تُحفظ أي بيانات ولم يتم إرسالها/);
+
+  elements.trackingReference.value = 'DEMO-009';
+  submit('trackingForm');
+  assert.match(elements.trackingStatus.textContent, /DEMO-009 · قيد المراجعة/);
+  assert.match(elements.trackingStatus.textContent, /النظافة والنفايات/);
+
+  submit('issueForm');
+  assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-010/);
 });
