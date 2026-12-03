@@ -97,3 +97,24 @@ footer{font-size:12px}
 .survey-result-fill{height:100%;border-radius:99px;background:var(--green-2)}
 .survey-results-meta{margin:0 0 15px;color:var(--muted);font-size:13px}
 @media(max-width:650px){.survey-results-grid{grid-template-columns:1fr}}
+
+/* Experimental issue flow: session-only, no backend connection */
+.issue-card{display:block;width:100%;font:inherit;text-align:right;color:var(--ink);cursor:pointer}
+.issue-card:focus-visible{outline-color:#9a641e}
+.issue-card-action{display:block;margin-top:15px;color:#8a6834;font-size:12px;font-weight:700}
+.demo-interaction-section{background:#edf2ec}
+.demo-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:18px;align-items:stretch}
+.demo-form,.tracking-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.demo-form label,.tracking-form label{display:block;font-size:14px;font-weight:600;margin:13px 0 5px}
+.demo-form input,.demo-form select,.demo-form textarea,.tracking-form input{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;font-size:14px;background:#f7f9f6;color:#344b43}
+.demo-form textarea{resize:vertical;min-height:110px}
+.demo-form input:focus-visible,.demo-form select:focus-visible,.demo-form textarea:focus-visible,.tracking-form input:focus-visible{outline-color:#9a641e}
+.demo-form .button{margin-top:20px}
+.demo-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:var(--green);color:#fff;border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.demo-side .empty-state-icon{background:#e8d7ae;color:var(--green);margin-bottom:15px}
+.demo-side h3{font-size:20px;margin:0 0 8px}.demo-side p{color:#d5e3dc;font-size:14px;margin:0 0 20px}.demo-side strong{color:#e8c98f}.light-button{color:#fff!important;border-color:#a6bbb1!important}
+.form-status{display:grid;gap:3px;margin-top:15px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.7}
+.form-status:empty{display:none}.form-status strong{font-size:14px}.form-status.success{background:#e8f4ec;color:#28643e;border:1px solid #bfdcc8}.form-status.error{background:#fff0ed;color:#8b4035;border:1px solid #e6c2ba}
+.tracking-controls{display:flex;gap:10px;align-items:stretch}.tracking-controls input{flex:1}.tracking-controls .button{flex:0 0 auto}
+.service-status{display:inline-block;margin-top:13px;padding:4px 9px;border-radius:20px;background:#f7efdf;color:#684b1d;font-size:12px}
+@media(max-width:650px){.demo-grid{grid-template-columns:1fr}.demo-form,.tracking-form,.demo-side{padding:20px}.tracking-controls{flex-direction:column}.tracking-controls .button{width:100%}.issue-card-action{font-size:11px}}

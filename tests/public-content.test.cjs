@@ -134,3 +134,28 @@ test('survey: handles feed failures safely', async () => {
   const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], httpOk: false });
   assert.match(result.elements.surveyResultsContent.textContent, /تعذر تحميل الملخص/);
 });
+
+test('public page: issue CTA and experimental sections are connected', () => {
+  const html = read('index.html');
+  assert.match(html, /href="#submit-issue"[^>]*>سجّل انشغالك/);
+  assert.match(html, /id="issueForm"/);
+  assert.match(html, /id="trackingForm"/);
+  assert.match(html, /id="issueFormStatus"/);
+  assert.match(html, /id="trackingStatus"/);
+});
+
+test('public page: issue categories are keyboard-accessible buttons', () => {
+  const html = read('index.html');
+  const categoryButtons = html.match(/<button class="issue-card" type="button" data-category=/g) || [];
+  assert.equal(categoryButtons.length, 12);
+  assert.match(html, /class="issue-card-action">اختيار المجال/);
+});
+
+test('experimental issue flow: does not call a backend or persist data', () => {
+  const script = read('app.js');
+  assert.doesNotMatch(script, /\bfetch\s*\(/);
+  assert.doesNotMatch(script, /\blocalStorage\b|\bsessionStorage\b/);
+  assert.match(script, /event\.preventDefault\(\)/);
+  assert.match(script, /textContent/);
+  assert.match(script, /DEMO-001/);
+});
