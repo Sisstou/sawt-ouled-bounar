@@ -7,18 +7,25 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
-
 class Element {
   constructor(tag = 'div') {
     this.tagName = tag.toUpperCase(); this.children = []; this.attributes = {};
-    this.style = {}; this.className = ''; this._text = '';
+    this.style = {}; this.className = ''; this._text = ''; this.listeners = {};
+    this.value = ''; this.dataset = {};
   }
   set textContent(value) { this._text = String(value); this.children = []; }
   get textContent() { return this._text + this.children.map((x) => x.textContent).join(''); }
   append(...nodes) { this.children.push(...nodes); }
   replaceChildren(...nodes) { this.children = [...nodes]; this._text = ''; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
+  getAttribute(name) { return this.attributes[name] || null; }
   appendChild(node) { this.children.push(node); return node; }
+  addEventListener(name, callback) { this.listeners[name] = callback; }
+  querySelectorAll() { return []; }
+  classList = { toggle() {}, contains() { return false; } };
+  checkValidity() { return true; }
+  reportValidity() {}
+  reset() {}
 }
 function runScript(filename, { ids, payload, fetchError, httpOk = true } = {}) {
   const elements = Object.fromEntries((ids || []).map((id) => [id, new Element()]));
@@ -26,16 +33,19 @@ function runScript(filename, { ids, payload, fetchError, httpOk = true } = {}) {
   const document = {
     getElementById: (id) => elements[id] || null,
     createElement: (tag) => new Element(tag),
+    createTextNode: (text) => ({ textContent: String(text) }),
     createDocumentFragment: () => new Element('#fragment'),
+    querySelectorAll: () => [],
+    addEventListener() {},
   };
   const fetch = async () => {
     fetchCalls++;
     if (fetchError) throw fetchError;
     return { ok: httpOk, json: async () => payload };
   };
-  const context = { document, fetch, Intl, Date, Number, Set, Array, Error, Promise, Math, JSON };
+  const context = { document, fetch, Intl, Date, Number, Set, Array, Error, Promise, Math, JSON, window: { matchMedia: () => ({ matches: false }) } };
   vm.runInNewContext(read(filename), context, { filename });
-  return new Promise((resolve) => setImmediate(() => resolve({ elements, fetchCalls })));
+  return new Promise((resolve) => setImmediate(() => resolve({ elements, fetchCalls, context })));
 }
 const newsItem = (overrides = {}) => ({
   published: true, date: '2026-11-30', category: 'إعلان',
@@ -143,14 +153,12 @@ test('public page: issue CTA and experimental sections are connected', () => {
   assert.match(html, /id="issueFormStatus"/);
   assert.match(html, /id="trackingStatus"/);
 });
-
 test('public page: issue categories are keyboard-accessible buttons', () => {
   const html = read('index.html');
   const categoryButtons = html.match(/<button class="issue-card" type="button" data-category=/g) || [];
   assert.equal(categoryButtons.length, 12);
   assert.match(html, /class="issue-card-action">اختيار المجال/);
 });
-
 test('experimental issue flow: does not call a backend or persist data', () => {
   const script = read('app.js');
   assert.doesNotMatch(script, /\bfetch\s*\(/);
@@ -158,4 +166,11 @@ test('experimental issue flow: does not call a backend or persist data', () => {
   assert.match(script, /event\.preventDefault\(\)/);
   assert.match(script, /textContent/);
   assert.match(script, /DEMO-001/);
+});
+test('experimental issue flow: every newly generated reference is registered for session tracking', () => {
+  const script = read('app.js');
+  assert.match(script, /demoTrackingData\[reference\]\s*=\s*\{/);
+  assert.match(script, /يمكنك تجربته في قسم المتابعة قبل إعادة تحميل الصفحة/);
+  assert.match(script, /تختفي الإحالات المنشأة عند إعادة تحميل الصفحة/);
+  assert.match(script, /let nextDemoNumber = 9/);
 });
