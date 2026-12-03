@@ -7,11 +7,11 @@ const trackingForm = document.getElementById("trackingForm");
 const trackingReference = document.getElementById("trackingReference");
 const trackingStatus = document.getElementById("trackingStatus");
 
-const demoTrackingData = {
+const demoTrackingData = Object.assign(Object.create(null), {
   "DEMO-001": { status: "قيد المراجعة", message: "تم استلام المشاركة التجريبية وتنتظر المراجعة." },
   "DEMO-002": { status: "قيد المعالجة", message: "أُحيلت المشاركة التجريبية إلى مرحلة المعالجة." },
   "DEMO-003": { status: "تمت المعالجة", message: "اكتملت معالجة السجل التجريبي للمعاينة." },
-};
+});
 let nextDemoNumber = 9;
 
 function setMenuOpen(isOpen) {
@@ -94,7 +94,9 @@ issueForm?.addEventListener("submit", (event) => {
 trackingForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const reference = trackingReference?.value.trim().toUpperCase() || "";
-  const record = demoTrackingData[reference];
+  const record = Object.prototype.hasOwnProperty.call(demoTrackingData, reference)
+    ? demoTrackingData[reference]
+    : null;
   if (!record) {
     showStatus(
       trackingStatus,

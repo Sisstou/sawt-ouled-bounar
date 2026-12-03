@@ -174,3 +174,9 @@ test('experimental issue flow: every newly generated reference is registered for
   assert.match(script, /تختفي الإحالات المنشأة عند إعادة تحميل الصفحة/);
   assert.match(script, /let nextDemoNumber = 9/);
 });
+
+test('experimental tracking: does not treat inherited object properties as demo records', () => {
+  const script = read('app.js');
+  assert.match(script, /Object\.create\(null\)/);
+  assert.match(script, /hasOwnProperty\.call\(demoTrackingData, reference\)/);
+});
