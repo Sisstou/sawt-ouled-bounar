@@ -7,11 +7,11 @@ const trackingForm = document.getElementById("trackingForm");
 const trackingReference = document.getElementById("trackingReference");
 const trackingStatus = document.getElementById("trackingStatus");
 
-const demoTrackingData = Object.freeze({
+const demoTrackingData = {
   "DEMO-001": { status: "قيد المراجعة", message: "تم استلام المشاركة التجريبية وتنتظر المراجعة." },
   "DEMO-002": { status: "قيد المعالجة", message: "أُحيلت المشاركة التجريبية إلى مرحلة المعالجة." },
   "DEMO-003": { status: "تمت المعالجة", message: "اكتملت معالجة السجل التجريبي للمعاينة." },
-});
+};
 let nextDemoNumber = 9;
 
 function setMenuOpen(isOpen) {
@@ -76,11 +76,18 @@ issueForm?.addEventListener("submit", (event) => {
   const reference = `DEMO-${String(nextDemoNumber).padStart(3, "0")}`;
   nextDemoNumber += 1;
   const selectedCategory = issueCategory?.value || "المجال المختار";
+
+  // Keep the generated reference trackable only in this page session.
+  demoTrackingData[reference] = {
+    status: "قيد المراجعة",
+    message: `تم إنشاء مشاركة تجريبية في مجال «${selectedCategory}» وتنتظر المراجعة.`,
+  };
+
   issueForm.reset();
   showStatus(
     issueFormStatus,
     "تمت المحاكاة بنجاح",
-    `المرجع التجريبي ${reference} لمجال «${selectedCategory}». لم تُحفظ أي بيانات ولم يتم إرسالها.`,
+    `المرجع التجريبي ${reference} لمجال «${selectedCategory}». يمكنك تجربته في قسم المتابعة قبل إعادة تحميل الصفحة. لم تُحفظ أي بيانات ولم يتم إرسالها.`,
   );
 });
 
@@ -92,7 +99,7 @@ trackingForm?.addEventListener("submit", (event) => {
     showStatus(
       trackingStatus,
       "المرجع غير موجود في المعاينة",
-      "جرّب DEMO-001 أو DEMO-002 أو DEMO-003 فقط. هذه أرقام وهمية.",
+      "جرّب مرجعاً أنشأته للتو أو DEMO-001 أو DEMO-002 أو DEMO-003. تختفي الإحالات المنشأة عند إعادة تحميل الصفحة.",
       "error",
     );
     return;
