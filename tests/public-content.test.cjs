@@ -152,12 +152,22 @@ test('public page: issue CTA and experimental sections are connected', () => {
   assert.match(html, /id="trackingForm"/);
   assert.match(html, /id="issueFormStatus"/);
   assert.match(html, /id="trackingStatus"/);
+  assert.match(html, /id="surveyUnavailableButton"/);
+  assert.match(html, /id="surveyFormStatus"[^>]*role="status"/);
 });
 test('public page: issue categories are keyboard-accessible buttons', () => {
   const html = read('index.html');
   const categoryButtons = html.match(/<button class="issue-card" type="button" data-category=/g) || [];
   assert.equal(categoryButtons.length, 12);
   assert.match(html, /class="issue-card-action">اختيار المجال/);
+});
+test('public page: services guide exposes verified status for each service card', () => {
+  const html = read('index.html');
+  const serviceCards = html.match(/<article class="service-card">/g) || [];
+  const serviceStatuses = html.match(/class="service-status"/g) || [];
+  assert.equal(serviceCards.length, 4);
+  assert.equal(serviceStatuses.length, 4);
+  assert.match(html, /لا يتضمن هذا الإصدار أسماء أو أرقام اتصال غير متحقق منها/);
 });
 test('experimental issue flow: does not call a backend or persist data', () => {
   const script = read('app.js');
@@ -205,4 +215,13 @@ test('experimental tracking: accepts valid records and rejects inherited or unkn
 
   submit('issueForm');
   assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-010/);
+});
+
+test('experimental survey button explains unavailable state without sending or persisting data', async () => {
+  const result = await runScript('app.js', { ids: ['surveyUnavailableButton', 'surveyFormStatus'] });
+  const { elements, fetchCalls } = result;
+  elements.surveyUnavailableButton.listeners.click();
+  assert.match(elements.surveyFormStatus.textContent, /الاستبيان غير متصل بعد/);
+  assert.match(elements.surveyFormStatus.textContent, /لم تُرسل إجابة ولم تُحفظ أي بيانات/);
+  assert.equal(fetchCalls, 0);
 });

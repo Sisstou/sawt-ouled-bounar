@@ -205,7 +205,8 @@
         </select>
         <label for="surveySuggestion">اقتراح أو ملاحظة عامة (اختياري)</label>
         <textarea id="surveySuggestion" name="suggestion" rows="4" placeholder="اكتب اقتراحاً عاماً دون ذكر أسماء أو أرقام أو معلومات خاصة..." disabled></textarea>
-        <button class="button button-primary submit-button" type="button" disabled>سيُفتح الاستبيان بعد ربطه بنموذج آمن</button>
+        <button class="button button-primary submit-button" id="surveyUnavailableButton" type="button">فحص جاهزية الاستبيان</button>
+        <div id="surveyFormStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
         <p class="form-footnote">المشاركة ستكون اختيارية ودون طلب الاسم أو رقم الهاتف أو وثائق الهوية.</p>
       </form>
     </section>

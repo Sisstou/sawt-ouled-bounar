@@ -6,6 +6,8 @@ const issueFormStatus = document.getElementById("issueFormStatus");
 const trackingForm = document.getElementById("trackingForm");
 const trackingReference = document.getElementById("trackingReference");
 const trackingStatus = document.getElementById("trackingStatus");
+const surveyUnavailableButton = document.getElementById("surveyUnavailableButton");
+const surveyFormStatus = document.getElementById("surveyFormStatus");
 
 const demoTrackingData = Object.assign(Object.create(null), {
   "DEMO-001": { status: "قيد المراجعة", message: "تم استلام المشاركة التجريبية وتنتظر المراجعة." },
@@ -111,6 +113,15 @@ trackingForm?.addEventListener("submit", (event) => {
     trackingStatus,
     `${reference} · ${record.status}`,
     `${record.message} لا تمثل هذه النتيجة بلاغاً حقيقياً.`,
+  );
+});
+
+surveyUnavailableButton?.addEventListener("click", () => {
+  showStatus(
+    surveyFormStatus,
+    "الاستبيان غير متصل بعد",
+    "هذه معاينة فقط. لم تُرسل إجابة ولم تُحفظ أي بيانات؛ سيُفعّل الاستبيان بعد ربط نموذج آمن.",
+    "error",
   );
 });
 
