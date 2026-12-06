@@ -7,6 +7,11 @@ const trackingForm = document.getElementById("trackingForm");
 const trackingReference = document.getElementById("trackingReference");
 const trackingStatus = document.getElementById("trackingStatus");
 
+// Live submission stays disabled until the Apps Script endpoint is published and verified.
+// Never switch this to "live" or add a URL before the endpoint and response flow are tested.
+const submissionConfig = Object.freeze({ mode: "demo", webAppUrl: "" });
+const isDemoMode = submissionConfig.mode !== "live" || !submissionConfig.webAppUrl;
+
 const demoTrackingData = Object.assign(Object.create(null), {
   "DEMO-001": { status: "قيد المراجعة", message: "تم استلام المشاركة التجريبية وتنتظر المراجعة." },
   "DEMO-002": { status: "قيد المعالجة", message: "أُحيلت المشاركة التجريبية إلى مرحلة المعالجة." },
@@ -68,6 +73,11 @@ document.querySelectorAll("[data-category]").forEach((card) => {
 
 issueForm?.addEventListener("submit", (event) => {
   event.preventDefault();
+  // The current release intentionally simulates submissions; no network request is made.
+  if (!isDemoMode) {
+    showStatus(issueFormStatus, "الإرسال الحقيقي غير مفعّل", "يلزم استكمال اختبار نقطة الاستقبال قبل تفعيل إرسال البلاغات.", "error");
+    return;
+  }
   if (!issueForm.checkValidity()) {
     issueForm.reportValidity();
     return;
