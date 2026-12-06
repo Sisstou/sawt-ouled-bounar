@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
@@ -127,6 +128,11 @@
           <textarea id="issueDescription" name="description" rows="4" maxlength="1000" placeholder="اكتب وصفاً عاماً دون معلومات شخصية" required></textarea>
           <label for="issueLocation">موقع تقريبي (اختياري)</label>
           <input id="issueLocation" name="location" type="text" maxlength="120" placeholder="مثال: قرب الساحة العامة">
+          <div class="turnstile-test">
+            <label>التحقق الأمني التجريبي</label>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGi6uDu1ig47djwo"></div>
+            <p class="form-footnote">اختبار ظهور Cloudflare Turnstile فقط؛ لا يتم إرسال البلاغ أو حفظه.</p>
+          </div>
           <button class="button button-primary" type="submit">محاكاة الإرسال</button>
           <p class="form-footnote">لا يستخدم هذا النموذج fetch أو localStorage ولا يتصل بأي خادم.</p>
           <div id="issueFormStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
