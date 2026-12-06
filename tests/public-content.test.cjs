@@ -152,8 +152,9 @@ test('public page: issue CTA and experimental sections are connected', () => {
   assert.match(html, /id="trackingForm"/);
   assert.match(html, /id="issueFormStatus"/);
   assert.match(html, /id="trackingStatus"/);
-  assert.match(html, /id="surveyUnavailableButton"/);
-  assert.match(html, /id="surveyFormStatus"[^>]*role="status"/);
+  assert.match(html, /href="https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
+  assert.doesNotMatch(html, /مشاركة تجريبية|انشغالات للمعاينة|تمت معالجتها تجريبياً|قيد المتابعة تجريبياً/);
+  assert.doesNotMatch(html, /id="surveyUnavailableButton"|id="surveyFormStatus"/);
 });
 test('public page: issue categories are keyboard-accessible buttons', () => {
   const html = read('index.html');
@@ -217,11 +218,11 @@ test('experimental tracking: accepts valid records and rejects inherited or unkn
   assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-010/);
 });
 
-test('experimental survey button explains unavailable state without sending or persisting data', async () => {
-  const result = await runScript('app.js', { ids: ['surveyUnavailableButton', 'surveyFormStatus'] });
-  const { elements, fetchCalls } = result;
-  elements.surveyUnavailableButton.listeners.click();
-  assert.match(elements.surveyFormStatus.textContent, /الاستبيان غير متصل بعد/);
-  assert.match(elements.surveyFormStatus.textContent, /لم تُرسل إجابة ولم تُحفظ أي بيانات/);
-  assert.equal(fetchCalls, 0);
+test('public survey entry: uses the approved Google Forms share link and no obsolete demo handler', () => {
+  const html = read('index.html');
+  const script = read('app.js');
+  assert.match(html, /https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA/);
+  assert.match(html, /استبيان السكان · 16 سؤالاً/);
+  assert.doesNotMatch(script, /surveyUnavailableButton|surveyFormStatus|الاستبيان غير متصل بعد/);
+  assert.doesNotMatch(html, /<form[^>]*id="participationForm"/);
 });
