@@ -40,7 +40,7 @@
           <a class="button button-primary" href="#submit-issue">سجّل انشغالك <span>←</span></a>
           <a class="button button-quiet" href="#issues">اكتشف الانشغالات</a>
         </div>
-        <div class="hero-note"><span class="live-dot"></span> منصة تجريبية قيد الإعداد — لا تستقبل بيانات حقيقية حالياً</div>
+        <div class="hero-note"><span class="live-dot"></span> الاستبيان متاح للمشاركة · بقية وظائف البلاغات تجريبية</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
@@ -65,16 +65,13 @@
 
     <section class="stats-strip" id="statistics" aria-labelledby="statsTitle">
       <div class="section-heading compact">
-        <div><span class="eyebrow">صورة عامة</span><h2 id="statsTitle">مؤشرات الانشغالات</h2></div>
-        <span class="status-pill">أرقام معاينة فقط</span>
+        <div><span class="eyebrow">صورة عامة</span><h2 id="statsTitle">مؤشرات الحي</h2></div>
+        <span class="status-pill">بانتظار نتائج موثقة</span>
       </div>
-      <div class="stats-grid">
-        <article class="stat-card"><span class="stat-icon">▤</span><strong>12</strong><span>مشاركة تجريبية</span></article>
-        <article class="stat-card"><span class="stat-icon">⌖</span><strong>8</strong><span>انشغالات للمعاينة</span></article>
-        <article class="stat-card"><span class="stat-icon">✓</span><strong>3</strong><span>تمت معالجتها تجريبياً</span></article>
-        <article class="stat-card"><span class="stat-icon">◷</span><strong>5</strong><span>قيد المتابعة تجريبياً</span></article>
+      <div class="empty-state">
+        <span class="empty-state-icon" aria-hidden="true">▥</span>
+        <div><h3>لم تُعتمد مؤشرات عامة بعد</h3><p>ستظهر هنا الإحصائيات المجمعة بعد مراجعة الردود والتحقق من الأعداد وحماية خصوصية المشاركين.</p></div>
       </div>
-      <p class="muted small">هذه أرقام وهمية لتوضيح شكل المؤشرات فقط، ولا تمثل سكان الحي أو بلاغاتهم.</p>
     </section>
 
     <section class="section survey-results-section" id="survey-results" aria-labelledby="surveyResultsTitle">
@@ -187,28 +184,13 @@
           <li><span>✓</span> استبيان مختصر لا يطلب الاسم أو رقم الهاتف</li>
         </ul>
       </div>
-      <form class="participation-form survey-form" id="participationForm">
-        <div class="form-title"><span class="eyebrow">استبيان السكان</span><h3>ما أولويات حيّنا؟</h3></div>
-        <div class="notice notice-warning"><strong>الاستبيان قيد الإعداد</strong><br>لن تُرسل الإجابات أو تُحفظ في هذه النسخة التجريبية. لا تكتب أي معلومات شخصية.</div>
-        <label for="surveyPriority">ما المجال الذي يحتاج إلى اهتمام أكبر؟</label>
-        <select id="surveyPriority" name="priority" disabled>
-          <option value="">اختر أولوية</option>
-          <option>النظافة ورفع النفايات</option><option>الطرقات والأرصفة</option>
-          <option>الإنارة العمومية</option><option>مياه الشرب والصرف الصحي</option>
-          <option>النقل والمواصلات</option><option>الشواطئ والمساحات العامة</option>
-          <option>الشباب والأنشطة</option><option>مجال آخر</option>
-        </select>
-        <label for="surveyFrequency">كيف تقيّم توفر الخدمات في الحي؟</label>
-        <select id="surveyFrequency" name="service_level" disabled>
-          <option value="">اختر إجابة</option>
-          <option>جيدة</option><option>مقبولة</option><option>تحتاج إلى تحسين</option><option>ضعيفة</option>
-        </select>
-        <label for="surveySuggestion">اقتراح أو ملاحظة عامة (اختياري)</label>
-        <textarea id="surveySuggestion" name="suggestion" rows="4" placeholder="اكتب اقتراحاً عاماً دون ذكر أسماء أو أرقام أو معلومات خاصة..." disabled></textarea>
-        <button class="button button-primary submit-button" id="surveyUnavailableButton" type="button">فحص جاهزية الاستبيان</button>
-        <div id="surveyFormStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
-        <p class="form-footnote">المشاركة ستكون اختيارية ودون طلب الاسم أو رقم الهاتف أو وثائق الهوية.</p>
-      </form>
+      <div class="participation-form survey-form">
+        <div class="form-title"><span class="eyebrow">استبيان السكان · 16 سؤالاً</span><h3>شارك في ترتيب أولويات الحي</h3></div>
+        <p>نموذج اختياري حول الخدمات والأولويات والبنية التحتية في حي أولاد بونار. لا يطلب الاسم أو رقم الهاتف أو العنوان، وتُعرض النتائج في صورة مؤشرات مجمعة فقط.</p>
+        <div class="notice notice-warning"><strong>قبل المشاركة:</strong> لا تكتب في الاقتراحات أي أسماء أو أرقام هاتف أو عناوين دقيقة أو معلومات شخصية.</div>
+        <a class="button button-primary submit-button" href="https://forms.gle/7Urq2sMsp8pBR7FRA" target="_blank" rel="noopener noreferrer">فتح الاستبيان والمشاركة <span aria-hidden="true">↗</span></a>
+        <p class="form-footnote">يفتح الاستبيان في صفحة جديدة عبر Google Forms. لا يتيح هذا الموقع الوصول إلى الردود الفردية أو جدول الإجابات.</p>
+      </div>
     </section>
 
     <section class="section about-section" id="about">
