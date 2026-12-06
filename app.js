@@ -26,6 +26,30 @@ function setMenuOpen(isOpen) {
   menuToggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
 }
 
+function buildSubmissionPayload(form) {
+  const formData = new FormData(form);
+  const title = String(formData.get("title") || "").trim();
+  const description = String(formData.get("description") || "").trim();
+  const location = String(formData.get("location") || "").trim();
+  const category = String(formData.get("category") || "").trim();
+  const turnstileToken = String(form.querySelector('[name="cf-turnstile-response"]')?.value || "").trim();
+
+  // Apps Script currently reads e.parameter.payload and expects these fields.
+  // The title and approximate location are folded into the description.
+  const details = [title, description, location ? `الموقع التقريبي: ${location}` : ""]
+    .filter(Boolean)
+    .join("\\n");
+
+  return {
+    category,
+    description: details,
+    name: "",
+    phone: "",
+    turnstileToken,
+    website: "",
+  };
+}
+
 function showStatus(container, title, message, kind = "success") {
   if (!container) return;
   const heading = document.createElement("strong");
@@ -78,6 +102,16 @@ issueForm?.addEventListener("submit", (event) => {
     showStatus(issueFormStatus, "الإرسال الحقيقي غير مفعّل", "يلزم استكمال اختبار نقطة الاستقبال قبل تفعيل إرسال البلاغات.", "error");
     return;
   }
+  const preparedPayload = buildSubmissionPayload(issueForm);
+  if (!preparedPayload.turnstileToken) {
+    showStatus(issueFormStatus, "التحقق الأمني غير مكتمل", "أكمل اختبار Cloudflare Turnstile أولاً. لم يتم إرسال أي بيانات.", "error");
+    return;
+  }
+  if (!preparedPayload.category || !preparedPayload.description || preparedPayload.description.length > 1000) {
+    showStatus(issueFormStatus, "البيانات غير مكتملة", "تحقق من المجال والوصف، واجعل مجموع العنوان والوصف والموقع ضمن 1000 حرف. لم يتم إرسال أي بيانات.", "error");
+    return;
+  }
+
   if (!issueForm.checkValidity()) {
     issueForm.reportValidity();
     return;
@@ -97,7 +131,7 @@ issueForm?.addEventListener("submit", (event) => {
   showStatus(
     issueFormStatus,
     "تمت المحاكاة بنجاح",
-    `المرجع التجريبي ${reference} لمجال «${selectedCategory}». يمكنك تجربته في قسم المتابعة قبل إعادة تحميل الصفحة. لم تُحفظ أي بيانات ولم يتم إرسالها.`,
+    `المرجع التجريبي ${reference} لمجال «${selectedCategory}». تم فحص توافق الحقول محلياً ووجود رمز Turnstile؛ لم يُرسل الطلب إلى Apps Script ولم تُحفظ أي بيانات.`,
   );
 });
 
