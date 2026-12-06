@@ -1,0 +1,141 @@
+/**
+ * Sawt Ouled Bounar — isolated TEST endpoint only.
+ *
+ * Required Script Properties:
+ *   ENVIRONMENT = TEST
+ *   TEST_SPREADSHEET_ID = ID of a dedicated TEST spreadsheet (never production)
+ *   TURNSTILE_TEST_SECRET = test widget secret (never commit or share)
+ *   TURNSTILE_ALLOWED_HOSTNAME = exact authorized preview hostname
+ *
+ * This script intentionally refuses to run without explicit TEST configuration.
+ */
+const TEST_TAB_NAME = "TEST_ISSUES";
+const TEST_HEADERS = [
+  "الرقم المرجعي",
+  "تاريخ الاختبار",
+  "مجال الانشغال",
+  "وصف تجريبي",
+  "الحالة"
+];
+const ALLOWED_CATEGORIES = [
+  "الكهرباء والإنارة",
+  "مياه الشرب",
+  "الصرف الصحي",
+  "الطرقات والأرصفة",
+  "النظافة والنفايات",
+  "النقل والمواصلات",
+  "الأمن والسلامة",
+  "الشواطئ والمساحات",
+  "المدارس والمرافق",
+  "التهيئة والعمران",
+  "الشباب والمجتمع",
+  "انشغال آخر"
+];
+
+function doGet() {
+  return json_({ success: true, service: "Sawt Ouled Bounar TEST", status: "ready", environment: "TEST" });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    const props = PropertiesService.getScriptProperties();
+    if (props.getProperty("ENVIRONMENT") !== "TEST") {
+      return json_({ success: false, error: "TEST_ENVIRONMENT_NOT_CONFIGURED" });
+    }
+
+    const raw = e && e.parameter && e.parameter.payload;
+    if (!raw) return json_({ success: false, error: "MISSING_PAYLOAD" });
+
+    let data;
+    try { data = JSON.parse(raw); }
+    catch (_) { return json_({ success: false, error: "INVALID_JSON" }); }
+
+    if (String(data.website || "").trim()) {
+      return json_({ success: false, error: "HONEYPOT_REJECTED" });
+    }
+
+    const category = clean_(data.category, 80);
+    const description = clean_(data.description, 1000);
+    const token = String(data.turnstileToken || "").trim();
+
+    if (!ALLOWED_CATEGORIES.includes(category)) {
+      return json_({ success: false, error: "INVALID_CATEGORY" });
+    }
+    if (!description || description.length > 1000) {
+      return json_({ success: false, error: "INVALID_DESCRIPTION" });
+    }
+    if (!token) return json_({ success: false, error: "MISSING_TURNSTILE_TOKEN" });
+
+    const verification = verifyTestTurnstile_(token, props);
+    if (!verification.success) {
+      return json_({ success: false, error: "TURNSTILE_REJECTED" });
+    }
+
+    const spreadsheetId = props.getProperty("TEST_SPREADSHEET_ID");
+    if (!spreadsheetId) return json_({ success: false, error: "TEST_SPREADSHEET_ID_NOT_SET" });
+
+    lock.waitLock(15000);
+    const ss = SpreadsheetApp.openById(spreadsheetId);
+    let sheet = ss.getSheetByName(TEST_TAB_NAME);
+    if (!sheet) sheet = ss.insertSheet(TEST_TAB_NAME);
+    if (sheet.getLastRow() === 0) {
+      sheet.getRange(1, 1, 1, TEST_HEADERS.length).setValues([TEST_HEADERS]);
+    } else {
+      const actual = sheet.getRange(1, 1, 1, TEST_HEADERS.length).getDisplayValues()[0];
+      if (JSON.stringify(actual) !== JSON.stringify(TEST_HEADERS)) {
+        return json_({ success: false, error: "TEST_HEADERS_MISMATCH" });
+      }
+    }
+
+    const reference = "TEST-OB-" + Utilities.getUuid().slice(0, 8).toUpperCase();
+    sheet.appendRow([
+      reference,
+      new Date(),
+      safeCell_(category),
+      safeCell_(description),
+      "اختبار — غير حقيقي"
+    ]);
+    return json_({ success: true, reference: reference, status: "TEST_ONLY" });
+  } catch (err) {
+    return json_({ success: false, error: "TEST_SERVER_ERROR" });
+  } finally {
+    if (lock.hasLock()) lock.releaseLock();
+  }
+}
+
+function verifyTestTurnstile_(token, props) {
+  const secret = props.getProperty("TURNSTILE_TEST_SECRET");
+  const allowedHostname = props.getProperty("TURNSTILE_ALLOWED_HOSTNAME");
+  if (!secret || !allowedHostname) return { success: false };
+
+  const response = UrlFetchApp.fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "post",
+    payload: { secret: secret, response: token },
+    muteHttpExceptions: true
+  });
+  if (response.getResponseCode() !== 200) return { success: false };
+
+  const result = JSON.parse(response.getContentText() || "{}");
+  return {
+    success: result.success === true && result.hostname === allowedHostname
+  };
+}
+
+function clean_(value, maxLength) {
+  return String(value == null ? "" : value)
+    .replace(/[\\u0000-\\u001F\\u007F]/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function safeCell_(value) {
+  const text = String(value == null ? "" : value);
+  return /^[=+\\-@\\t\\r]/.test(text) ? "'" + text : text;
+}
+
+function json_(value) {
+  return ContentService
+    .createTextOutput(JSON.stringify(value))
+    .setMimeType(ContentService.MimeType.JSON);
+}
