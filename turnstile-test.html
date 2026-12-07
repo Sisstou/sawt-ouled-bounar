@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123b35">
+  <title>اختبار Turnstile — صوت أولاد بونار</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f5f3ed; color: #183b35; }
+    body { margin: 0; padding: 24px 16px; }
+    main { max-width: 620px; margin: 7vh auto; padding: 28px; background: #fff; border: 1px solid #e4dfd2; border-radius: 18px; box-shadow: 0 12px 36px #183b3512; }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    p { line-height: 1.8; }
+    .notice { padding: 12px 14px; border-radius: 10px; background: #f5f0df; color: #55451c; }
+    #turnstile-widget { margin: 22px 0; min-height: 66px; }
+    button { border: 0; border-radius: 10px; padding: 13px 22px; background: #174c41; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    #status { margin-top: 18px; min-height: 3em; }
+    .small { color: #596963; font-size: .9rem; }
+  </style>
+  <script>
+    let turnstileToken = "";
+    let widgetReady = false;
+
+    function onTurnstileLoad() {
+      if (!window.turnstile || widgetReady) return;
+      widgetReady = true;
+      window.turnstile.render("#turnstile-widget", {
+        sitekey: "0x4AAAAAAGjDwi6fiGRlewZP",
+        callback: function (token) {
+          turnstileToken = token;
+          document.getElementById("send-test").disabled = false;
+          document.getElementById("status").textContent = "تم التحقق من المتصفح. يمكنك إرسال الاختبار التقني.";
+        },
+        "expired-callback": function () {
+          turnstileToken = "";
+          document.getElementById("send-test").disabled = true;
+          document.getElementById("status").textContent = "انتهت صلاحية الرمز. أعد إكمال التحقق.";
+        },
+        "error-callback": function () {
+          turnstileToken = "";
+          document.getElementById("send-test").disabled = true;
+          document.getElementById("status").textContent = "تعذر تحميل التحقق. أعد تحميل الصفحة وحاول مرة أخرى.";
+        }
+      });
+    }
+
+    function submitTestOnly() {
+      if (!turnstileToken) return;
+      const payload = {
+        category: "انشغال آخر",
+        description: "اختبار تقني فقط — لا يمثل بلاغاً حقيقياً",
+        website: "",
+        turnstileToken: turnstileToken
+      };
+      document.getElementById("payload").value = JSON.stringify(payload);
+      document.getElementById("send-test").disabled = true;
+      document.getElementById("status").textContent = "أُرسل طلب الاختبار إلى خادم TEST. حدّث ورقة TEST_ISSUES بعد لحظات للتحقق من تسجيله.";
+      document.getElementById("test-form").submit();
+      turnstileToken = "";
+    }
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
+</head>
+<body>
+  <main>
+    <h1>اختبار الحماية — صوت أولاد بونار</h1>
+    <p class="notice"><strong>بيئة اختبار فقط.</strong> هذه الصفحة لا تعدّل نموذج الموقع العام ولا ترسل بلاغاً حقيقياً. عند الضغط على الزر، ترسل سجلاً اصطناعياً واحداً إلى جدول الاختبار المنفصل.</p>
+    <p>أكمل تحقق Cloudflare أدناه. لن يتفعّل زر الإرسال إلا بعد حصول الصفحة على رمز Turnstile.</p>
+    <div id="turnstile-widget" aria-label="التحقق من Cloudflare"></div>
+    <button id="send-test" type="button" disabled onclick="submitTestOnly()">إرسال اختبار تقني واحد</button>
+    <p id="status" role="status" aria-live="polite">بانتظار تحميل Cloudflare Turnstile…</p>
+    <p class="small">بعد الإرسال، افتح جدول TEST_ISSUES وتحقق من ظهور صف يحمل الحالة «اختبار — غير حقيقي». لا تُدخل أسماء أو أرقام هواتف أو أي بيانات شخصية.</p>
+  </main>
+  <form id="test-form" method="post" action="https://script.google.com/macros/s/AKfycbyxL1lYi99oItcDVhF8SnFmr7Xs9twBTUwnR8YbcCbKdfMlUjyM4RtXHW2FU4cMiqk5/exec" target="test-response-frame" hidden>
+    <input id="payload" name="payload" type="hidden" value="">
+  </form>
+  <iframe name="test-response-frame" title="استجابة خادم الاختبار" hidden></iframe>
+</body>
+</html>
