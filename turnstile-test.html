@@ -17,6 +17,7 @@
     button { border: 0; border-radius: 10px; padding: 13px 22px; background: #174c41; color: white; font: inherit; font-weight: 700; cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     #status { margin-top: 18px; min-height: 3em; }
+    #test-response-frame { display: block; width: 100%; min-height: 170px; margin-top: 14px; border: 1px solid #c9d5cf; border-radius: 10px; background: #fbfcfa; }
     .small { color: #596963; font-size: .9rem; }
   </style>
   <script>
@@ -56,7 +57,7 @@
       };
       document.getElementById("payload").value = JSON.stringify(payload);
       document.getElementById("send-test").disabled = true;
-      document.getElementById("status").textContent = "أُرسل طلب الاختبار إلى خادم TEST. حدّث ورقة TEST_ISSUES بعد لحظات للتحقق من تسجيله.";
+      document.getElementById("status").textContent = "تم إرسال الطلب إلى خادم TEST. ستظهر استجابة الخادم في المربع أدناه؛ ابحث عن success: true أو رسالة الخطأ.";
       document.getElementById("test-form").submit();
       turnstileToken = "";
     }
@@ -76,6 +77,6 @@
   <form id="test-form" method="post" action="https://script.google.com/macros/s/AKfycbyxL1lYi99oItcDVhF8SnFmr7Xs9twBTUwnR8YbcCbKdfMlUjyM4RtXHW2FU4cMiqk5/exec" target="test-response-frame" hidden>
     <input id="payload" name="payload" type="hidden" value="">
   </form>
-  <iframe name="test-response-frame" title="استجابة خادم الاختبار" hidden></iframe>
+  <iframe id="test-response-frame" name="test-response-frame" title="رد خادم الاختبار — اقرأ نتيجة success أو رسالة الخطأ"></iframe>
 </body>
 </html>
