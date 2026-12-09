@@ -23,5 +23,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check Apps Script template syntax (compile only)
+        run: node --check < apps-script-test/Code.gs
       - name: Run built-in Node.js tests
         run: node --test tests/*.test.cjs
