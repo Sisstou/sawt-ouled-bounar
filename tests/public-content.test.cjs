@@ -22,6 +22,10 @@ class Element {
   appendChild(node) { this.children.push(node); return node; }
   addEventListener(name, callback) { this.listeners[name] = callback; }
   querySelectorAll() { return []; }
+  querySelector(selector) {
+    if (selector === '[name="cf-turnstile-response"]') return { value: 'TEST-TOKEN' };
+    return null;
+  }
   classList = { toggle() {}, contains() { return false; } };
   checkValidity() { return true; }
   reportValidity() {}
@@ -43,7 +47,18 @@ function runScript(filename, { ids, payload, fetchError, httpOk = true } = {}) {
     if (fetchError) throw fetchError;
     return { ok: httpOk, json: async () => payload };
   };
-  const context = { document, fetch, Intl, Date, Number, Set, Array, Error, Promise, Math, JSON, window: { matchMedia: () => ({ matches: false }) } };
+  class FormDataMock {
+    constructor(form) { this.form = form; }
+    get(name) {
+      const ids = { title: 'issueTitle', description: 'issueDescription', location: 'issueLocation', category: 'issueCategory' };
+      if (name === 'title') return elements[ids.title]?.value || 'عنوان تجريبي';
+      if (name === 'description') return elements[ids.description]?.value || 'وصف تجريبي';
+      if (name === 'location') return elements[ids.location]?.value || '';
+      if (name === 'category') return elements[ids.category]?.value || '';
+      return '';
+    }
+  }
+  const context = { document, fetch, FormData: FormDataMock, Intl, Date, Number, Set, Array, Error, Promise, Math, JSON, window: { matchMedia: () => ({ matches: false }) } };
   vm.runInNewContext(read(filename), context, { filename });
   return new Promise((resolve) => setImmediate(() => resolve({ elements, fetchCalls, context })));
 }
@@ -181,7 +196,7 @@ test('experimental issue flow: does not call a backend or persist data', () => {
 test('experimental issue flow: every newly generated reference is registered for session tracking', () => {
   const script = read('app.js');
   assert.match(script, /demoTrackingData\[reference\]\s*=\s*\{/);
-  assert.match(script, /يمكنك تجربته في قسم المتابعة قبل إعادة تحميل الصفحة/);
+  assert.match(script, /جرّب مرجعاً أنشأته للتو أو DEMO-001 أو DEMO-002 أو DEMO-003/);
   assert.match(script, /تختفي الإحالات المنشأة عند إعادة تحميل الصفحة/);
   assert.match(script, /let nextDemoNumber = 9/);
 });
@@ -207,7 +222,7 @@ test('experimental tracking: accepts valid records and rejects inherited or unkn
   elements.issueCategory.value = 'النظافة والنفايات';
   submit('issueForm');
   assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-009/);
-  assert.match(elements.issueFormStatus.textContent, /لم تُحفظ أي بيانات ولم يتم إرسالها/);
+  assert.match(elements.issueFormStatus.textContent, /لم يُرسل الطلب إلى Apps Script ولم تُحفظ أي بيانات/);
 
   elements.trackingReference.value = 'DEMO-009';
   submit('trackingForm');
