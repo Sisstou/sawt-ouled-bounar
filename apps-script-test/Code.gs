@@ -9,6 +9,7 @@
  *
  * This script intentionally refuses to run without explicit TEST configuration.
  */
+const EXPECTED_TEST_SPREADSHEET_ID = "1P8FjkA9xbn83gLPlnvOJtGd2XwNIrjC_sen9LDzMdCU";
 const TEST_TAB_NAME = "TEST_ISSUES";
 const TEST_HEADERS = [
   "الرقم المرجعي",
@@ -44,6 +45,16 @@ function doPost(e) {
       return json_({ success: false, error: "TEST_ENVIRONMENT_NOT_CONFIGURED" });
     }
 
+    // Fail closed: TEST may write only to the single, explicitly approved TEST sheet.
+    // This prevents a mistaken Script Property from redirecting writes to production.
+    const spreadsheetId = props.getProperty("TEST_SPREADSHEET_ID");
+    if (!spreadsheetId) {
+      return json_({ success: false, error: "TEST_SPREADSHEET_ID_NOT_SET" });
+    }
+    if (spreadsheetId !== EXPECTED_TEST_SPREADSHEET_ID) {
+      return json_({ success: false, error: "TEST_SPREADSHEET_ID_NOT_ALLOWED" });
+    }
+
     const raw = e && e.parameter && e.parameter.payload;
     if (!raw) return json_({ success: false, error: "MISSING_PAYLOAD" });
 
@@ -71,9 +82,6 @@ function doPost(e) {
     if (!verification.success) {
       return json_({ success: false, error: "TURNSTILE_REJECTED" });
     }
-
-    const spreadsheetId = props.getProperty("TEST_SPREADSHEET_ID");
-    if (!spreadsheetId) return json_({ success: false, error: "TEST_SPREADSHEET_ID_NOT_SET" });
 
     lock.waitLock(15000);
     const ss = SpreadsheetApp.openById(spreadsheetId);
