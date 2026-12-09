@@ -1,79 +1,70 @@
-# Issue Submission Integration Test Plan
+# خطة اختبار استقبال بلاغات الموقع
 
-## Scope and safety boundary
+## النطاق وحدود السلامة
 
-This plan covers the first release's text-only issue submission flow for the Sawt Ouled Bounar website.
+تغطي هذه الخطة نموذج البلاغات النصي للمرحلة الأولى من موقع صوت سكان حي أولاد بونار.
 
-- Target branch: `development/community-platform`.
-- The public website remains in demo mode.
-- Do not change `main`, publish a production release, or enable real submissions as part of these tests.
-- Do not send test POST requests to the currently configured Apps Script `/exec` endpoint: its current handler can append a row to the connected spreadsheet.
-- Do not use real names, phone numbers, precise home addresses, or real incident details.
-- Do not place Turnstile secret keys, access tokens, or spreadsheet credentials in this repository.
-- The production spreadsheet and its permissions must remain unchanged.
+- فرع التطوير: `development/community-platform`.
+- الواجهة العامة تبقى في وضع `demo`.
+- لا تعدّل `main` ولا تنشر نسخة إنتاجية ولا تفعّل البلاغات الحقيقية ضمن هذه الاختبارات.
+- لا ترسل طلبات اختبار إلى أي عنوان Apps Script متصل بجدول الإنتاج.
+- استخدم نصوصاً اصطناعية واضحة فقط؛ لا تستخدم أسماء أو أرقام هواتف أو عناوين دقيقة أو تفاصيل حوادث حقيقية.
+- لا تضع مفاتيح Turnstile السرية أو رموز الوصول أو بيانات جداول البيانات في المستودع.
+- لا تغيّر جدول الإنتاج أو صلاحياته.
 
-## Current verified state
+## الحالة التي تم التحقق منها
 
-- The browser displays the Cloudflare Turnstile widget on the Vercel preview.
-- The current front-end configuration is `mode: "demo"` with an empty `webAppUrl`.
-- The current submit handler performs local validation and does not send a network request.
-- The Apps Script handler expects a form parameter named `payload` containing JSON. The website integration must match this contract or be changed only after an explicit review.
-- A successful Turnstile challenge in the browser does not prove server-side token verification.
+- توجد بيئة Apps Script منفصلة للاختبار وجدول TEST منفصل بحسب إعداد العمل الجاري.
+- رابط Web App للاختبار يعيد استجابة جاهزية تتضمن `success: true` و`service: Sawt Ouled Bounar TEST` و`environment: TEST`.
+- اختبار محلي داخل Apps Script لغياب رمز Turnstile أعاد `MISSING_TURNSTILE_TOKEN` ونجح اختبار الرفض.
+- اختبار الرمز غير الصالح **لم يُثبت نجاحه بعد**؛ المحاولات الأخيرة أعادت `MISSING_TURNSTILE_TOKEN` بدلاً من رفض الرمز غير الصالح. يجب مطابقة دالة الاختبار مع بنية الطلب التي تقرؤها نسخة `doPost` المنشورة.
+- نجاح التحدي في المتصفح أو ظهور إحصائيات Turnstile لا يثبت وحده أن طلباً محدداً تحقق منه الخادم أو أنه كُتب إلى جدول TEST.
+- إعداد الموقع الحالي في `app.js` هو `mode: "demo"` و`webAppUrl` فارغ؛ معالج الإرسال لا ينفذ طلب شبكة.
 
-## Required isolated test environment
+## عقد الطلب
 
-Before any end-to-end POST test, prepare all of the following separately from production:
+يجب مطابقة الواجهة ونسخة Apps Script المنشورة فعلياً قبل أي اختبار تكامل. لا تفترض أن ملف القالب في GitHub مطابق للنسخة المنشورة.
 
-1. A dedicated test Google Spreadsheet, owned by the project administrator, with a clearly labelled test-only tab.
-2. A separate copy of the Apps Script project deployed as a test Web App and connected only to that test spreadsheet.
-3. Test-only Script Properties, including the Turnstile secret for the preview hostname. Never copy secrets into source files or GitHub.
-4. A test deployment URL stored only in an approved deployment configuration; do not put it in the public website until the endpoint review is complete.
-5. A clear way to inspect test rows and Apps Script execution logs without granting public access to the spreadsheet.
+تحقق من أسماء الحقول وطريقة الإرسال وحدودها، ومنها:
 
-If the separate spreadsheet and script have not been created and verified, stop before POST testing.
+- `category`: قيمة واحدة من قائمة التصنيفات المعتمدة.
+- `description`: عنوان ووصف وموقع تقريبي اختياري ضمن حد الطول المعتمد.
+- `name` و`phone`: فارغان في المرحلة الأولى ما لم يعتمد قرار جديد.
+- `turnstileToken`: رمز المتصفح الذي يجب التحقق منه على الخادم.
+- `website`: حقل honeypot؛ يجب رفض أي قيمة غير فارغة.
+- طريقة تمرير الحمولة: يجب أن تطابق تماماً ما تقرؤه دالة `doPost` المنشورة، سواء كانت `payload` ضمن معاملات النموذج أو جسماً آخر معتمداً.
 
-## Contract checks
+التحقق من المتصفح ليس بديلاً عن التحقق من الخادم.
 
-Confirm the website payload and Apps Script handler agree on:
+## تسلسل الاختبارات
 
-- `category`: one value from the approved category list.
-- `description`: title, description, and optional approximate location combined within the server-side length limit.
-- `name` and `phone`: blank unless a separately approved product decision changes this.
-- `turnstileToken`: the browser-issued token, verified server-side with Cloudflare.
-- `website`: honeypot field; any non-empty value must be rejected.
-- `payload`: JSON string passed using the request encoding expected by Apps Script.
+تُنفذ جميع اختبارات POST على نسخة TEST المنفصلة وجدول TEST فقط:
 
-The server must independently validate every field. Client-side validation is not a security boundary.
+1. **GET readiness:** التأكد من استجابة الجاهزية.
+2. **رمز مفقود:** رفض الطلب دون إضافة صف.
+3. **رمز غير صالح أو منتهي:** رفض الطلب دون إضافة صف.
+4. **honeypot ممتلئ:** رفض الطلب دون إضافة صف.
+5. **تصنيف غير مسموح:** رفض الطلب دون إضافة صف.
+6. **وصف فارغ أو طويل:** رفض الطلب دون إضافة صف.
+7. **قيمة تشبه صيغة Spreadsheet:** التأكد من عدم تنفيذها كصيغة.
+8. **رمز صالح وبيانات اصطناعية:** إضافة صف اختبار واحد فقط إلى جدول TEST.
+9. **طلبات متزامنة:** التأكد من عدم حدوث تصادم أو كتابة جزئية.
+10. **قراءة الاستجابة:** لا تعرض الواجهة نجاحاً إلا بعد استجابة خادم قابلة للقراءة تؤكد الحفظ؛ لا تستخدم `no-cors` ولا تعتبر الاستجابة المعتمة نجاحاً.
+11. **الخصوصية:** لا تظهر البيانات الفردية أو الأسرار في الصفحة العامة أو سجلات الزوار.
+12. **اختبار عدم الاتصال:** التأكد أن الموقع العام يبقى في وضع `demo` ولا يستدعي نقطة TEST تلقائياً.
 
-## Test sequence
+## معايير القبول
 
-Run these checks only against the isolated test deployment and test spreadsheet:
+لا يصبح التكامل جاهزاً للإنتاج حتى:
 
-1. **GET readiness:** confirm the test Web App returns its expected ready response.
-2. **Valid synthetic submission:** submit a clearly artificial report and confirm exactly one row is added to the test tab.
-3. **Turnstile missing:** reject the request and add no row.
-4. **Turnstile invalid or expired:** reject the request and add no row.
-5. **Honeypot populated:** reject the request and add no row.
-6. **Invalid category:** reject the request and add no row.
-7. **Empty or overlong description:** reject the request and add no row.
-8. **Formula-like input:** confirm spreadsheet-safe handling prevents a value from being interpreted as a formula.
-9. **Concurrent requests:** confirm locking prevents row collisions or partial writes.
-10. **Response handling:** confirm the browser can read the actual response and displays success only after the server confirms the write. Do not use `no-cors` or treat an opaque response as success.
-11. **Privacy check:** confirm no personal data is included in public pages, logs exposed to visitors, or client-side tracking data.
-12. **Regression:** confirm the public preview remains in demo mode and the test endpoint is not called by default.
+- تنجح جميع حالات الرفض من جهة الخادم مع صفر صفوف مضافة.
+- ينجح اختبار واحد ببيانات اصطناعية ويضيف صفاً واحداً إلى TEST فقط.
+- تكون استجابة المتصفح قابلة للقراءة وموثوقة.
+- يُثبت التحقق الخادمي من Turnstile، بما فيه رفض الرمز المفقود وغير الصالح.
+- تبقى جداول البيانات خاصة.
+- تبقى الواجهة العامة في وضع التجربة إلى حين موافقة مستقلة.
+- تُراجع دورة الطلب والاستجابة وإعدادات النشر مراجعة كاملة.
 
-## Acceptance criteria
+## الحالة الحالية
 
-The integration is not ready for production until:
-
-- All negative tests are rejected server-side with zero rows written.
-- The valid synthetic test creates exactly one test row.
-- The browser receives a readable, trustworthy success response.
-- Turnstile server-side verification is confirmed.
-- Spreadsheet access remains restricted to the administrator.
-- The front-end remains demo-only until a separate production approval is given.
-- A reviewer has checked the complete request/response flow and deployment settings.
-
-## Current status
-
-**BLOCKED before end-to-end POST testing.** The isolated test spreadsheet and isolated Apps Script deployment still need to be created and verified. The current production-connected endpoint must not be used for test writes.
+**الاختبار الأمني الجزئي ناجح، لكن التكامل غير جاهز.** تم التحقق من GET ورفض الرمز المفقود. ما زال رفض الرمز غير الصالح غير مثبت، كما أن الموقع العام لا يرسل إلى Apps Script. لذلك لا تُفعّل البلاغات الحقيقية ولا تغيّر إعدادات الإنتاج.
