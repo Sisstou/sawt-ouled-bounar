@@ -193,6 +193,11 @@ test('experimental issue flow: does not call a backend or persist data', () => {
   assert.match(script, /textContent/);
   assert.match(script, /DEMO-001/);
 });
+test('issue payload joins fields with real line breaks', () => {
+  const script = read('app.js');
+  assert.match(script, /\.join\("\\n"\)/);
+});
+
 test('experimental issue flow: every newly generated reference is registered for session tracking', () => {
   const script = read('app.js');
   assert.match(script, /demoTrackingData\[reference\]\s*=\s*\{/);
