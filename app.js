@@ -38,7 +38,7 @@ function buildSubmissionPayload(form) {
   // The title and approximate location are folded into the description.
   const details = [title, description, location ? `الموقع التقريبي: ${location}` : ""]
     .filter(Boolean)
-    .join("\\n");
+    .join("\n");
 
   return {
     category,
