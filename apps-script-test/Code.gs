@@ -122,16 +122,60 @@ function verifyTestTurnstile_(token, props) {
   };
 }
 
+/**
+ * Safe negative test: constructs the exact e.parameter.payload shape expected
+ * by doPost. A deliberately invalid token must be rejected before Sheets opens.
+ * Run manually from the TEST project only after setting TEST Script Properties.
+ */
+function testInvalidTokenOnly() {
+  const result = doPost({
+    parameter: {
+      payload: JSON.stringify({
+        category: "انشغال آخر",
+        description: "اختبار تقني — رمز غير صالح — لا يمثل بلاغاً حقيقياً",
+        turnstileToken: "INVALID_TEST_TOKEN",
+        website: ""
+      })
+    }
+  });
+  const body = JSON.parse(result.getContent());
+  if (body.error !== "TURNSTILE_REJECTED") {
+    throw new Error("FAIL: expected TURNSTILE_REJECTED; received " + String(body.error || "no error"));
+  }
+  Logger.log("PASS: invalid Turnstile token rejected before any spreadsheet write.");
+  return body;
+}
+
+/** Safe negative test: no token is supplied and no external request is made. */
+function testMissingTokenOnly() {
+  const result = doPost({
+    parameter: {
+      payload: JSON.stringify({
+        category: "انشغال آخر",
+        description: "اختبار تقني — رمز مفقود — لا يمثل بلاغاً حقيقياً",
+        turnstileToken: "",
+        website: ""
+      })
+    }
+  });
+  const body = JSON.parse(result.getContent());
+  if (body.error !== "MISSING_TURNSTILE_TOKEN") {
+    throw new Error("FAIL: expected MISSING_TURNSTILE_TOKEN; received " + String(body.error || "no error"));
+  }
+  Logger.log("PASS: missing Turnstile token rejected.");
+  return body;
+}
+
 function clean_(value, maxLength) {
   return String(value == null ? "" : value)
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/[\\u0000-\\u001F\\u007F]/g, " ")
     .trim()
     .slice(0, maxLength);
 }
 
 function safeCell_(value) {
   const text = String(value == null ? "" : value);
-  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+  return /^[=+\\-@\\t\\r]/.test(text) ? "'" + text : text;
 }
 
 function json_(value) {
