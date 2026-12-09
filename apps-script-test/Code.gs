@@ -168,14 +168,14 @@ function testMissingTokenOnly() {
 
 function clean_(value, maxLength) {
   return String(value == null ? "" : value)
-    .replace(/[\\u0000-\\u001F\\u007F]/g, " ")
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
     .trim()
     .slice(0, maxLength);
 }
 
 function safeCell_(value) {
   const text = String(value == null ? "" : value);
-  return /^[=+\\-@\\t\\r]/.test(text) ? "'" + text : text;
+  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
 }
 
 function json_(value) {
