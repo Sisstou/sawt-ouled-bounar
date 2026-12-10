@@ -1,0 +1,25 @@
+.back-home{min-height:44px;display:inline-flex;align-items:center;color:var(--green-2);font-size:14px;font-weight:600}
+.complaints-page{max-width:980px;margin:0 auto;padding:58px 24px 76px}
+.complaints-intro{text-align:center;max-width:720px;margin:0 auto 34px}
+.complaints-intro h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:10px 0;color:var(--green)}
+.complaints-intro p{color:var(--muted);font-size:16px;margin:0}
+.complaints-panel,.privacy-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);margin-bottom:20px}
+.availability-banner{display:flex;align-items:flex-start;gap:14px;background:#fff5e5;border:1px solid #ead5ad;border-radius:14px;padding:17px;margin-bottom:26px;color:#684b1d}
+.availability-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#ead5ad;font-weight:700}
+.availability-banner strong{display:block;font-size:16px}
+.availability-banner p{margin:3px 0 0;font-size:13px;line-height:1.8}
+.complaint-form-preview{max-width:680px;margin:auto}
+.complaint-form-preview h2,.privacy-panel h2{font-size:23px;margin:7px 0}
+.complaint-form-preview>p{font-size:14px;line-height:1.9}
+.complaint-form-preview label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.complaint-form-preview input,.complaint-form-preview select,.complaint-form-preview textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px;background:#f2f4f1;color:#65746d;opacity:1}
+.complaint-form-preview textarea{resize:vertical}
+.button-disabled{width:100%;margin-top:22px;background:#dfe5e0;color:#5e6e66;cursor:not-allowed}
+.privacy-panel{box-shadow:none}
+.privacy-panel h2{color:var(--green)}
+.privacy-panel ul{padding-right:22px;margin:12px 0 0}
+.privacy-panel li{padding:5px 0;color:var(--muted);font-size:14px;line-height:1.8}
+.separate-survey{text-align:center;padding:16px 10px 0}
+.separate-survey p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.separate-survey .button{display:inline-flex}
+@media(max-width:650px){.site-header{padding-inline:18px}.back-home{font-size:12px}.complaints-page{padding:38px 18px 55px}.complaints-panel,.privacy-panel{padding:18px;border-radius:16px}.availability-banner{padding:13px}.complaint-form-preview h2,.privacy-panel h2{font-size:20px}.complaints-intro p{font-size:14px}}
