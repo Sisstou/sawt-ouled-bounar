@@ -29,7 +29,7 @@ test('frontend payload contains every field consumed by doPost', () => {
   const server = read('apps-script-test/Code.gs');
   const payloadBlock = frontend.match(/function buildSubmissionPayload\(form\)[\s\S]*?return \{([\s\S]*?)\n  \};/)?.[1];
   assert.ok(payloadBlock, 'buildSubmissionPayload return object must exist');
-  const payloadFields = new Set([...payloadBlock.matchAll(/^\s*([A-Za-z_$][\w$]*):/gm)].map((match) => match[1]));
+  const payloadFields = new Set([...payloadBlock.matchAll(/^\s*([A-Za-z_$][\w$]*)\s*(?::|,)/gm)].map((match) => match[1]));
   const serverFields = [...server.matchAll(/data\.([A-Za-z_$][\w$]*)/g)].map((match) => match[1]);
   for (const field of new Set(serverFields)) {
     assert.ok(payloadFields.has(field), 'frontend payload is missing server field: ' + field);
