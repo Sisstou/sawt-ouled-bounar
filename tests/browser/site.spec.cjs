@@ -51,3 +51,47 @@ test('public page has no serious or critical automated accessibility violations'
   const serious = results.violations.filter(item => ['serious', 'critical'].includes(item.impact));
   expect(serious, JSON.stringify(serious.map(item => ({ id: item.id, help: item.help, nodes: item.nodes.length })), null, 2)).toEqual([]);
 });
+
+
+test('responsive layouts have no horizontal overflow at common phone, tablet and desktop widths', async ({ page }) => {
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+    expect(dimensions.document, `document overflow at ${width}px: ${JSON.stringify(dimensions)}`).toBeLessThanOrEqual(width);
+    expect(dimensions.body, `body overflow at ${width}px: ${JSON.stringify(dimensions)}`).toBeLessThanOrEqual(width);
+  }
+});
+
+test('all in-page navigation links resolve to an existing section', async ({ page }) => {
+  await page.goto('/');
+  const hashes = await page.locator('#mainNav a[href^="#"]').evaluateAll(links =>
+    links.map(link => link.getAttribute('href').slice(1))
+  );
+  expect(hashes.length).toBeGreaterThan(0);
+  for (const id of hashes) {
+    await expect(page.locator(`#${id}`), `missing navigation target #${id}`).toHaveCount(1);
+  }
+});
+
+test('survey opens a separate tab with safe external-link attributes', async ({ page }) => {
+  await page.goto('/');
+  const survey = page.getByRole('link', { name: /فتح الاستبيان والمشاركة/ });
+  await expect(survey).toHaveAttribute('target', '_blank');
+  await expect(survey).toHaveAttribute('rel', /noopener/);
+  await expect(survey).toHaveAttribute('rel', /noreferrer/);
+  await expect(survey).toHaveAttribute('href', /^https:\/\/forms\.gle\//);
+});
+
+test('complaints page has no serious or critical automated accessibility violations', async ({ page }) => {
+  await page.goto('/complaints.html');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  const serious = results.violations.filter(item => ['serious', 'critical'].includes(item.impact));
+  expect(serious, JSON.stringify(serious.map(item => ({ id: item.id, help: item.help, nodes: item.nodes.length })), null, 2)).toEqual([]);
+});
