@@ -1,5 +1,7 @@
 {
-  "status": "not_connected",\n  "privacyReview": "pending",\n  "suppressedCategories": null,
+  "status": "not_connected",
+  "privacyReview": "pending",
+  "suppressedCategories": null,
   "responseCount": null,
   "period": {
     "from": null,
