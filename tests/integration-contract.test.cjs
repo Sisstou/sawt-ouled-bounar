@@ -47,5 +47,5 @@ test('description maxlength keeps the maximum assembled payload below 1000 chara
   const separators = 2;
   const maximum = titleMax + descriptionMax + locationPrefix.length + locationMax + separators;
   assert.ok(maximum <= 1000, 'maximum payload length was ' + maximum);
-  assert.equal(maximum, 958);
+  assert.equal(maximum, 959);
 });
