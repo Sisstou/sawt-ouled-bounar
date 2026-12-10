@@ -91,7 +91,7 @@
 
     <section class="section" id="issues">
       <div class="section-heading">
-        <div><span class="eyebrow">ما الذي يحتاج إلى تحسين؟</span><h2>مجالات الانشغال في الحي</h2><p>اختر مجالاً للانتقال إلى النموذج التجريبي. لا تُرسل هذه الصفحة أي بيانات.</p></div>
+        <div><span class="eyebrow">ما الذي يحتاج إلى تحسين؟</span><h2>مجالات الانشغال في الحي</h2><p>اختر مجالاً للانتقال إلى النموذج التجريبي. لا تُرسل حقول البلاغ إلى خادم الاستقبال في هذه المعاينة.</p></div>
       </div>
       <div class="issue-grid" id="issueGrid">
         <button class="issue-card" type="button" data-category="الكهرباء والإنارة"><span class="issue-icon">💡</span><h3>الكهرباء والإنارة</h3><p>انقطاعات الكهرباء، أعمدة الإنارة والأماكن المظلمة.</p><span class="issue-card-action">اختيار المجال ←</span></button>
@@ -134,7 +134,7 @@
             <p class="form-footnote">اختبار ظهور Cloudflare Turnstile فقط؛ لا يتم إرسال البلاغ أو حفظه.</p>
           </div>
           <button class="button button-primary" type="submit">محاكاة الإرسال</button>
-          <p class="form-footnote">لا يستخدم هذا النموذج fetch أو localStorage ولا يتصل بأي خادم.</p>
+          <p class="form-footnote">لا يرسل هذا النموذج محتوى البلاغ إلى خادم الاستقبال ولا يحفظه. تُحمّل أداة Turnstile وتتصل بخدمة Cloudflare للتحقق من التحدي؛ لا تكتب معلومات شخصية في المعاينة.</p>
           <div id="issueFormStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
         </form>
         <aside class="demo-side"><span class="empty-state-icon" aria-hidden="true">✓</span><h3>كيف تعمل المحاكاة؟</h3><p>بعد الإرسال تظهر لك إحالة وهمية مثل <strong>DEMO-009</strong>. يمكنك إدخالها في قسم المتابعة، ثم إعادة تحميل الصفحة لتختفي المحاكاة.</p><a class="button button-quiet light-button" href="#tracking">انتقل إلى المتابعة</a></aside>
