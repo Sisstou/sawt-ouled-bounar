@@ -1,17 +1,39 @@
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
-menuToggle?.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
+function setMenuOpen(isOpen) {
+  if (!menuToggle || !mainNav) return;
+  mainNav.classList.toggle("open", isOpen);
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+}
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+  setMenuOpen(isOpen);
 });
 
 mainNav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle?.setAttribute("aria-expanded", "false");
+    setMenuOpen(false);
+    if (window.matchMedia("(max-width: 650px)").matches) {
+      const href = link.getAttribute("href") || "";
+      const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+      if (target) {
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
+    }
   });
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mainNav?.classList.contains("open")) {
+    setMenuOpen(false);
+    menuToggle?.focus();
+  }
+});
+
+document.getElementById("year")?.replaceChildren(
+  document.createTextNode(String(new Date().getFullYear())),
+);
