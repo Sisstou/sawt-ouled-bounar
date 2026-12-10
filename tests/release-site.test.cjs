@@ -47,12 +47,12 @@ test('no private test or admin surfaces are linked from the public homepage', ()
 
 test('public JavaScript avoids unsafe DOM injection and dynamic code execution sinks', () => {
   const js = read('app.js');
-  assert.doesNotMatch(js, /\\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\\.write|eval|Function)\\b/);
+  assert.doesNotMatch(js, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|Function)\b/);
 });
 
 test('links opened in a new tab include reverse-tabnabbing protections', () => {
   const html = read('index.html');
-  const externalNewTabLinks = html.match(/<a\\b[^>]*target="_blank"[^>]*>/g) || [];
+  const externalNewTabLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || [];
   assert.ok(externalNewTabLinks.length > 0, 'expected at least one external new-tab link');
   for (const tag of externalNewTabLinks) {
     assert.match(tag, /rel="[^"]*noopener[^"]*noreferrer[^"]*"/);
