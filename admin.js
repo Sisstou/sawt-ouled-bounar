@@ -54,12 +54,15 @@ function renderRecent(){
   ).join("");
 }
 function renderRows(){
-  const query=$("#reportSearch").value.trim().toLowerCase();
+  const query=$("#reportSearch").value.trim().toLocaleLowerCase("ar");
   const status=$("#statusFilter").value;
+  const category=$("#categoryFilter").value;
+  const sort=$("#dateSort").value;
   const rows=demoReports.filter(report=>
     (status==="all"||report.status===status)&&
-    (report.id.toLowerCase().includes(query)||report.category.toLowerCase().includes(query))
-  );
+    (category==="all"||report.category===category)&&
+    (report.id.toLocaleLowerCase("ar").includes(query)||report.category.toLocaleLowerCase("ar").includes(query))
+  ).sort((a,b)=>sort==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
   $("#reportRows").innerHTML=rows.map(report=>
     '<tr><td><b>'+escapeHTML(report.id)+'</b></td><td>'+escapeHTML(report.category)+'</td><td>'+escapeHTML(report.summary)+'</td><td>'+escapeHTML(report.date)+'</td><td>'+statusMarkup(report.status)+'</td><td><button type="button" class="row-action" data-cycle="'+escapeHTML(report.id)+'">تغيير الحالة</button></td></tr>'
   ).join("");
@@ -98,6 +101,31 @@ function showView(view){
 }
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 document.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.open)));
+function setupReportFilters(){
+  const toolbar=$(".toolbar");
+  const categoryLabel=document.createElement("label");
+  categoryLabel.className="filter-label";
+  categoryLabel.append(document.createTextNode("المجال"));
+  const categorySelect=document.createElement("select");
+  categorySelect.id="categoryFilter";
+  categorySelect.setAttribute("aria-label","تصفية حسب مجال الانشغال");
+  categorySelect.add(new Option("كل المجالات","all"));
+  [...new Set(demoReports.map(report=>report.category))].sort((a,b)=>a.localeCompare(b,"ar")).forEach(category=>categorySelect.add(new Option(category,category)));
+  categoryLabel.append(categorySelect);
+  const sortLabel=document.createElement("label");
+  sortLabel.className="filter-label";
+  sortLabel.append(document.createTextNode("ترتيب التاريخ"));
+  const sortSelect=document.createElement("select");
+  sortSelect.id="dateSort";
+  sortSelect.setAttribute("aria-label","ترتيب الانشغالات حسب التاريخ");
+  sortSelect.add(new Option("الأحدث أولاً","newest"));
+  sortSelect.add(new Option("الأقدم أولاً","oldest"));
+  sortLabel.append(sortSelect);
+  toolbar.append(categoryLabel,sortLabel);
+  categorySelect.addEventListener("change",renderRows);
+  sortSelect.addEventListener("change",renderRows);
+}
+setupReportFilters();
 $("#reportSearch").addEventListener("input",renderRows);
 $("#statusFilter").addEventListener("change",renderRows);
 $("#reportRows").addEventListener("click",event=>{
