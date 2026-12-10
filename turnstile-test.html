@@ -17,7 +17,6 @@
     button { border: 0; border-radius: 10px; padding: 13px 22px; background: #174c41; color: white; font: inherit; font-weight: 700; cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     #status { margin-top: 18px; min-height: 3em; }
-    #test-response-frame { display: block; width: 100%; min-height: 170px; margin-top: 14px; border: 1px solid #c9d5cf; border-radius: 10px; background: #fbfcfa; }
     .small { color: #596963; font-size: .9rem; }
   </style>
   <script>
@@ -97,7 +96,8 @@
       form.action = endpoint;
       document.getElementById("payload").value = JSON.stringify(payload);
       document.getElementById("send-test").disabled = true;
-      document.getElementById("status").textContent = "تم إرسال الطلب إلى خادم TEST. ستظهر استجابة الخادم في المربع أدناه؛ ابحث عن success: true أو رسالة الخطأ.";
+      document.getElementById("status").textContent = "فُتح تبويب لعرض استجابة خادم TEST. تحقق من ظهور success: true؛ وإذا ظهرت رسالة خطأ فسجّل نصها دون مشاركة أي رمز تحقق.";
+      form.target = "_blank";
       form.submit();
       turnstileToken = "";
     }
@@ -117,9 +117,8 @@
     <p id="status" role="status" aria-live="polite">بانتظار تحميل Cloudflare Turnstile…</p>
     <p class="small">بعد الإرسال، افتح جدول TEST_ISSUES وتحقق من ظهور صف يحمل الحالة «اختبار — غير حقيقي». لا تُدخل أسماء أو أرقام هواتف أو أي بيانات شخصية.</p>
   </main>
-  <form id="test-form" method="post" target="test-response-frame" hidden>
+  <form id="test-form" method="post" target="_blank" hidden>
     <input id="payload" name="payload" type="hidden" value="">
   </form>
-  <iframe id="test-response-frame" name="test-response-frame" title="رد خادم الاختبار — اقرأ نتيجة success أو رسالة الخطأ"></iframe>
 </body>
 </html>
