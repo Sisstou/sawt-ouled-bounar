@@ -1,0 +1,62 @@
+'use strict';
+const { test, expect } = require('@playwright/test');
+
+test('admin preview is clearly marked as demo and has no real sign-in', async ({ page }) => {
+  await page.goto('/admin.html');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByText('نسخة تجريبية ببيانات افتراضية فقط')).toBeVisible();
+  await expect(page.getByText('لا يوجد تسجيل دخول أو اتصال بقاعدة بيانات')).toBeVisible();
+  await expect(page.getByText('لا توجد بلاغات حقيقية')).toBeVisible();
+});
+
+test('reports can be searched, filtered by category and status, and sorted by date', async ({ page }) => {
+  await page.goto('/admin.html');
+  await page.getByRole('button', { name: /الانشغالات/ }).click();
+
+  const rows = page.locator('#reportRows tr');
+  await expect(rows).toHaveCount(8);
+
+  await page.locator('#categoryFilter').selectOption('مياه الشرب');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('DEMO-004');
+
+  await page.locator('#categoryFilter').selectOption('all');
+  await page.locator('#statusFilter').selectOption('new');
+  await expect(rows).toHaveCount(2);
+
+  await page.locator('#statusFilter').selectOption('all');
+  await page.locator('#dateSort').selectOption('oldest');
+  await expect(rows.first()).toContainText('DEMO-008');
+
+  await page.locator('#reportSearch').fill('DEMO-003');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('الكهرباء والإنارة');
+});
+
+test('status changes are local to the preview and reset after reload', async ({ page }) => {
+  await page.goto('/admin.html');
+  await page.getByRole('button', { name: /الانشغالات/ }).click();
+  const firstRow = page.locator('#reportRows tr').filter({ hasText: 'DEMO-001' });
+  await expect(firstRow).toContainText('جديد');
+  await firstRow.getByRole('button', { name: 'تغيير الحالة' }).click();
+  await expect(page.locator('#actionAnnouncement')).toContainText('التغيير محلي وغير محفوظ');
+  await expect(page.locator('#reportRows tr').filter({ hasText: 'DEMO-001' })).toContainText('قيد المراجعة');
+
+  await page.reload();
+  await page.getByRole('button', { name: /الانشغالات/ }).click();
+  await expect(page.locator('#reportRows tr').filter({ hasText: 'DEMO-001' })).toContainText('جديد');
+});
+
+test('mobile admin navigation opens and closes accessibly', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin.html');
+  const toggle = page.getByRole('button', { name: 'فتح قائمة الإدارة' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(page.locator('#sidebar')).toHaveClass(/open/);
+  await expect(page.getByRole('button', { name: 'إغلاق قائمة الإدارة' })).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#sidebar')).not.toHaveClass(/open/);
+  await expect(page.getByRole('button', { name: 'فتح قائمة الإدارة' })).toBeFocused();
+});
