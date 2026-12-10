@@ -104,3 +104,10 @@ test('eyebrow text uses a higher-contrast color on light backgrounds', () => {
   const css = read('styles.css');
   assert.match(css, /\.eyebrow\{color:#80602b;/);
 });
+
+test('tracking navigation and copy clearly identify the feature as a local demo', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('<a href="#tracking">متابعة تجريبية</a>'));
+  assert.ok(html.includes('<h2>متابعة تجريبية</h2>'));
+  assert.ok(html.includes('لا توجد حالياً نقطة خلفية للاستعلام عن بلاغات حقيقية'));
+});
