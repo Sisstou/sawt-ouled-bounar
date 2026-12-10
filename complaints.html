@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b35">
-  <meta name="description" content="صفحة تسجيل انشغال سكان حي أولاد بونار. استقبال البلاغات قيد التفعيل.">
-  <title>تسجيل انشغال | صوت سكان حي أولاد بونار</title>
+  <meta name="description" content="نموذج تجريبي محلي لعرض طريقة تسجيل انشغالات سكان حي أولاد بونار. لا يستقبل بلاغات حقيقية.">
+  <title>نموذج تجريبي للانشغالات | صوت سكان حي أولاد بونار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,62 +21,82 @@
     </a>
     <a class="back-home" href="index.html">العودة إلى الرئيسية ←</a>
   </header>
+
   <main id="main-content" class="complaints-page" tabindex="-1">
     <section class="complaints-intro">
-      <span class="eyebrow">مشاركة السكان</span>
-      <h1>تسجيل انشغال أو شكوى</h1>
-      <p>خصصنا هذه الصفحة لاستقبال انشغالات سكان حي أولاد بونار المتعلقة بالخدمات والمرافق والحياة اليومية.</p>
+      <span class="eyebrow">نسخة تصميم تجريبية فقط</span>
+      <h1>نموذج تسجيل انشغال</h1>
+      <p>مساحة مقترحة لعرض مشاكل الخدمات والمرافق والحياة اليومية في حي أولاد بونار، دون إنشاء حساب أو إدخال بيانات تعريفية.</p>
     </section>
 
     <section class="complaints-panel" aria-labelledby="formTitle">
-      <div class="availability-banner" role="status">
+      <div class="availability-banner demo-banner" role="status">
         <span class="availability-icon" aria-hidden="true">!</span>
         <div>
-          <strong>استقبال البلاغات غير مفعّل حالياً</strong>
-          <p>نعمل على استكمال الربط الآمن وحماية البيانات. لن يتم حفظ أي محتوى أو إرساله في هذه المرحلة.</p>
+          <strong>تنبيه: استقبال البلاغات الحقيقية غير مفعّل</strong>
+          <p>هذا اختبار للواجهة فقط. عند الضغط على زر التجربة لن يُرسل النص إلى أي خادم ولن يُحفظ في قاعدة بيانات أو ملف.</p>
         </div>
       </div>
 
-      <div class="complaint-form-preview">
-        <span class="eyebrow">نموذج التسجيل · المرحلة الأولى</span>
-        <h2 id="formTitle">ما الانشغال الذي تريد الإبلاغ عنه؟</h2>
-        <p class="muted">سيكون النموذج نصياً ومجهول الهوية عند تفعيل الاستقبال. الحقول التالية للمعاينة فقط وليست قابلة للإرسال الآن.</p>
+      <form class="complaint-form-preview complaint-demo-form" id="complaintDemoForm">
+        <span class="eyebrow">المرحلة الأولى · نص فقط</span>
+        <h2 id="formTitle">ما الانشغال الذي تريد طرحه؟</h2>
+        <p class="muted">اكتب وصفاً موضوعياً ومختصراً. لا تذكر أسماء أشخاص أو أرقام هواتف أو عناوين سكن دقيقة أو معلومات خاصة.</p>
 
-        <label for="category">مجال الانشغال</label>
-        <select id="category" disabled>
-          <option>سيظهر اختيار المجال عند تفعيل الخدمة</option>
+        <label for="category">تصنيف الانشغال <span aria-hidden="true">*</span></label>
+        <select id="category" name="category" required>
+          <option value="">اختر المجال المناسب</option>
+          <option value="الكهرباء والإنارة">الكهرباء والإنارة العمومية</option>
+          <option value="مياه الشرب">مياه الشرب والتزود</option>
+          <option value="الصرف الصحي وتصريف المياه">الصرف الصحي وتصريف المياه</option>
+          <option value="الطرقات والأرصفة">الطرقات والأرصفة</option>
+          <option value="النظافة والنفايات">النظافة ورفع النفايات</option>
+          <option value="النقل والمواصلات">النقل والمواصلات</option>
+          <option value="الصحة">الصحة والخدمات الصحية</option>
+          <option value="التعليم">التعليم ومحيط المؤسسات</option>
+          <option value="المرافق العمومية">المرافق العمومية</option>
+          <option value="البيئة والمساحات الخضراء">البيئة والمساحات الخضراء</option>
+          <option value="السلامة والتهيئة">السلامة والتهيئة العامة</option>
+          <option value="انشغال آخر">انشغال آخر</option>
         </select>
 
-        <label for="title">عنوان مختصر</label>
-        <input id="title" type="text" disabled placeholder="مثال: انقطاع الإنارة في الطريق">
+        <label for="title">عنوان مختصر <span aria-hidden="true">*</span></label>
+        <input id="title" name="title" type="text" minlength="5" maxlength="90" required autocomplete="off" placeholder="مثال: ضعف الإنارة في أحد الشوارع">
 
-        <label for="description">تفاصيل الانشغال</label>
-        <textarea id="description" rows="5" disabled placeholder="اكتب وصفاً واضحاً ومختصراً للانشغال"></textarea>
+        <label for="description">تفاصيل الانشغال <span aria-hidden="true">*</span></label>
+        <textarea id="description" name="description" rows="6" minlength="20" maxlength="1500" required placeholder="اشرح المشكلة ومكانها العام إن لزم، دون ذكر عنوان دقيق أو بيانات شخصية."></textarea>
+        <p class="field-hint">من 20 إلى 1500 حرف. لا ترفق صوراً أو فيديو في هذه المرحلة.</p>
 
-        <label for="location">الموقع التقريبي (اختياري)</label>
-        <input id="location" type="text" disabled placeholder="مثال: قرب الساحة العامة">
+        <label class="privacy-confirm" for="privacyConfirm">
+          <input id="privacyConfirm" type="checkbox" required>
+          <span>أؤكد أن النص لا يتضمن اسمي أو رقم هاتفي أو عنواناً دقيقاً أو بيانات شخصية تخصني أو تخص غيري.</span>
+        </label>
 
-        <button class="button button-disabled" type="button" disabled>استقبال البلاغات قيد التفعيل</button>
-        <p class="form-footnote">لا يوجد إرسال أو حفظ تجريبي، ولا تُنشأ أرقام متابعة وهمية.</p>
-      </div>
+        <button class="button button-primary demo-submit" type="submit">تجربة تأكيد النموذج</button>
+        <div class="form-status" id="demoStatus" role="status" aria-live="polite" tabindex="-1"></div>
+        <p class="form-footnote">لا يوجد إرسال فعلي، ولا رقم متابعة، ولا حفظ محلي أو خارجي. لا تستخدم هذه الصفحة لتقديم بلاغ عاجل أو حقيقي.</p>
+      </form>
     </section>
 
     <section class="privacy-panel" aria-labelledby="privacyTitle">
-      <h2 id="privacyTitle">الخصوصية قبل كل شيء</h2>
+      <h2 id="privacyTitle">كيف نحافظ على الخصوصية؟</h2>
       <ul>
-        <li>لن نطلب الاسم أو رقم الهاتف في المرحلة الأولى.</li>
-        <li>لا تكتب بيانات شخصية أو أسماء أشخاص آخرين أو عناوين سكن دقيقة.</li>
-        <li>سيكون استقبال البلاغات نصياً فقط؛ الصور والفيديو مؤجلة إلى مرحلة لاحقة.</li>
-        <li>لن يُنشر البلاغ الفردي كما هو؛ أي ملخص عام يخضع للمراجعة وإزالة ما قد يكشف الهوية.</li>
+        <li>لا توجد حقول للاسم أو الهاتف أو البريد الإلكتروني أو العنوان الدقيق.</li>
+        <li>تجنّب إدخال أسماء الأشخاص أو اتهامات غير موثقة أو تفاصيل قد تكشف هوية أحد.</li>
+        <li>النموذج الحالي لا يتصل بأي خدمة خارجية ولا يحتفظ بمحتوى البلاغ بعد إغلاق الصفحة.</li>
+        <li>عند بناء الاستقبال الحقيقي، ستُنشر سياسة واضحة تشرح من يطّلع على البلاغات ومدة الاحتفاظ بها وكيفية التعامل معها.</li>
+        <li>البلاغات النصية فقط في المرحلة الأولى؛ الصور والفيديو مؤجلة.</li>
       </ul>
     </section>
 
     <div class="separate-survey">
-      <p>هل تريد المساهمة في تحديد أولويات الحي بدلاً من تسجيل بلاغ؟</p>
+      <p>للمشاركة الفعلية المتاحة حالياً في تحديد أولويات الحي:</p>
       <a class="button button-primary" href="index.html#participate">الانتقال إلى استبيان السكان</a>
     </div>
   </main>
+
   <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span><a href="mailto:cityouledbounar@gmail.com">تواصل مع الإدارة</a></footer>
   <script src="app.js"></script>
+  <script src="complaints-demo.js"></script>
 </body>
 </html>
