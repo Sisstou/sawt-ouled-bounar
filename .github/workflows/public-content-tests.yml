@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - development/community-platform
+      - feature/complaints-intake
   pull_request:
     branches:
       - development/community-platform
@@ -27,7 +28,7 @@ jobs:
         run: node --check < apps-script-test/Code.gs
       - name: Check application and test JavaScript syntax
         run: |
-          for file in app.js admin.js news.js survey-results.js; do
+          for file in app.js admin.js news.js survey-results.js complaints-demo.js; do
             node --check "$file"
           done
           for file in tests/*.test.cjs; do
