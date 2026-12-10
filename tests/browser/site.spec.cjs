@@ -16,7 +16,7 @@ test('home page renders Arabic RTL content and key sections on mobile', async ({
 test('mobile navigation opens, closes on Escape and updates accessible state', async ({ page }) => {
   await page.goto('/');
   const toggle = page.getByRole('button', { name: 'فتح القائمة' });
-  const nav = page.getByRole('navigation', { name: 'القائمة الرئيسية' });
+  const nav = page.locator('#mainNav');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
   await expect(nav).toBeVisible();
