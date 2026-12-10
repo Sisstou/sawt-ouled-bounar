@@ -99,9 +99,6 @@ footer{font-size:12px}
 @media(max-width:650px){.survey-results-grid{grid-template-columns:1fr}}
 
 /* Experimental issue flow: session-only, no backend connection */
-.issue-card{display:block;width:100%;font:inherit;text-align:right;color:var(--ink);cursor:pointer}
-.issue-card:focus-visible{outline-color:#9a641e}
-.issue-card-action{display:block;margin-top:15px;color:#8a6834;font-size:12px;font-weight:700}
 .demo-interaction-section{background:#edf2ec}
 .demo-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:18px;align-items:stretch}
 .demo-form,.tracking-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
