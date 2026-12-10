@@ -30,10 +30,15 @@
 
     function updateSendState() {
       const url = document.getElementById("web-app-url")?.value.trim() || "";
-      document.getElementById("send-test").disabled = !turnstileToken || !isValidWebAppUrl(url);
+      const button = document.getElementById("send-test");
+      if (button) button.disabled = !turnstileToken || !isValidWebAppUrl(url);
     }
 
     function onTurnstileLoad() {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", onTurnstileLoad, { once: true });
+        return;
+      }
       if (!window.turnstile || widgetReady) return;
       widgetReady = true;
       window.turnstile.render("#turnstile-widget", {
