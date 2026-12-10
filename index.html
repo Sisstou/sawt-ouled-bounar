@@ -4,17 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b35">
-  <meta name="description" content="موقع صوت سكان حي أولاد بونار لنشر أخبار الحي واستطلاع آراء السكان حول الأولويات والخدمات.">
+  <meta name="description" content="صوت سكان حي أولاد بونار: مبادرة مجتمعية للتعبير عن أولويات السكان وتحسين الخدمات في الحي.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123b35'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23ffffff'%3E%D8%B5%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="صوت سكان حي أولاد بونار">
-  <meta property="og:description" content="مبادرة مجتمعية في جيجل لتنظيم انشغالات السكان ونشر أخبار الحي واستطلاع الأولويات.">
+  <meta property="og:description" content="مبادرة مجتمعية مستقلة للاستماع إلى سكان حي أولاد بونار وترتيب أولويات الحي.">
   <meta property="og:locale" content="ar_DZ">
   <title>صوت سكان حي أولاد بونار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
@@ -26,12 +25,9 @@
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false">☰</button>
     <nav id="mainNav" aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a>
-      <a href="#news">أخبار الحي</a>
-      <a href="#issues">مجالات الانشغال</a>
-      <a href="#tracking">متابعة تجريبية</a>
-      <a href="#services">دليل الخدمات</a>
-      <a href="#statistics">الإحصائيات</a>
+      <a href="#priorities">أولويات الحي</a>
       <a href="#participate">الاستبيان</a>
+      <a href="#about">عن المبادرة</a>
     </nav>
   </header>
 
@@ -40,12 +36,12 @@
       <div class="hero-content">
         <span class="eyebrow">مبادرة مجتمعية · حي أولاد بونار</span>
         <h1>حيّنا يستحق الأفضل،<br><em>وصوتنا يصنع الفرق.</em></h1>
-        <p>فضاء منظم لتسجيل انشغالات السكان، إبراز الأولويات، ومتابعة وضعية الخدمات والمرافق في الحي.</p>
+        <p>مبادرة مستقلة للاستماع إلى سكان الحي، معرفة احتياجاتهم، وترتيب الأولويات بطريقة منظمة وشفافة.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#submit-issue">سجّل انشغالك <span>←</span></a>
-          <a class="button button-quiet" href="#issues">اكتشف الانشغالات</a>
+          <a class="button button-primary" href="#participate">شارك في الاستبيان <span aria-hidden="true">←</span></a>
+          <a class="button button-quiet" href="#priorities">تعرّف على المجالات</a>
         </div>
-        <div class="hero-note"><span class="live-dot"></span> الاستبيان متاح للمشاركة · بقية وظائف البلاغات تجريبية</div>
+        <div class="hero-note"><span class="live-dot"></span> الاستبيان متاح للمشاركة · المشاركة اختيارية</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
@@ -54,136 +50,27 @@
       </div>
     </section>
 
-    <section class="section news-section" id="news" aria-labelledby="newsTitle">
+    <section class="section" id="priorities" aria-labelledby="prioritiesTitle">
       <div class="section-heading">
-        <div><span class="eyebrow">مستجدات محلية</span><h2 id="newsTitle">أخبار وإعلانات الحي</h2><p>مساحة لنشر الأخبار والتنبيهات والمبادرات المتعلقة بحي أولاد بونار.</p></div>
-        <span class="status-pill">قسم الأخبار</span>
-      </div>
-      <div id="newsList" class="news-list" aria-live="polite">
-        <div class="news-empty">
-          <span class="news-empty-icon" aria-hidden="true">📰</span>
-          <div><h3>جارٍ تحميل أخبار الحي</h3><p>تُعرض هنا الأخبار التي راجعتها إدارة المبادرة واعتمدتها للنشر.</p></div>
+        <div>
+          <span class="eyebrow">مجالات الاهتمام</span>
+          <h2 id="prioritiesTitle">ما الذي نريد تحسينه في الحي؟</h2>
+          <p>هذه مجالات عامة لترتيب الأولويات، وليست بلاغات مسجلة أو شكاوى قيد المعالجة.</p>
         </div>
       </div>
-      <p class="muted small">لإرسال خبر أو إعلان للنشر، تواصل مع إدارة المبادرة. لا تُرسل معلومات شخصية أو بيانات حساسة في الأخبار العامة.</p>
-    </section>
-
-    <section class="stats-strip" id="statistics" aria-labelledby="statsTitle">
-      <div class="section-heading compact">
-        <div><span class="eyebrow">صورة عامة</span><h2 id="statsTitle">مؤشرات الحي</h2></div>
-        <span class="status-pill">بانتظار نتائج موثقة</span>
-      </div>
-      <div class="empty-state">
-        <span class="empty-state-icon" aria-hidden="true">▥</span>
-        <div><h3>لم تُعتمد مؤشرات عامة بعد</h3><p>ستظهر هنا الإحصائيات المجمعة بعد مراجعة الردود والتحقق من الأعداد وحماية خصوصية المشاركين.</p></div>
-      </div>
-    </section>
-
-    <section class="section survey-results-section" id="survey-results" aria-labelledby="surveyResultsTitle">
-      <div class="section-heading">
-        <div><span class="eyebrow">رأي السكان</span><h2 id="surveyResultsTitle">نتائج استبيان الأولويات</h2><p>ملخصات مجمعة فقط، دون أسماء أو إجابات فردية.</p></div>
-        <span class="status-pill" id="surveyResultsStatus">غير متصل</span>
-      </div>
-      <div id="surveyResultsContent" class="survey-results-content" aria-live="polite">
-        <div class="empty-state">
-          <span class="empty-state-icon" aria-hidden="true">▥</span>
-          <div><h3>لا توجد نتائج منشورة بعد</h3><p>سيظهر هذا القسم بعد إنشاء الاستبيان وربط مصدر إحصائي آمن واعتماد النتائج.</p></div>
-        </div>
-      </div>
-      <p class="muted small">تُخفى الفئات التي يقل عدد إجاباتها عن 3. لا تُعرض الإجابات النصية الحرة أو جدول الردود.</p>
-    </section>
-
-    <section class="section" id="issues">
-      <div class="section-heading">
-        <div><span class="eyebrow">ما الذي يحتاج إلى تحسين؟</span><h2>مجالات الانشغال في الحي</h2><p>اختر مجالاً للانتقال إلى النموذج التجريبي. لا تُرسل حقول البلاغ إلى خادم الاستقبال في هذه المعاينة.</p></div>
-      </div>
-      <div class="issue-grid" id="issueGrid">
-        <button class="issue-card" type="button" data-category="الكهرباء والإنارة"><span class="issue-icon" aria-hidden="true">💡</span><h3>الكهرباء والإنارة</h3><p>انقطاعات الكهرباء، أعمدة الإنارة والأماكن المظلمة.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="مياه الشرب"><span class="issue-icon" aria-hidden="true">💧</span><h3>مياه الشرب</h3><p>التزود بالمياه، التسربات والانقطاعات المتكررة.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="الصرف الصحي"><span class="issue-icon" aria-hidden="true">🚰</span><h3>الصرف الصحي</h3><p>انسداد القنوات، الروائح وتسرب المياه المستعملة.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="الطرقات والأرصفة"><span class="issue-icon" aria-hidden="true">🛣️</span><h3>الطرقات والأرصفة</h3><p>الحفر، الأرصفة، الطرقات المتضررة وسلامة المارة.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="النظافة والنفايات"><span class="issue-icon" aria-hidden="true">🧹</span><h3>النظافة والنفايات</h3><p>رفع القمامة، الحاويات والنقاط السوداء.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="النقل والمواصلات"><span class="issue-icon" aria-hidden="true">🚌</span><h3>النقل والمواصلات</h3><p>النقل العمومي، التوقفات وصعوبة التنقل.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="الأمن والسلامة"><span class="issue-icon" aria-hidden="true">🛡️</span><h3>الأمن والسلامة</h3><p>النقاط التي تحتاج إلى إنارة أو تدخل وقائي.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="الشواطئ والمساحات"><span class="issue-icon" aria-hidden="true">🌱</span><h3>الشواطئ والمساحات</h3><p>حماية المحيط، المساحات العامة ونظافة الشاطئ.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="المدارس والمرافق"><span class="issue-icon" aria-hidden="true">🏫</span><h3>المدارس والمرافق</h3><p>المؤسسات التعليمية والمرافق والخدمات العمومية.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="التهيئة والعمران"><span class="issue-icon" aria-hidden="true">🏗️</span><h3>التهيئة والعمران</h3><p>التهيئة الحضرية واحترام التنظيم العمراني.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="الشباب والمجتمع"><span class="issue-icon" aria-hidden="true">🤝</span><h3>الشباب والمجتمع</h3><p>فضاءات الشباب والأنشطة والمبادرات الاجتماعية.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-        <button class="issue-card" type="button" data-category="انشغال آخر"><span class="issue-icon" aria-hidden="true">＋</span><h3>انشغال آخر</h3><p>موضوع آخر يهم سكان حي أولاد بونار.</p><span class="issue-card-action">اختيار المجال ←</span></button>
-      </div>
-    </section>
-
-    <section class="section demo-interaction-section" id="submit-issue" aria-labelledby="submitIssueTitle">
-      <div class="section-heading">
-        <div><span class="eyebrow">محاكاة داخل الجلسة</span><h2 id="submitIssueTitle">سجّل انشغالاً تجريبياً</h2><p>جرّب مسار الإرسال دون حفظ أو إرسال. كل ما تكتبه يبقى في ذاكرة الصفحة ويختفي عند إغلاقها.</p></div>
-        <span class="status-pill">لا يوجد إرسال حقيقي</span>
-      </div>
-      <div class="demo-grid">
-        <form class="demo-form" id="issueForm">
-          <div class="notice notice-warning"><strong>تنبيه:</strong> هذه معاينة فقط. لا تكتب أسماء أو أرقام هواتف أو عناوين حقيقية.</div>
-          <label for="issueCategory">المجال</label>
-          <select id="issueCategory" name="category" required>
-            <option value="">اختر مجال الانشغال</option>
-            <option>الكهرباء والإنارة</option><option>مياه الشرب</option><option>الصرف الصحي</option><option>الطرقات والأرصفة</option><option>النظافة والنفايات</option><option>النقل والمواصلات</option><option>الأمن والسلامة</option><option>الشواطئ والمساحات</option><option>المدارس والمرافق</option><option>التهيئة والعمران</option><option>الشباب والمجتمع</option><option>انشغال آخر</option>
-          </select>
-          <label for="issueTitle">عنوان مختصر</label>
-          <input id="issueTitle" name="title" type="text" maxlength="120" placeholder="مثال: إنارة الطريق قرب المدرسة" required>
-          <label for="issueDescription">الوصف التجريبي</label>
-          <textarea id="issueDescription" name="description" rows="4" maxlength="700" placeholder="اكتب وصفاً عاماً دون معلومات شخصية" required></textarea>
-          <label for="issueLocation">موقع تقريبي (اختياري)</label>
-          <input id="issueLocation" name="location" type="text" maxlength="120" placeholder="مثال: قرب الساحة العامة">
-          <div class="turnstile-test">
-            <strong id="turnstileLabel">التحقق الأمني التجريبي</strong>
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGjDwi6fiGRlewZP" aria-labelledby="turnstileLabel"></div>
-            <p class="form-footnote">اختبار ظهور Cloudflare Turnstile فقط؛ لا يتم إرسال البلاغ أو حفظه.</p>
-          </div>
-          <div class="honeypot" aria-hidden="true">
-            <label for="websiteField">اترك هذا الحقل فارغاً</label>
-            <input id="websiteField" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="button button-primary" type="submit">محاكاة الإرسال</button>
-          <p class="form-footnote">لا يرسل هذا النموذج محتوى البلاغ إلى خادم الاستقبال ولا يحفظه. تُحمّل أداة Turnstile وتتصل بخدمة Cloudflare للتحقق من التحدي؛ لا تكتب معلومات شخصية في المعاينة.</p>
-          <div id="issueFormStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
-        </form>
-        <aside class="demo-side"><span class="empty-state-icon" aria-hidden="true">✓</span><h3>كيف تعمل المحاكاة؟</h3><p>بعد الإرسال تظهر لك إحالة وهمية مثل <strong>DEMO-009</strong>. يمكنك إدخالها في قسم المتابعة، ثم إعادة تحميل الصفحة لتختفي المحاكاة.</p><a class="button button-quiet light-button" href="#tracking">انتقل إلى المتابعة</a></aside>
-      </div>
-    </section>
-
-    <section class="section information-section" id="tracking">
-      <div class="section-heading">
-        <div><span class="eyebrow">محاكاة داخل المعاينة</span><h2>متابعة تجريبية</h2><p>تعرض هذه الأداة حالات وهمية داخل الصفحة فقط؛ لا توجد حالياً نقطة خلفية للاستعلام عن بلاغات حقيقية.</p></div>
-        <span class="status-pill">بيانات معاينة فقط</span>
-      </div>
-      <form class="tracking-form" id="trackingForm">
-        <label for="trackingReference">المرجع التجريبي</label>
-        <div class="tracking-controls"><input id="trackingReference" type="text" maxlength="20" placeholder="مثال: DEMO-001" autocomplete="off" required><button class="button button-primary" type="submit">عرض الحالة</button></div>
-        <p class="form-footnote">جرّب: DEMO-001 أو DEMO-002 أو DEMO-003. لا توجد بلاغات حقيقية مرتبطة بهذه الأرقام.</p>
-        <div id="trackingStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
-      </form>
-    </section>
-
-    <section class="section services-section" id="services">
-      <div class="section-heading">
-        <div><span class="eyebrow">معلومات محلية</span><h2>دليل الخدمات والمرافق</h2><p>مساحة مخصصة للتعريف بالخدمات والمرافق التي يحتاجها سكان الحي.</p></div>
-        <span class="status-pill">قيد جمع المعلومات والتحقق</span>
-      </div>
-      <div class="service-grid">
-        <article class="service-card"><span aria-hidden="true">🏥</span><h3>الصحة والخدمات الطبية</h3><p>مرافق صحية وأوقات استقبال بعد التحقق من المعلومات.</p><small class="service-status">بانتظار التحقق</small></article>
-        <article class="service-card"><span aria-hidden="true">🚌</span><h3>النقل والتنقل</h3><p>خطوط النقل ونقاط التوقف التي ستراجعها الإدارة.</p><small class="service-status">قيد الجمع</small></article>
-        <article class="service-card"><span aria-hidden="true">🏫</span><h3>التعليم والمرافق</h3><p>المؤسسات التعليمية والمرافق العمومية في المنطقة.</p><small class="service-status">بانتظار التحقق</small></article>
-        <article class="service-card"><span aria-hidden="true">🛠️</span><h3>الحرف والخدمات اليومية</h3><p>دليل للخدمات المحلية بعد مراجعة البيانات وموافقة أصحابها.</p><small class="service-status">غير منشور</small></article>
-      </div>
-      <p class="muted small">لا يتضمن هذا الإصدار أسماء أو أرقام اتصال غير متحقق منها. ستُنشر بيانات الدليل بعد مراجعتها.</p>
-    </section>
-
-    <section class="section process-section" aria-labelledby="processTitle">
-      <div class="section-heading">
-        <div><span class="eyebrow">آلية العمل</span><h2 id="processTitle">كيف ستتم معالجة الانشغالات؟</h2><p>مسار واضح يحافظ على خصوصية السكان ويفصل بين البلاغ الخاص والملخص العام.</p></div>
-      </div>
-      <div class="process-grid">
-        <article class="process-card"><span>01</span><h3>إرسال المشاركة</h3><p>يُرسل السكان وصفاً موجزاً وموقعاً تقريبياً بعد تفعيل الاستقبال الآمن.</p></article>
-        <article class="process-card"><span>02</span><h3>مراجعة إدارية</h3><p>تراجع الإدارة المعلومات وتتحقق منها، وتبقي بيانات التواصل سرية.</p></article>
-        <article class="process-card"><span>03</span><h3>متابعة وملخص عام</h3><p>تُحدّث الحالة، ولا يُنشر إلا ملخص منقح لا يكشف هوية صاحبه.</p></article>
+      <div class="issue-grid">
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">💡</span><h3>الكهرباء والإنارة</h3><p>الإنارة العمومية وسلامة الطرقات ليلاً.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">💧</span><h3>مياه الشرب</h3><p>التزود بالمياه والتسربات والانقطاعات.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🚰</span><h3>الصرف الصحي</h3><p>القنوات والتصريف وحماية المحيط.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🛣️</span><h3>الطرقات والأرصفة</h3><p>صيانة الطرقات وتحسين حركة المارة.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🧹</span><h3>النظافة والنفايات</h3><p>رفع النفايات والعناية بالمحيط.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🚌</span><h3>النقل والمواصلات</h3><p>النقل العمومي وسهولة التنقل.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🛡️</span><h3>الأمن والسلامة</h3><p>الوقاية وتحسين ظروف السلامة العامة.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🌱</span><h3>الشواطئ والمساحات</h3><p>حماية الشاطئ والمساحات المشتركة.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🏫</span><h3>المدارس والمرافق</h3><p>المرافق العمومية والخدمات التعليمية.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🏗️</span><h3>التهيئة والعمران</h3><p>تنظيم المجال وتحسين المحيط العمراني.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">🤝</span><h3>الشباب والمجتمع</h3><p>فضاءات الشباب والأنشطة والمبادرات.</p></article>
+        <article class="issue-card"><span class="issue-icon" aria-hidden="true">＋</span><h3>أولويات أخرى</h3><p>أي موضوع آخر يهم سكان الحي.</p></article>
       </div>
     </section>
 
@@ -191,31 +78,34 @@
       <div class="participation-copy">
         <span class="eyebrow">مساهمتك مهمة</span>
         <h2>لنرتّب الأولويات<br>بصوت السكان.</h2>
-        <p>استبيان بسيط لمعرفة أولويات السكان وآرائهم حول الخدمات والمبادرات التي يحتاجها الحي. المشاركة ستكون دون طلب الاسم أو رقم الهاتف.</p>
+        <p>استبيان مختصر لمعرفة آراء السكان حول الخدمات والبنية التحتية والاحتياجات المحلية في حي أولاد بونار.</p>
         <ul class="trust-list">
-          <li><span>✓</span> عرض الإحصائيات بشكل إجمالي فقط</li>
-          <li><span>✓</span> عدم نشر أسماء السكان أو أرقام هواتفهم</li>
-          <li><span>✓</span> استبيان مختصر لا يطلب الاسم أو رقم الهاتف</li>
+          <li><span>✓</span> المشاركة اختيارية</li>
+          <li><span>✓</span> لا يطلب الاستبيان الاسم أو رقم الهاتف</li>
+          <li><span>✓</span> تُعرض النتائج في صورة مؤشرات مجمعة بعد مراجعتها</li>
         </ul>
       </div>
       <div class="participation-form survey-form">
         <div class="form-title"><span class="eyebrow">استبيان السكان · 16 سؤالاً</span><h3>شارك في ترتيب أولويات الحي</h3></div>
-        <p>نموذج اختياري حول الخدمات والأولويات والبنية التحتية في حي أولاد بونار. لا يطلب الاسم أو رقم الهاتف أو العنوان، وتُعرض النتائج في صورة مؤشرات مجمعة فقط.</p>
-        <div class="notice notice-warning"><strong>قبل المشاركة:</strong> لا تكتب في الاقتراحات أي أسماء أو أرقام هاتف أو عناوين دقيقة أو معلومات شخصية.</div>
+        <p>نموذج اختياري حول الخدمات والأولويات والبنية التحتية في حي أولاد بونار. لا تكتب أسماء أو أرقام هواتف أو عناوين دقيقة في إجاباتك.</p>
+        <div class="notice notice-warning"><strong>تنبيه للخصوصية:</strong> لا تدرج معلومات شخصية أو بيانات تخص أشخاصاً آخرين في إجاباتك.</div>
         <a class="button button-primary" href="https://forms.gle/7Urq2sMsp8pBR7FRA" target="_blank" rel="noopener noreferrer">فتح الاستبيان والمشاركة <span aria-hidden="true">↗</span></a>
-        <p class="form-footnote">يفتح الاستبيان في صفحة جديدة عبر Google Forms. لا يتيح هذا الموقع الوصول إلى الردود الفردية أو جدول الإجابات.</p>
+        <p class="form-footnote">يفتح الاستبيان في صفحة جديدة عبر Google Forms. لا يعرض هذا الموقع الردود الفردية.</p>
       </div>
     </section>
 
     <section class="section about-section" id="about">
       <div class="about-mark">ص</div>
-      <div><span class="eyebrow">عن المبادرة</span><h2>منصة مدنية لخدمة الحي</h2><p>تهدف «صوت سكان حي أولاد بونار» إلى تنظيم الانشغالات المشتركة وتقديم صورة واضحة عن أولويات السكان. المنصة ليست جهة رسمية ولا بديلاً عن التبليغ لدى المصالح المختصة، ولا تعتبر المشاركة توقيعاً قانونياً أو عريضة موثقة.</p><a href="mailto:cityouledbounar@gmail.com">للتواصل مع إدارة المبادرة: cityouledbounar@gmail.com</a></div>
+      <div>
+        <span class="eyebrow">عن المبادرة</span>
+        <h2>منصة مدنية لخدمة الحي</h2>
+        <p>تهدف «صوت سكان حي أولاد بونار» إلى جمع آراء السكان حول الأولويات المشتركة والمساهمة في إيصال صورة منظمة عن احتياجات الحي. المنصة مبادرة مجتمعية مستقلة، وليست جهة رسمية ولا بديلاً عن التبليغ لدى المصالح المختصة.</p>
+        <a href="mailto:cityouledbounar@gmail.com">للتواصل مع إدارة المبادرة: cityouledbounar@gmail.com</a>
+      </div>
     </section>
   </main>
 
   <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span><a href="mailto:cityouledbounar@gmail.com">تواصل مع الإدارة</a></footer>
   <script src="app.js"></script>
-  <script src="news.js"></script>
-  <script src="survey-results.js"></script>
 </body>
 </html>
