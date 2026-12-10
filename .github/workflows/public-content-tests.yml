@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   test:
-    name: News and survey renderer tests
+    name: Public content and security checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -25,5 +25,47 @@ jobs:
           node-version: 22
       - name: Check Apps Script template syntax (compile only)
         run: node --check < apps-script-test/Code.gs
+      - name: Check application and test JavaScript syntax
+        run: |
+          for file in app.js admin.js news.js survey-results.js; do
+            node --check "$file"
+          done
+          for file in tests/*.test.cjs; do
+            node --check "$file"
+          done
+      - name: Scan tracked files for secrets and deployed Apps Script endpoints
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+            .split('\0').filter(Boolean);
+          const deploymentMarker = 'AK' + 'fycb';
+          const endpointPattern = new RegExp('https://' + 'script' + '\\.google\\.com/macros/s/[A-Za-z0-9_-]+/exec');
+          const secretPatterns = [
+            /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+            /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
+            /\bAIza[0-9A-Za-z_-]{30,}\b/,
+            /\bsk_(?:live|test)_[0-9A-Za-z]{16,}\b/,
+            /TURNSTILE_(?:TEST_)?SECRET\s*[:=]\s*["'][A-Za-z0-9_-]{16,}["']/i,
+          ];
+          const findings = [];
+          for (const file of files) {
+            const content = fs.readFileSync(file, 'utf8');
+            if (content.includes(deploymentMarker)) findings.push(file + ': Apps Script deployment identifier');
+            if (endpointPattern.test(content)) findings.push(file + ': hard-coded Apps Script Web App URL');
+            for (const pattern of secretPatterns) {
+              if (pattern.test(content)) {
+                findings.push(file + ': secret-like value (' + pattern + ')');
+                break;
+              }
+            }
+          }
+          if (findings.length) {
+            process.stderr.write('Potential secret or deployed endpoint found:\\n' + findings.join('\\n') + '\\n');
+            process.exit(1);
+          }
+          process.stdout.write('Tracked files contain no detected deployed Apps Script endpoint IDs or secret-like values.\\n');
+          NODE
       - name: Run built-in Node.js tests
         run: node --test tests/*.test.cjs
