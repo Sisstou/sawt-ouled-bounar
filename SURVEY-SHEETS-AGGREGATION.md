@@ -32,6 +32,8 @@
 ```json
 {
   "status": "published",
+  "privacyReview": "clear",
+  "suppressedCategories": false,
   "responseCount": 120,
   "period": { "from": "2026-12-01", "to": "2026-12-31" },
   "categories": [
