@@ -49,3 +49,30 @@ test('description maxlength keeps the maximum assembled payload below 1000 chara
   assert.ok(maximum <= 1000, 'maximum payload length was ' + maximum);
   assert.equal(maximum, 959);
 });
+
+test('decorative issue icons and Turnstile challenge have accessible naming', () => {
+  const html = read('index.html');
+  const icons = html.match(/<span class="issue-icon" aria-hidden="true">/g) || [];
+  assert.equal(icons.length, 12);
+  assert.match(html, /<strong id="turnstileLabel">التحقق الأمني التجريبي<\\/strong>/);
+  assert.match(html, /class="cf-turnstile"[^>]*aria-labelledby="turnstileLabel"/);
+});
+
+test('mobile navigation moves focus to the selected view', () => {
+  const app = read('app.js');
+  const admin = read('admin.js');
+  assert.match(app, /link\.getAttribute\("href"\)/);
+  assert.match(app, /target\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(admin, /document\.getElementById\("view-" \+ view\)/);
+  assert.match(admin, /target\.focus\(\{preventScroll:true\}\)/);
+  assert.doesNotMatch(app, /menuToggle\?\.focus\(\{ preventScroll: true \}\)/);
+});
+
+test('public metadata uses an inline Arabic favicon and Open Graph basics only', () => {
+  const html = read('index.html');
+  assert.match(html, /rel="icon" type="image\\/svg\\+xml" href="data:image\\/svg\\+xml,/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  assert.match(html, /property="og:locale" content="ar_DZ"/);
+  assert.doesNotMatch(html, /rel="canonical"|property="og:image"/);
+});
