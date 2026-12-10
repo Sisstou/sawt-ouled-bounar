@@ -55,7 +55,7 @@ test('decorative issue icons and Turnstile challenge have accessible naming', ()
   const icons = html.match(/<span class="issue-icon" aria-hidden="true">/g) || [];
   assert.equal(icons.length, 12);
   assert.ok(html.includes('<strong id="turnstileLabel">التحقق الأمني التجريبي</strong>'));
-  assert.ok(html.includes('<strong id="turnstileLabel">التحقق الأمني التجريبي</strong>'));
+  assert.ok(html.includes('class="cf-turnstile" data-sitekey="0x4AAAAAAGjDwi6fiGRlewZP" aria-labelledby="turnstileLabel"'));
 });
 
 test('mobile navigation moves focus to the selected view', () => {
@@ -75,4 +75,32 @@ test('public metadata uses an inline Arabic favicon and Open Graph basics only',
   assert.match(html, /property="og:description"/);
   assert.match(html, /property="og:locale" content="ar_DZ"/);
   assert.doesNotMatch(html, /rel="canonical"|property="og:image"/);
+});
+
+test('survey call-to-action is styled as an active link, not a disabled submit button', () => {
+  const html = read('index.html');
+  const css = read('styles.css');
+  assert.match(html, /<a class="button button-primary" href="https:\/\/forms\.gle\//);
+  assert.doesNotMatch(html, /class="[^"]*submit-button/);
+  assert.doesNotMatch(css, /\.submit-button\s*\{[^}]*cursor:\s*not-allowed/);
+});
+
+test('demo form includes a non-focusable honeypot and forwards its value in the local payload', () => {
+  const html = read('index.html');
+  const app = read('app.js');
+  assert.match(html, /<div class="honeypot" aria-hidden="true">[\s\S]*?name="website"[^>]*tabindex="-1"/);
+  assert.match(app, /website:\s*String\(formData\.get\("website"\)\s*\|\|\s*""\)\.trim\(\)/);
+});
+
+test('focus scrolling respects reduced motion and tablet navigation has a compact layout', () => {
+  const app = read('app.js');
+  const css = read('styles.css');
+  assert.match(app, /prefers-reduced-motion:\s*reduce/);
+  assert.match(app, /behavior:\s*reduceMotion\s*\?\s*"auto"\s*:\s*"smooth"/);
+  assert.match(css, /@media\s*\(min-width:\s*651px\)\s*and\s*\(max-width:\s*1000px\)/);
+});
+
+test('eyebrow text uses a higher-contrast color on light backgrounds', () => {
+  const css = read('styles.css');
+  assert.match(css, /\.eyebrow\{color:#80602b;/);
 });

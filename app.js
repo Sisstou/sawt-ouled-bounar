@@ -46,7 +46,7 @@ function buildSubmissionPayload(form) {
     name: "",
     phone: "",
     turnstileToken,
-    website: "",
+    website: String(formData.get("website") || "").trim(),
   };
 }
 
@@ -63,7 +63,8 @@ function showStatus(container, title, message, kind = "success") {
 function focusSection(id) {
   const section = document.getElementById(id);
   if (!section) return;
-  section.scrollIntoView({ behavior: "smooth", block: "start" });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 }
 
 menuToggle?.addEventListener("click", () => {

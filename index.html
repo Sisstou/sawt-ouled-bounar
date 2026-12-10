@@ -137,6 +137,10 @@
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAGjDwi6fiGRlewZP" aria-labelledby="turnstileLabel"></div>
             <p class="form-footnote">اختبار ظهور Cloudflare Turnstile فقط؛ لا يتم إرسال البلاغ أو حفظه.</p>
           </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="websiteField">اترك هذا الحقل فارغاً</label>
+            <input id="websiteField" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <button class="button button-primary" type="submit">محاكاة الإرسال</button>
           <p class="form-footnote">لا يرسل هذا النموذج محتوى البلاغ إلى خادم الاستقبال ولا يحفظه. تُحمّل أداة Turnstile وتتصل بخدمة Cloudflare للتحقق من التحدي؛ لا تكتب معلومات شخصية في المعاينة.</p>
           <div id="issueFormStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -198,7 +202,7 @@
         <div class="form-title"><span class="eyebrow">استبيان السكان · 16 سؤالاً</span><h3>شارك في ترتيب أولويات الحي</h3></div>
         <p>نموذج اختياري حول الخدمات والأولويات والبنية التحتية في حي أولاد بونار. لا يطلب الاسم أو رقم الهاتف أو العنوان، وتُعرض النتائج في صورة مؤشرات مجمعة فقط.</p>
         <div class="notice notice-warning"><strong>قبل المشاركة:</strong> لا تكتب في الاقتراحات أي أسماء أو أرقام هاتف أو عناوين دقيقة أو معلومات شخصية.</div>
-        <a class="button button-primary submit-button" href="https://forms.gle/7Urq2sMsp8pBR7FRA" target="_blank" rel="noopener noreferrer">فتح الاستبيان والمشاركة <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="https://forms.gle/7Urq2sMsp8pBR7FRA" target="_blank" rel="noopener noreferrer">فتح الاستبيان والمشاركة <span aria-hidden="true">↗</span></a>
         <p class="form-footnote">يفتح الاستبيان في صفحة جديدة عبر Google Forms. لا يتيح هذا الموقع الوصول إلى الردود الفردية أو جدول الإجابات.</p>
       </div>
     </section>
