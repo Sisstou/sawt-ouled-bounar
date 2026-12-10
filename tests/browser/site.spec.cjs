@@ -35,12 +35,25 @@ test('skip link moves keyboard users to main content', async ({ page }) => {
   await expect(page.locator('#main-content')).toBeFocused();
 });
 
-test('complaints page keeps submission disabled and states that no data is sent', async ({ page }) => {
+test('complaints page is a local-only prototype and never submits data', async ({ page }) => {
+  const outbound = [];
+  page.on('request', request => {
+    if (!['document', 'stylesheet', 'script'].includes(request.resourceType())) outbound.push(request.url());
+  });
   await page.goto('/complaints.html');
-  await expect(page.getByText('استقبال البلاغات غير مفعّل حالياً')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'استقبال البلاغات قيد التفعيل' })).toBeDisabled();
-  await expect(page.locator('#category')).toBeDisabled();
-  await expect(page.getByText(/لن يتم حفظ أي محتوى أو إرساله/)).toBeVisible();
+  await expect(page.getByText(/استقبال البلاغات الحقيقية غير مفعّل/)).toBeVisible();
+  await expect(page.locator('#category')).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'تجربة تأكيد النموذج' })).toBeEnabled();
+  await expect(page.getByText(/لا يوجد إرسال فعلي، ولا رقم متابعة/)).toBeVisible();
+
+  await page.locator('#category').selectOption({ label: 'النظافة ورفع النفايات' });
+  await page.locator('#title').fill('تراكم النفايات في الحي');
+  await page.locator('#description').fill('توجد مشكلة متكررة في رفع النفايات بأحد المواقع العامة في الحي.');
+  await page.locator('#privacyConfirm').check();
+  await page.getByRole('button', { name: 'تجربة تأكيد النموذج' }).click();
+
+  await expect(page.locator('#demoStatus')).toContainText(/لم يُرسل البلاغ ولم يُحفظ أي نص/);
+  expect(outbound).toEqual([]);
 });
 
 test('public page has no serious or critical automated accessibility violations', async ({ page }) => {
