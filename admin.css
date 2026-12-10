@@ -82,3 +82,9 @@ td,td b{font-size:12px}
   .sample-tag{font-size:12px}
   .metric-label{font-size:12px}
 }
+
+
+/* أدوات فرز إضافية لقائمة الانشغالات */
+.toolbar .filter-label{white-space:nowrap}
+.toolbar .filter-label select{min-width:145px;max-width:220px}
+@media(max-width:760px){.toolbar .filter-label select{max-width:none}}
