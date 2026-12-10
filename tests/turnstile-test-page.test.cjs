@@ -10,7 +10,7 @@ test('TEST endpoint is supplied at runtime and never stored in the HTML form act
   const deploymentMarker = 'AK' + 'fycb';
   assert.ok(!html.includes(deploymentMarker));
   assert.doesNotMatch(html, /<form[^>]*\baction\s*=/i);
-  assert.match(html, /<form id="test-form" method="post" target="test-response-frame" hidden>/);
+  assert.match(html, /<form id="test-form" method="post" target="_blank" hidden>/);
   assert.match(html, /id="web-app-url" type="url"/);
   assert.match(html, /form\.action = endpoint/);
 });
