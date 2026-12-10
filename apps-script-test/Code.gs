@@ -176,7 +176,8 @@ function testMissingTokenOnly() {
 
 function clean_(value, maxLength) {
   return String(value == null ? "" : value)
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/\\r\\n/g, "\\n")
+    .replace(/[\\u0000-\\u001F\\u007F]/g, character => character === "\\n" ? "\\n" : " ")
     .trim()
     .slice(0, maxLength);
 }
