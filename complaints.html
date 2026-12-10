@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <meta name="description" content="صفحة تسجيل انشغال سكان حي أولاد بونار. استقبال البلاغات قيد التفعيل.">
+  <title>تسجيل انشغال | صوت سكان حي أولاد بونار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="complaints.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">ص</span>
+      <span><strong>صوت سكان</strong><small>حي أولاد بونار · جيجل</small></span>
+    </a>
+    <a class="back-home" href="index.html">العودة إلى الرئيسية ←</a>
+  </header>
+  <main id="main-content" class="complaints-page" tabindex="-1">
+    <section class="complaints-intro">
+      <span class="eyebrow">مشاركة السكان</span>
+      <h1>تسجيل انشغال أو شكوى</h1>
+      <p>خصصنا هذه الصفحة لاستقبال انشغالات سكان حي أولاد بونار المتعلقة بالخدمات والمرافق والحياة اليومية.</p>
+    </section>
+
+    <section class="complaints-panel" aria-labelledby="formTitle">
+      <div class="availability-banner" role="status">
+        <span class="availability-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>استقبال البلاغات غير مفعّل حالياً</strong>
+          <p>نعمل على استكمال الربط الآمن وحماية البيانات. لن يتم حفظ أي محتوى أو إرساله في هذه المرحلة.</p>
+        </div>
+      </div>
+
+      <div class="complaint-form-preview">
+        <span class="eyebrow">نموذج التسجيل · المرحلة الأولى</span>
+        <h2 id="formTitle">ما الانشغال الذي تريد الإبلاغ عنه؟</h2>
+        <p class="muted">سيكون النموذج نصياً ومجهول الهوية عند تفعيل الاستقبال. الحقول التالية للمعاينة فقط وليست قابلة للإرسال الآن.</p>
+
+        <label for="category">مجال الانشغال</label>
+        <select id="category" disabled>
+          <option>سيظهر اختيار المجال عند تفعيل الخدمة</option>
+        </select>
+
+        <label for="title">عنوان مختصر</label>
+        <input id="title" type="text" disabled placeholder="مثال: انقطاع الإنارة في الطريق">
+
+        <label for="description">تفاصيل الانشغال</label>
+        <textarea id="description" rows="5" disabled placeholder="اكتب وصفاً واضحاً ومختصراً للانشغال"></textarea>
+
+        <label for="location">الموقع التقريبي (اختياري)</label>
+        <input id="location" type="text" disabled placeholder="مثال: قرب الساحة العامة">
+
+        <button class="button button-disabled" type="button" disabled>استقبال البلاغات قيد التفعيل</button>
+        <p class="form-footnote">لا يوجد إرسال أو حفظ تجريبي، ولا تُنشأ أرقام متابعة وهمية.</p>
+      </div>
+    </section>
+
+    <section class="privacy-panel" aria-labelledby="privacyTitle">
+      <h2 id="privacyTitle">الخصوصية قبل كل شيء</h2>
+      <ul>
+        <li>لن نطلب الاسم أو رقم الهاتف في المرحلة الأولى.</li>
+        <li>لا تكتب بيانات شخصية أو أسماء أشخاص آخرين أو عناوين سكن دقيقة.</li>
+        <li>سيكون استقبال البلاغات نصياً فقط؛ الصور والفيديو مؤجلة إلى مرحلة لاحقة.</li>
+        <li>لن يُنشر البلاغ الفردي كما هو؛ أي ملخص عام يخضع للمراجعة وإزالة ما قد يكشف الهوية.</li>
+      </ul>
+    </section>
+
+    <div class="separate-survey">
+      <p>هل تريد المساهمة في تحديد أولويات الحي بدلاً من تسجيل بلاغ؟</p>
+      <a class="button button-primary" href="index.html#participate">الانتقال إلى استبيان السكان</a>
+    </div>
+  </main>
+  <footer><span>© <span id="year"></span> صوت سكان حي أولاد بونار</span><span>مبادرة مجتمعية مستقلة · جيجل، الجزائر</span><a href="mailto:cityouledbounar@gmail.com">تواصل مع الإدارة</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
