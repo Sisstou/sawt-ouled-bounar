@@ -15,12 +15,12 @@ permissions:
 jobs:
   test:
     name: Public content and security checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Check Apps Script template syntax (compile only)
@@ -67,5 +67,11 @@ jobs:
           }
           process.stdout.write('Tracked files contain no detected deployed Apps Script endpoint IDs or secret-like values.\\n');
           NODE
+      - name: Install pinned browser test dependencies
+        run: npm install --no-package-lock --ignore-scripts
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run real-browser and accessibility checks
+        run: npm run test:browser
       - name: Run built-in Node.js tests
         run: node --test tests/*.test.cjs
