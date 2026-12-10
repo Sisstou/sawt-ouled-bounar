@@ -231,3 +231,48 @@ test('doPost initializes an empty TEST sheet with the expected headers before ap
   assert.equal(state.rows.length, 1);
   assert.equal(state.rows[0][4], 'اختبار — غير حقيقي');
 });
+
+
+test('doPost rejects a description over 1000 characters before Turnstile or spreadsheet access', () => {
+  const state = loadScript();
+  const result = post(state.context, validPayload({ description: 'س'.repeat(1001), turnstileToken: '' }));
+  assert.equal(result.error, 'INVALID_DESCRIPTION');
+  assert.equal(state.getVerificationCalls(), 0);
+  assert.equal(state.getSpreadsheetOpens(), 0);
+  assert.equal(state.rows.length, 0);
+});
+
+test('doPost rejects Turnstile verification when the verification service is not HTTP 200', () => {
+  const state = loadScript({ responseCode: 503 });
+  const result = post(state.context, validPayload());
+  assert.equal(result.error, 'TURNSTILE_REJECTED');
+  assert.equal(state.getVerificationCalls(), 1);
+  assert.equal(state.getSpreadsheetOpens(), 0);
+  assert.equal(state.rows.length, 0);
+});
+
+test('doPost fails closed when Turnstile configuration is missing', () => {
+  const state = loadScript({ properties: { TURNSTILE_TEST_SECRET: '' } });
+  const result = post(state.context, validPayload());
+  assert.equal(result.error, 'TURNSTILE_REJECTED');
+  assert.equal(state.getVerificationCalls(), 0);
+  assert.equal(state.getSpreadsheetOpens(), 0);
+});
+
+test('doPost stores formula-like description text as a literal-safe cell value', () => {
+  const state = loadScript();
+  const result = post(state.context, validPayload({ description: '=IMPORTXML("x","y")' }));
+  assert.equal(result.success, true);
+  assert.equal(state.rows.length, 1);
+  assert.equal(state.rows[0][3], '\'=IMPORTXML("x","y")');
+});
+
+test('doPost returns a generic error and does not open Sheets when Turnstile fetch throws', () => {
+  const state = loadScript({ fetchThrows: true });
+  const result = post(state.context, validPayload());
+  assert.equal(result.error, 'TEST_SERVER_ERROR');
+  assert.equal(state.getVerificationCalls(), 1);
+  assert.equal(state.getSpreadsheetOpens(), 0);
+  assert.equal(state.rows.length, 0);
+  assert.equal(state.getLockHeld(), false);
+});
