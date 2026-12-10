@@ -176,12 +176,11 @@ function testMissingTokenOnly() {
 
 function clean_(value, maxLength) {
   return String(value == null ? "" : value)
-    .replace(/\\r\\n/g, "\\n")
-    .replace(/[\\u0000-\\u001F\\u007F]/g, character => character === "\\n" ? "\\n" : " ")
+    .replace(/\r\n/g, "\n")
+    .replace(/[\u0000-\u001F\u007F]/g, character => character === "\n" ? "\n" : " ")
     .trim()
     .slice(0, maxLength);
 }
-
 function safeCell_(value) {
   const text = String(value == null ? "" : value);
   return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
