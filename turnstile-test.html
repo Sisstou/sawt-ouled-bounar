@@ -23,6 +23,7 @@
   <script>
     let turnstileToken = "";
     let widgetReady = false;
+    let turnstileWidgetId = null;
 
     function isValidWebAppUrl(value) {
       return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(value || "").trim());
@@ -31,6 +32,14 @@
     function updateSendState() {
       const url = document.getElementById("web-app-url")?.value.trim() || "";
       const button = document.getElementById("send-test");
+      // Fallback: read the token directly if the widget callback was delayed.
+      if (!turnstileToken && window.turnstile && turnstileWidgetId !== null) {
+        try {
+          turnstileToken = window.turnstile.getResponse(turnstileWidgetId) || "";
+        } catch (_) {
+          turnstileToken = "";
+        }
+      }
       if (button) button.disabled = !turnstileToken || !isValidWebAppUrl(url);
     }
 
@@ -41,7 +50,8 @@
       }
       if (!window.turnstile || widgetReady) return;
       widgetReady = true;
-      window.turnstile.render("#turnstile-widget", {
+      try {
+        turnstileWidgetId = window.turnstile.render("#turnstile-widget", {
         sitekey: "0x4AAAAAAGjDwi6fiGRlewZP",
         callback: function (token) {
           turnstileToken = token;
@@ -58,7 +68,11 @@
           updateSendState();
           document.getElementById("status").textContent = "تعذر تحميل التحقق. أعد تحميل الصفحة وحاول مرة أخرى.";
         }
-      });
+        });
+      } catch (error) {
+        widgetReady = false;
+        document.getElementById("status").textContent = "تعذر تهيئة Cloudflare Turnstile. أعد تحميل الصفحة وحاول مرة أخرى.";
+      }
     }
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -95,7 +109,7 @@
     <h1>اختبار الحماية — صوت أولاد بونار</h1>
     <p class="notice"><strong>بيئة اختبار فقط.</strong> هذه الصفحة لا تعدّل نموذج الموقع العام ولا ترسل بلاغاً حقيقياً. عند الضغط على الزر، ترسل سجلاً اصطناعياً واحداً إلى جدول الاختبار المنفصل.</p>
     <label for="web-app-url">رابط Web App لبيئة TEST</label>
-    <input id="web-app-url" type="url" inputmode="url" autocomplete="off" placeholder="الصق رابط TEST الذي ينتهي بـ /exec" aria-describedby="web-app-help" required>
+    <input id="web-app-url" type="url" inputmode="url" autocomplete="off" value="https://script.google.com/macros/s/AKfycbx5eLpfzU65ui161F_1e6ZgP9EBXYdHAVkFmC6l7yRgnClHHWOQJwY4b5ZXNGSi3d57/exec" aria-describedby="web-app-help" required>
     <p id="web-app-help" class="small">يُستخدم الرابط لهذه الجلسة فقط، ولا يُحفظ في الصفحة أو المتصفح. يجب أن يكون رابط Google Apps Script Web App وينتهي بـ /exec.</p>
     <p>أكمل تحقق Cloudflare وأدخل الرابط أعلاه. لن يتفعّل زر الإرسال إلا بعد تحقق الشرطين.</p>
     <div id="turnstile-widget" aria-label="التحقق من Cloudflare"></div>
