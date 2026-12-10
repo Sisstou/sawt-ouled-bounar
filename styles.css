@@ -131,3 +131,7 @@ footer{font-size:12px}
   height: 1px;
   overflow: hidden;
 }
+
+/* Clearly distinguish the not-yet-active issue intake from available actions. */
+.button-pending{background:#e8eee9;color:#344b43;border:1px solid #cbd8cf}
+.button-pending:hover{background:#f3f6f3}
