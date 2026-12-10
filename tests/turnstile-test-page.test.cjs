@@ -17,7 +17,7 @@ test('TEST endpoint is supplied at runtime and never stored in the HTML form act
 
 test('test submit stays disabled until a token and a valid TEST Web App URL are present', () => {
   assert.match(html, /id="send-test" type="button" disabled/);
-  assert.match(html, /return \^https:/);
+  assert.match(html, /return \/\^https:/);
   assert.match(html, /!turnstileToken \|\| !isValidWebAppUrl\(url\)/);
   assert.match(html, /if \(!turnstileToken \|\| !isValidWebAppUrl\(endpoint\)\)/);
 });
