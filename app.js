@@ -75,7 +75,12 @@ mainNav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     setMenuOpen(false);
     if (window.matchMedia("(max-width: 650px)").matches) {
-      menuToggle?.focus({ preventScroll: true });
+      const href = link.getAttribute("href") || "";
+      const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+      if (target) {
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
     }
   });
 });

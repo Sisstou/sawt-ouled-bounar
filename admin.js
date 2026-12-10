@@ -88,7 +88,13 @@ function showView(view){
   });
   $("#pageTitle").textContent=pageTitles[view]||pageTitles.overview;
   setSidebarOpen(false);
-  if(window.matchMedia("(max-width: 760px)").matches) $("#mobileMenu").focus();
+  if(window.matchMedia("(max-width: 760px)").matches) {
+    const target = document.getElementById("view-" + view);
+    if(target) {
+      if(!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({preventScroll:true});
+    }
+  }
 }
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 document.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.open)));
