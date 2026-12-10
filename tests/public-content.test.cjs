@@ -176,82 +176,38 @@ test('survey: handles feed failures safely', async () => {
   assert.match(result.elements.surveyResultsContent.textContent, /تعذر تحميل الملخص/);
 });
 
-test('public page: issue CTA and experimental sections are connected', () => {
+test('public page: simple first-release navigation and sections are present', () => {
   const html = read('index.html');
-  assert.match(html, /href="#submit-issue"[^>]*>سجّل انشغالك/);
-  assert.match(html, /id="issueForm"/);
-  assert.match(html, /id="trackingForm"/);
-  assert.match(html, /id="issueFormStatus"/);
-  assert.match(html, /id="trackingStatus"/);
-  assert.match(html, /href="https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
-  assert.doesNotMatch(html, /مشاركة تجريبية|انشغالات للمعاينة|تمت معالجتها تجريبياً|قيد المتابعة تجريبياً/);
-  assert.doesNotMatch(html, /id="surveyUnavailableButton"|id="surveyFormStatus"/);
+  assert.match(html, /href="#home">الرئيسية/);
+  assert.match(html, /href="#priorities">أولويات الحي/);
+  assert.match(html, /href="#participate">الاستبيان/);
+  assert.match(html, /href="#about">عن المبادرة/);
+  assert.match(html, /id="priorities"/);
+  assert.match(html, /id="participate"/);
+  assert.match(html, /id="about"/);
+  assert.doesNotMatch(html, /id="issueForm"|id="trackingForm"|id="newsList"|id="surveyResultsContent"/);
+  assert.doesNotMatch(html, /turnstile|محاكاة الإرسال|متابعة تجريبية/);
 });
-test('public page: issue categories are keyboard-accessible buttons', () => {
+
+test('public page: priority topics are informational cards, not fake submission controls', () => {
   const html = read('index.html');
-  const categoryButtons = html.match(/<button class="issue-card" type="button" data-category=/g) || [];
-  assert.equal(categoryButtons.length, 12);
-  assert.match(html, /class="issue-card-action">اختيار المجال/);
+  const cards = html.match(/<article class="issue-card">/g) || [];
+  assert.equal(cards.length, 12);
+  assert.doesNotMatch(html, /<button class="issue-card"|data-category=/);
+  assert.match(html, /ليست بلاغات مسجلة أو شكاوى قيد المعالجة/);
 });
-test('public page: services guide exposes verified status for each service card', () => {
+
+test('public page: no unverified service directory or empty statistics are advertised', () => {
   const html = read('index.html');
-  const serviceCards = html.match(/<article class="service-card">/g) || [];
-  const serviceStatuses = html.match(/class="service-status"/g) || [];
-  assert.equal(serviceCards.length, 4);
-  assert.equal(serviceStatuses.length, 4);
-  assert.match(html, /لا يتضمن هذا الإصدار أسماء أو أرقام اتصال غير متحقق منها/);
-});
-test('experimental issue flow: does not call a backend or persist data', () => {
-  const script = read('app.js');
-  assert.doesNotMatch(script, /\bfetch\s*\(/);
-  assert.doesNotMatch(script, /\blocalStorage\b|\bsessionStorage\b/);
-  assert.match(script, /event\.preventDefault\(\)/);
-  assert.match(script, /textContent/);
-  assert.match(script, /DEMO-001/);
-});
-test('issue payload joins fields with real line breaks', () => {
-  const script = read('app.js');
-  assert.match(script, /\.join\("\\n"\)/);
+  assert.doesNotMatch(html, /دليل الخدمات والمرافق|مؤشرات الحي|أخبار وإعلانات الحي/);
 });
 
-test('experimental issue flow: every newly generated reference is registered for session tracking', () => {
-  const script = read('app.js');
-  assert.match(script, /demoTrackingData\[reference\]\s*=\s*\{/);
-  assert.match(script, /جرّب مرجعاً أنشأته للتو أو DEMO-001 أو DEMO-002 أو DEMO-003/);
-  assert.match(script, /تختفي الإحالات المنشأة عند إعادة تحميل الصفحة/);
-  assert.match(script, /let nextDemoNumber = 9/);
-});
-
-test('experimental tracking: accepts valid records and rejects inherited or unknown references behaviorally', async () => {
-  const result = await runScript('app.js', {
-    ids: ['issueForm', 'issueCategory', 'issueFormStatus', 'trackingForm', 'trackingReference', 'trackingStatus'],
-  });
-  const { elements } = result;
-  const submit = (id) => elements[id].listeners.submit({ preventDefault() {} });
-
-  elements.trackingReference.value = 'demo-001';
-  submit('trackingForm');
-  assert.match(elements.trackingStatus.textContent, /DEMO-001 · قيد المراجعة/);
-  assert.match(elements.trackingStatus.textContent, /لا تمثل هذه النتيجة بلاغاً حقيقياً/);
-
-  for (const reference of ['toString', 'constructor', '__proto__', 'DEMO-999']) {
-    elements.trackingReference.value = reference;
-    submit('trackingForm');
-    assert.match(elements.trackingStatus.textContent, /المرجع غير موجود في المعاينة/);
-  }
-
-  elements.issueCategory.value = 'النظافة والنفايات';
-  submit('issueForm');
-  assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-009/);
-  assert.match(elements.issueFormStatus.textContent, /لم يُرسل الطلب إلى Apps Script ولم تُحفظ أي بيانات/);
-
-  elements.trackingReference.value = 'DEMO-009';
-  submit('trackingForm');
-  assert.match(elements.trackingStatus.textContent, /DEMO-009 · قيد المراجعة/);
-  assert.match(elements.trackingStatus.textContent, /النظافة والنفايات/);
-
-  submit('issueForm');
-  assert.match(elements.issueFormStatus.textContent, /المرجع التجريبي DEMO-010/);
+test('public navigation script: handles mobile menu and current year without demo forms', async () => {
+  const result = await runScript('app.js', { ids: ['menuToggle', 'mainNav', 'year'] });
+  assert.equal(result.fetchCalls, 0);
+  assert.doesNotMatch(read('app.js'), /issueForm|trackingForm|DEMO-00|localStorage|sessionStorage|fetch\s*\(/);
+  assert.match(read('app.js'), /setMenuOpen/);
+  assert.match(read('app.js'), /new Date\(\)\.getFullYear/);
 });
 
 test('public survey entry: uses the approved Google Forms share link and no obsolete demo handler', () => {
