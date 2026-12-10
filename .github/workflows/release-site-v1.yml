@@ -6,6 +6,7 @@ on:
       - release/site-v1
   pull_request:
     branches:
+      - main
       - release/site-v1
   workflow_dispatch:
 
