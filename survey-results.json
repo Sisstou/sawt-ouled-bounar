@@ -1,5 +1,5 @@
 {
-  "status": "not_connected",
+  "status": "not_connected",\n  "privacyReview": "pending",\n  "suppressedCategories": null,
   "responseCount": null,
   "period": {
     "from": null,

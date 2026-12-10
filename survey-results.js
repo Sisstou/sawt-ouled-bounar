@@ -4,8 +4,8 @@
   if (!statusNode || !contentNode) return;
 
   const formatNumber = (value) => new Intl.NumberFormat("ar-DZ").format(value);
-  const showEmpty = (message) => {
-    statusNode.textContent = "غير متصل";
+  const showEmpty = (message, status = "غير متصل") => {
+    statusNode.textContent = status;
     const wrapper = document.createElement("div");
     wrapper.className = "empty-state";
     const icon = document.createElement("span");
@@ -34,27 +34,41 @@
       return response.json();
     })
     .then((data) => {
-      if (!data || data.status !== "published" ||
-          !Number.isSafeInteger(data.responseCount) || data.responseCount < 3 ||
-          !Array.isArray(data.categories)) {
+      if (!data || data.status !== "published") {
         showEmpty("سيظهر هذا القسم بعد اعتماد نتائج مجمعة من مصدر آمن.");
         return;
       }
 
+      if (data.privacyReview !== "clear" ||
+          !Number.isSafeInteger(data.responseCount) || data.responseCount < 3 ||
+          !Array.isArray(data.categories)) {
+        showEmpty("لم تكتمل مراجعة الأعداد والخصوصية اللازمة للنشر.", "بانتظار الاعتماد");
+        return;
+      }
+
+      if (data.suppressedCategories !== false) {
+        showEmpty("حُجب الملخص لحماية الفئات الصغيرة ومنع استنتاج أعدادها.", "محمي للخصوصية");
+        return;
+      }
+
       const seenLabels = new Set();
+      let hasInvalidOrRareCategory = false;
       const validCategories = data.categories.filter((item) => {
-        if (!item || typeof item.label !== "string" || !item.label.trim() ||
+        const label = typeof item?.label === "string" ? item.label.trim() : "";
+        if (!label || label.length > 80 ||
             !Number.isSafeInteger(item.count) || item.count < 3 ||
-            item.count > data.responseCount || seenLabels.has(item.label.trim())) {
+            item.count > data.responseCount || seenLabels.has(label)) {
+          hasInvalidOrRareCategory = true;
           return false;
         }
-        seenLabels.add(item.label.trim());
+        seenLabels.add(label);
         return true;
       });
 
       const totalCategoryCount = validCategories.reduce((sum, item) => sum + item.count, 0);
-      if (!validCategories.length || totalCategoryCount > data.responseCount) {
-        showEmpty("تعذر اعتماد الملخص: راجع الأعداد وتأكد أنها لسؤال اختيار واحد.");
+      if (hasInvalidOrRareCategory || !validCategories.length ||
+          totalCategoryCount > data.responseCount) {
+        showEmpty("حُجب الملخص لحماية الخصوصية أو لأن الأعداد تحتاج إلى مراجعة.", "محمي للخصوصية");
         return;
       }
 

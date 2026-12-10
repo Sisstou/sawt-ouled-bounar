@@ -115,7 +115,7 @@ test('survey: not_connected state remains private and displays no results', asyn
 });
 test('survey: renders valid aggregate counts and valid date period', async () => {
   const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
-    status: 'published', responseCount: 10,
+    status: 'published', privacyReview: 'clear', suppressedCategories: false, responseCount: 10,
     period: { from: '2026-11-01', to: '2026-11-30' },
     categories: [{ label: 'النظافة', count: 5 }, { label: 'الإنارة', count: 3 }],
   } });
@@ -126,30 +126,46 @@ test('survey: renders valid aggregate counts and valid date period', async () =>
 test('survey: rejects unpublished, too-small and structurally invalid summaries', async () => {
   for (const payload of [
     { status: 'not_connected', responseCount: 10, categories: [{ label: 'أ', count: 5 }] },
-    { status: 'published', responseCount: 2, categories: [{ label: 'أ', count: 2 }] },
-    { status: 'published', responseCount: 10, categories: 'bad' },
+    { status: 'published', privacyReview: 'clear', suppressedCategories: false, responseCount: 2, categories: [{ label: 'أ', count: 2 }] },
+    { status: 'published', privacyReview: 'clear', suppressedCategories: false, responseCount: 10, categories: 'bad' },
   ]) {
     const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload });
     assert.match(result.elements.surveyResultsContent.textContent, /لا توجد نتائج منشورة/);
   }
 });
-test('survey: hides rare, duplicate and invalid categories and rejects totals above response count', async () => {
-  const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
-    status: 'published', responseCount: 10, categories: [
-      { label: 'نادرة', count: 2 }, { label: 'ظاهرة', count: 4 },
-      { label: ' ظاهرة ', count: 3 }, { label: 'غير صالحة', count: 11 },
-    ],
-  } });
-  assert.match(result.elements.surveyResultsContent.textContent, /ظاهرة/);
-  assert.ok(!result.elements.surveyResultsContent.textContent.includes('نادرة'));
-  const over = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
-    status: 'published', responseCount: 5, categories: [{ label: 'أ', count: 3 }, { label: 'ب', count: 3 }],
-  } });
-  assert.match(over.elements.surveyResultsContent.textContent, /تعذر اعتماد الملخص/);
+test('survey: requires privacy clearance and suppresses summaries with rare or invalid categories', async () => {
+  const base = {
+    status: 'published', privacyReview: 'clear', suppressedCategories: false,
+    responseCount: 10, categories: [{ label: 'النظافة', count: 5 }, { label: 'الإنارة', count: 3 }],
+  };
+  const cases = [
+    { ...base, privacyReview: 'pending' },
+    { ...base, suppressedCategories: true },
+    { ...base, categories: [{ label: 'نادرة', count: 2 }, { label: 'ظاهرة', count: 4 }] },
+    { ...base, categories: [{ label: 'ظاهرة', count: 4 }, { label: ' ظاهرة ', count: 3 }] },
+    { ...base, categories: [{ label: 'عدد أكبر من الإجمالي', count: 11 }] },
+    { ...base, categories: [{ label: 'x'.repeat(81), count: 4 }] },
+  ];
+
+  for (const payload of cases) {
+    const result = await runScript('survey-results.js', {
+      ids: ['surveyResultsStatus', 'surveyResultsContent'], payload,
+    });
+    assert.match(result.elements.surveyResultsContent.textContent, /لا توجد نتائج منشورة/);
+    assert.ok(!result.elements.surveyResultsContent.textContent.includes('النظافة'));
+    assert.ok(!result.elements.surveyResultsContent.textContent.includes('ظاهرة'));
+    assert.notEqual(result.elements.surveyResultsStatus.textContent, 'نتائج مجمعة');
+  }
+
+  const suppressed = await runScript('survey-results.js', {
+    ids: ['surveyResultsStatus', 'surveyResultsContent'],
+    payload: { ...base, suppressedCategories: true },
+  });
+  assert.equal(suppressed.elements.surveyResultsStatus.textContent, 'محمي للخصوصية');
 });
 test('survey: ignores invalid periods and safely renders labels as text', async () => {
   const result = await runScript('survey-results.js', { ids: ['surveyResultsStatus', 'surveyResultsContent'], payload: {
-    status: 'published', responseCount: 3, period: { from: '2026-02-31', to: '2026-01-01' },
+    status: 'published', privacyReview: 'clear', suppressedCategories: false, responseCount: 3, period: { from: '2026-02-31', to: '2026-01-01' },
     categories: [{ label: '<svg onload=alert(1)>', count: 3 }],
   } });
   assert.ok(!result.elements.surveyResultsContent.textContent.includes('الفترة:'));
