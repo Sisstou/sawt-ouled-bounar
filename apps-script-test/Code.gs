@@ -67,7 +67,8 @@ function doPost(e) {
     }
 
     const category = clean_(data.category, 80);
-    const description = clean_(data.description, 1000);
+    // Validate the full normalized description before any length truncation.
+    const description = cleanText_(data.description);
     const token = String(data.turnstileToken || "").trim();
 
     if (!ALLOWED_CATEGORIES.includes(category)) {
@@ -174,12 +175,67 @@ function testMissingTokenOnly() {
   return body;
 }
 
-function clean_(value, maxLength) {
+
+/** Safe negative test: an overlong description must be rejected before token verification or Sheets access. */
+function testOverlongDescriptionOnly() {
+  const result = doPost({
+    parameter: {
+      payload: JSON.stringify({
+        category: "انشغال آخر",
+        description: "س".repeat(1001),
+        turnstileToken: "",
+        website: ""
+      })
+    }
+  });
+  const body = JSON.parse(result.getContent());
+  if (body.error !== "INVALID_DESCRIPTION") {
+    throw new Error("FAIL: expected INVALID_DESCRIPTION; received " + String(body.error || "no error"));
+  }
+  Logger.log("PASS: overlong description rejected before any spreadsheet write.");
+  return body;
+}
+
+/**
+ * Positive TEST-only submission.
+ * Add a short-lived, valid token from the TEST Turnstile widget to Script Properties
+ * under TEST_TURNSTILE_TOKEN immediately before running this function.
+ * The token property is deleted before the request is processed.
+ * The server-side guards still restrict all writes to the approved TEST spreadsheet.
+ */
+function testValidSubmissionOnly() {
+  const props = PropertiesService.getScriptProperties();
+  const token = String(props.getProperty("TEST_TURNSTILE_TOKEN") || "").trim();
+  if (!token) {
+    throw new Error("TEST_TURNSTILE_TOKEN is missing. Add a fresh token from the TEST widget, then run again.");
+  }
+  props.deleteProperty("TEST_TURNSTILE_TOKEN");
+  const result = doPost({
+    parameter: {
+      payload: JSON.stringify({
+        category: "انشغال آخر",
+        description: "اختبار تقني — إرسال تجريبي آلي — لا يمثل بلاغاً حقيقياً",
+        turnstileToken: token,
+        website: ""
+      })
+    }
+  });
+  const body = JSON.parse(result.getContent());
+  if (body.success !== true || body.status !== "TEST_ONLY" || !/^TEST-OB-/.test(String(body.reference || ""))) {
+    throw new Error("FAIL: TEST submission was not accepted. Server response: " + JSON.stringify(body));
+  }
+  Logger.log("PASS: synthetic TEST row created. Reference: " + body.reference);
+  return body;
+}
+
+function cleanText_(value) {
   return String(value == null ? "" : value)
     .replace(/\r\n/g, "\n")
     .replace(/[\u0000-\u001F\u007F]/g, character => character === "\n" ? "\n" : " ")
-    .trim()
-    .slice(0, maxLength);
+    .trim();
+}
+function clean_(value, maxLength) {
+  return cleanText_(value).slice(0, maxLength);
 }
 function safeCell_(value) {
   const text = String(value == null ? "" : value);
