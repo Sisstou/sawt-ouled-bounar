@@ -44,3 +44,12 @@ test('complaints prototype contains bounded text inputs and no upload controls',
   assert.match(html, /minlength="20"/);
   assert.match(html, /لا ترفق صوراً أو فيديو/);
 });
+
+test('complaints privacy copy does not overpromise browser-side deletion', () => {
+  const html = read('complaints.html');
+  assert.match(html, /id="complaintDemoForm"[^>]*autocomplete="off"/);
+  assert.match(html, /لا يخزنه الموقع محلياً أو خارجياً/);
+  assert.match(html, /قد يحتفظ المتصفح مؤقتاً بحالة الحقول/);
+  assert.doesNotMatch(html, /لا يحتفظ بمحتوى البلاغ بعد إغلاق الصفحة/);
+});
+
