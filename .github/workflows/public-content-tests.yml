@@ -63,10 +63,10 @@ jobs:
             }
           }
           if (findings.length) {
-            process.stderr.write('Potential secret or deployed endpoint found:\\n' + findings.join('\\n') + '\\n');
+            process.stderr.write('Potential secret or deployed endpoint found:\n' + findings.join('\n') + '\n');
             process.exit(1);
           }
-          process.stdout.write('Tracked files contain no detected deployed Apps Script endpoint IDs or secret-like values.\\n');
+          process.stdout.write('Tracked files contain no detected deployed Apps Script endpoint IDs or secret-like values.\n');
           NODE
       - name: Install pinned browser test dependencies
         run: npm install --no-package-lock --ignore-scripts
