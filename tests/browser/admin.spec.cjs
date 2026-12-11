@@ -1,5 +1,6 @@
 'use strict';
 const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 test('admin preview is clearly marked as demo and has no real sign-in', async ({ page }) => {
   await page.goto('/admin.html');
@@ -59,4 +60,12 @@ test('mobile admin navigation opens and closes accessibly', async ({ page }) => 
   await page.keyboard.press('Escape');
   await expect(page.locator('#sidebar')).not.toHaveClass(/open/);
   await expect(page.getByRole('button', { name: 'فتح قائمة الإدارة' })).toBeFocused();
+});
+
+test('admin preview has no automated WCAG 2.1 AA violations', async ({ page }) => {
+  await page.goto('/admin.html');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
 });
