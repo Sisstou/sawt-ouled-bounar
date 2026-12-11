@@ -31,11 +31,11 @@ test('complaints page is an Arabic text-only local demo with real intake disable
   assert.match(html, /autocomplete="off"/);
   assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
   assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
-  assert.doesNotMatch(html, /<form\\b[^>]*(?:action|method)=/i);
+  assert.doesNotMatch(html, /<form\b[^>]*(?:action|method)=/i);
   const script = read('complaints-demo.js');
-  assert.match(script, /event\\.preventDefault\\(\\)/);
+  assert.match(script, /event\.preventDefault\(\)/);
   assert.match(script, /لم يُرسل البلاغ ولم يُحفظ أي نص/);
-  assert.doesNotMatch(script, /fetch\\s*\\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\\.cookie|indexedDB/i);
+  assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|indexedDB/i);
 });
 
 test('mobile navigation uses accessible state and no storage or network submission', () => {
