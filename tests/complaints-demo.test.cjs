@@ -12,7 +12,8 @@ test('complaints prototype is Arabic RTL and clearly marked as demo-only', () =>
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /نسخة تصميم تجريبية فقط/);
   assert.match(html, /استقبال البلاغات الحقيقية غير مفعّل/);
-  assert.match(html, /لم يُرسل البلاغ ولم يُحفظ أي نص/);
+  const script = read('complaints-demo.js');
+  assert.match(script, /لم يُرسل البلاغ ولم يُحفظ أي نص/);
 });
 
 test('complaints prototype does not collect direct identity or attachments', () => {
