@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - release/site-v1
+      - release/complaints-demo-v1
   pull_request:
     branches:
       - main
