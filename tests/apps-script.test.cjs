@@ -87,6 +87,21 @@ function validPayload(overrides = {}) {
   };
 }
 
+test('doGet reports not_configured when TEST properties are incomplete', () => {
+  const state = loadScript({ properties: { ENVIRONMENT: '', TEST_SPREADSHEET_ID: '' } });
+  const result = JSON.parse(state.context.doGet().getContent());
+  assert.equal(result.status, 'not_configured');
+  assert.equal(result.environment, 'TEST');
+});
+
+test('doGet reports configured only when every TEST guard is present', () => {
+  const state = loadScript();
+  const result = JSON.parse(state.context.doGet().getContent());
+  assert.equal(result.status, 'configured');
+  assert.equal(result.environment, 'TEST');
+  assert.notEqual(result.status, 'ready');
+});
+
 test('clean_ preserves LF and normalizes CRLF to LF', () => {
   const { context } = loadScript();
   assert.equal(context.clean_('first\nsecond\r\nthird', 100), 'first\nsecond\nthird');
