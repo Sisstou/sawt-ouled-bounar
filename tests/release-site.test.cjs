@@ -50,3 +50,19 @@ test('no private test or admin surfaces are linked from the public homepage', ()
   const html = read('index.html');
   assert.doesNotMatch(html, /admin\.html|turnstile-test\.html|apps-script-test/);
 });
+
+test('public JavaScript avoids unsafe DOM injection and dynamic code execution sinks', () => {
+  const js = read('app.js');
+  assert.doesNotMatch(js, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|Function)\b/);
+});
+
+test('links opened in a new tab include reverse-tabnabbing protections when present', () => {
+  const html = read('index.html');
+  const externalNewTabLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || [];
+  for (const tag of externalNewTabLinks) {
+    const rel = tag.match(/\brel="([^"]*)"/);
+    const tokens = rel ? rel[1].split(/\s+/) : [];
+    assert.ok(tokens.includes('noopener'), 'new-tab link must include rel=noopener');
+    assert.ok(tokens.includes('noreferrer'), 'new-tab link must include rel=noreferrer');
+  }
+});
