@@ -43,7 +43,7 @@ function doGet() {
     Boolean(props.getProperty("TURNSTILE_ALLOWED_HOSTNAME"));
 
   // Configuration presence is not a live health check; never report "ready".
-  return json__({
+  return json_({
     success: true,
     service: "Sawt Ouled Bounar TEST",
     status: configured ? "configured" : "not_configured",
