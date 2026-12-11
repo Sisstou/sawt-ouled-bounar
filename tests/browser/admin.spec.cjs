@@ -7,12 +7,12 @@ test('admin preview is clearly marked as demo and has no real sign-in', async ({
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByText('نسخة تجريبية ببيانات افتراضية فقط')).toBeVisible();
   await expect(page.getByText('لا يوجد تسجيل دخول أو اتصال بقاعدة بيانات')).toBeVisible();
-  await expect(page.getByText('لا توجد بلاغات حقيقية')).toBeVisible();
+  await expect(page.locator('#view-reports .sample-tag')).toHaveText('لا توجد بلاغات حقيقية');
 });
 
 test('reports can be searched, filtered by category and status, and sorted by date', async ({ page }) => {
   await page.goto('/admin.html');
-  await page.getByRole('button', { name: /الانشغالات/ }).click();
+  await page.locator('#view-overview [data-open="reports"]').click();
 
   const rows = page.locator('#reportRows tr');
   await expect(rows).toHaveCount(8);
@@ -36,7 +36,7 @@ test('reports can be searched, filtered by category and status, and sorted by da
 
 test('status changes are local to the preview and reset after reload', async ({ page }) => {
   await page.goto('/admin.html');
-  await page.getByRole('button', { name: /الانشغالات/ }).click();
+  await page.locator('#view-overview [data-open="reports"]').click();
   const firstRow = page.locator('#reportRows tr').filter({ hasText: 'DEMO-001' });
   await expect(firstRow).toContainText('جديد');
   await firstRow.getByRole('button', { name: 'تغيير الحالة' }).click();
@@ -44,7 +44,7 @@ test('status changes are local to the preview and reset after reload', async ({ 
   await expect(page.locator('#reportRows tr').filter({ hasText: 'DEMO-001' })).toContainText('قيد المراجعة');
 
   await page.reload();
-  await page.getByRole('button', { name: /الانشغالات/ }).click();
+  await page.locator('#view-overview [data-open="reports"]').click();
   await expect(page.locator('#reportRows tr').filter({ hasText: 'DEMO-001' })).toContainText('جديد');
 });
 
