@@ -62,10 +62,28 @@ test('mobile admin navigation opens and closes accessibly', async ({ page }) => 
   await expect(page.getByRole('button', { name: 'فتح قائمة الإدارة' })).toBeFocused();
 });
 
-test('admin preview has no automated WCAG 2.1 AA violations', async ({ page }) => {
+test('every admin section has no automated WCAG 2.1 A/AA or 2.1 AA violations', async ({ page }) => {
   await page.goto('/admin.html');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
-  expect(results.violations).toEqual([]);
+
+  const sections = [
+    { view: 'overview', title: 'نظرة عامة' },
+    { view: 'reports', title: 'إدارة الانشغالات' },
+    { view: 'analytics', title: 'الإحصائيات والتحليل' },
+    { view: 'directory', title: 'دليل الخدمات' }
+  ];
+
+  for (const section of sections) {
+    await page.locator('.nav-item[data-view="' + section.view + '"]').click();
+    await expect(page.locator('#view-' + section.view)).toBeVisible();
+    await expect(page.locator('#pageTitle')).toHaveText(section.title);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+
+    expect(
+      results.violations,
+      'WCAG 2.1 A/AA violations in admin section: ' + section.view
+    ).toEqual([]);
+  }
 });
