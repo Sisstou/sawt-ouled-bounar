@@ -97,5 +97,8 @@ jobs:
             process.stderr.write('Potential secret pattern found in reachable Git history (values suppressed):\n' + [...findings].join('\n') + '\n');
             process.exit(1);
           }
-          process.stdout.write('No configured credential or deployed-endpoint patterns found in reachable Git history.\n');
+          if (endpointReferences.size) {
+            process.stdout.write('Review note: Google Apps Script deployment URLs are present in reachable history (values suppressed):\\n' + [...endpointReferences].join('\\n') + '\\n');
+          }
+          process.stdout.write('No configured credential patterns found in reachable Git history.\\n');
           NODE
