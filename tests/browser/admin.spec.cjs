@@ -63,6 +63,7 @@ test('mobile admin navigation opens and closes accessibly', async ({ page }) => 
 });
 
 test('every admin section has no automated WCAG 2.1 A/AA or 2.1 AA violations', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/admin.html');
 
   const sections = [
