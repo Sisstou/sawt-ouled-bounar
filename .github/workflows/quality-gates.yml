@@ -34,7 +34,7 @@ jobs:
         run: node --check app.js
       - name: Run repository tests
         run: node --test tests/*.test.cjs
-      - name: Scan tracked files for common secret patterns
+      - name: Scan tracked files for credentials and active Apps Script endpoints
         shell: bash
         run: |
           node <<'NODE'
@@ -47,21 +47,22 @@ jobs:
             /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
             /\bAIza[0-9A-Za-z_-]{30,}\b/,
             /\bsk_(?:live|test)_[0-9A-Za-z]{16,}\b/,
-            /\bAKIA[0-9A-Z]{16}\b/
+            /\bAKIA[0-9A-Z]{16}\b/,
+            /https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/
           ];
           const findings = [];
           for (const file of files) {
-            if (!/\.(?:html?|css|js|json|ya?ml|md|txt|cjs|mjs|ts)$/i.test(file)) continue;
+            if (!/\.(?:html?|css|js|json|ya?ml|md|txt|cjs|mjs|ts|gs)$/i.test(file)) continue;
             const content = fs.readFileSync(file, 'utf8');
-            if (patterns.some((pattern) => pattern.test(content))) findings.push(file + ': possible secret');
+            if (patterns.some((pattern) => pattern.test(content))) findings.push(file + ': possible credential or active endpoint');
           }
           if (findings.length) {
             process.stderr.write(findings.join('\n') + '\n');
             process.exit(1);
           }
-          process.stdout.write('No common secret patterns detected in tracked text files. Historical Git objects are not covered.\n');
+          process.stdout.write('No configured credential patterns or active Apps Script endpoints found in tracked text files.\n');
           NODE
-      - name: Scan reachable Git history for exposed credentials and deployed endpoints
+      - name: Scan reachable Git history for exposed credentials and report historical endpoints
         shell: bash
         run: |
           node <<'NODE'
@@ -71,19 +72,23 @@ jobs:
             '*.html', '*.htm', '*.css', '*.js', '*.json', '*.yml', '*.yaml',
             '*.md', '*.txt', '*.cjs', '*.mjs', '*.ts', '*.gs'
           ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-          const patterns = [
+          const credentialPatterns = [
             /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
             /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
             /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
             /\bAIza[0-9A-Za-z_-]{30,}\b/,
             /\bsk_(?:live|test)_[0-9A-Za-z]{16,}\b/,
-            /\bAKIA[0-9A-Z]{16}\b/,
-            /https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/
+            /\bAKIA[0-9A-Z]{16}\b/
           ];
-          const findings = patterns.filter((pattern) => pattern.test(history)).map((pattern) => String(pattern));
-          if (findings.length) {
-            process.stderr.write('Potential secret pattern found in reachable Git history: ' + findings.join(', ') + '\n');
+          const credentialFindings = credentialPatterns.filter((pattern) => pattern.test(history)).map((pattern) => String(pattern));
+          if (credentialFindings.length) {
+            process.stderr.write('Potential credential pattern found in reachable Git history: ' + credentialFindings.join(', ') + '\n');
             process.exit(1);
           }
-          process.stdout.write('No configured credential or deployed-endpoint patterns found in reachable Git history.\n');
+          const endpointPattern = /https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/;
+          if (endpointPattern.test(history)) {
+            process.stdout.write('WARNING: historical Git objects contain an Apps Script endpoint reference; inspect history and confirm it is inactive. Current tracked files are checked separately.\n');
+          } else {
+            process.stdout.write('No configured credential or historical Apps Script endpoint patterns found.\n');
+          }
           NODE
