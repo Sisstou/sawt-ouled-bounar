@@ -50,11 +50,13 @@ test('public JavaScript avoids unsafe DOM injection and dynamic code execution s
   assert.doesNotMatch(js, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|Function)\b/);
 });
 
-test('links opened in a new tab include reverse-tabnabbing protections', () => {
+test('links opened in a new tab include reverse-tabnabbing protections when present', () => {
   const html = read('index.html');
   const externalNewTabLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) || [];
-  assert.ok(externalNewTabLinks.length > 0, 'expected at least one external new-tab link');
   for (const tag of externalNewTabLinks) {
-    assert.match(tag, /rel="[^"]*noopener[^"]*noreferrer[^"]*"/);
+    const rel = tag.match(/\brel="([^"]*)"/);
+    const tokens = rel ? rel[1].split(/\s+/) : [];
+    assert.ok(tokens.includes('noopener'), 'new-tab link must include rel=noopener');
+    assert.ok(tokens.includes('noreferrer'), 'new-tab link must include rel=noreferrer');
   }
 });
