@@ -67,7 +67,7 @@ jobs:
           node <<'NODE'
           const { execFileSync } = require('node:child_process');
           const history = execFileSync('git', [
-            'log', '--all', '--format=', '--patch', '--',
+            'log', '--all', '--format=commit:%H', '--patch', '--',
             '*.html', '*.htm', '*.css', '*.js', '*.json', '*.yml', '*.yaml',
             '*.md', '*.txt', '*.cjs', '*.mjs', '*.ts', '*.gs'
           ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -80,9 +80,19 @@ jobs:
             /\bAKIA[0-9A-Z]{16}\b/,
             /https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/
           ];
-          const findings = patterns.filter((pattern) => pattern.test(history)).map((pattern) => String(pattern));
-          if (findings.length) {
-            process.stderr.write('Potential secret pattern found in reachable Git history: ' + findings.join(', ') + '\n');
+          let commit = 'unknown';
+          let path = 'unknown';
+          const findings = new Set();
+          for (const line of history.split('\n')) {
+            if (line.startsWith('commit:')) commit = line.slice(7);
+            const file = line.match(/^diff --git a\/(.+) b\/(.+)$/);
+            if (file) path = file[2];
+            for (const pattern of patterns) {
+              if (pattern.test(line)) findings.add(commit + ' ' + path + ' ' + String(pattern));
+            }
+          }
+          if (findings.size) {
+            process.stderr.write('Potential secret pattern found in reachable Git history (values suppressed):\n' + [...findings].join('\n') + '\n');
             process.exit(1);
           }
           process.stdout.write('No configured credential or deployed-endpoint patterns found in reachable Git history.\n');
