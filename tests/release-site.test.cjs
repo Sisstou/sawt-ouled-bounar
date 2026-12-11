@@ -20,16 +20,22 @@ test('priority cards are informational and not fake reports', () => {
   assert.doesNotMatch(html, /id="issueForm"|id="trackingForm"|DEMO-00/);
 });
 
-test('no real issue intake or personal-data fields are enabled', () => {
+test('complaints page is an Arabic text-only local demo with real intake disabled', () => {
   const html = read('complaints.html');
-  assert.match(html, /استقبال البلاغات غير مفعّل حالياً/);
-  assert.match(html, /لن يتم حفظ أي محتوى أو إرساله/);
-  assert.match(html, /الاسم أو رقم الهاتف/);
-  assert.match(html, /الصور والفيديو مؤجلة/);
-  assert.match(html, /<select[^>]*disabled/);
-  assert.match(html, /<textarea[^>]*disabled/);
-  assert.match(html, /<button[^>]*disabled/);
-  assert.doesNotMatch(html, /<form\b|fetch\s*\(|localStorage|sessionStorage/);
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /استقبال البلاغات الحقيقية غير مفعّل/);
+  assert.match(html, /تجربة تأكيد النموذج/);
+  assert.match(html, /لا ترفق صوراً أو فيديو/);
+  assert.match(html, /لا يخزنه الموقع محلياً أو خارجياً/);
+  assert.match(html, /قد يحتفظ المتصفح مؤقتاً بحالة الحقول/);
+  assert.match(html, /autocomplete="off"/);
+  assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
+  assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
+  assert.doesNotMatch(html, /<form\b[^>]*(?:action|method)=/i);
+  const script = read('complaints-demo.js');
+  assert.match(script, /event\.preventDefault\(\)/);
+  assert.match(script, /لم يُرسل البلاغ ولم يُحفظ أي نص/);
+  assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|indexedDB/i);
 });
 
 test('mobile navigation uses accessible state and no storage or network submission', () => {

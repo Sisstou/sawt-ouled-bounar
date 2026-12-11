@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - release/site-v1
+      - release/complaints-demo-v1
   pull_request:
     branches:
       - main
@@ -22,7 +23,9 @@ jobs:
         with:
           node-version: 22
       - name: Check public JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
+          node --check complaints-demo.js
       - name: Run release-scope and privacy tests
         run: node --test tests/release-site.test.cjs
       - name: Scan release files for secret-like values and deployed Apps Script endpoints
