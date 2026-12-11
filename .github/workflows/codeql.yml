@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - development/community-platform
+      - feature/admin-dashboard
   pull_request:
     branches:
       - main
