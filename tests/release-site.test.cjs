@@ -67,8 +67,7 @@ test('links opened in a new tab include reverse-tabnabbing protections when pres
   }
 });
 
-
 test('public homepage does not load third-party font services', () => {
   const html = read('index.html');
-  assert.doesNotMatch(html, /fonts\\.(?:googleapis|gstatic)\\.com/i);
+  assert.doesNotMatch(html, /fonts\.(?:googleapis|gstatic)\.com/i);
 });
