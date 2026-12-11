@@ -5,6 +5,7 @@ on:
     branches:
       - development/community-platform
       - feature/admin-dashboard
+      - review/admin-wcag-all-views
   pull_request:
     branches:
       - development/community-platform
