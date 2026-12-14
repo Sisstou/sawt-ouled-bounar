@@ -21,7 +21,7 @@ test('complaints prototype does not collect direct identity or attachments', () 
   assert.doesNotMatch(html, /type="tel"|type="email"|name="phone"|name="email"|name="address"|type="file"/i);
   assert.doesNotMatch(html, /id="location"|name="location"/);
   assert.match(html, /name="category"/);
-  assert.match(html, /name="title"/);
+  assert.doesNotMatch(html, /name="title"|id="title"/);
   assert.match(html, /name="description"/);
 });
 
@@ -38,8 +38,8 @@ test('complaints prototype fails closed and makes no external font or form reque
 
 test('complaints prototype contains bounded text inputs and no upload controls', () => {
   const html = read('complaints.html');
-  assert.match(html, /maxlength="90"/);
-  assert.match(html, /minlength="5"/);
+  assert.match(html, /name="category"/);
+  assert.match(html, /name="description"/);
   assert.match(html, /maxlength="1000"/);
   assert.match(html, /minlength="20"/);
   assert.match(html, /لا ترفق صوراً أو فيديو/);
