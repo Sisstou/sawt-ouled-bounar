@@ -21,8 +21,11 @@ test('TEST endpoint is supplied at runtime and never stored in the HTML form act
 
 test('Turnstile page uses external local assets and has no inline CSS, script, or event handlers', () => {
   assert.ok(html.includes('<link rel="stylesheet" href="turnstile-test.css">'));
-  assert.ok(html.includes('<script src="turnstile-test.js" defer></script>'));
-  assert.ok(html.includes('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>'));
+  const localScriptTag = '<script src="turnstile-test.js"></script>';
+  const cloudflareScriptTag = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>';
+  assert.ok(html.includes(localScriptTag), 'local script must not use defer');
+  assert.ok(html.indexOf(localScriptTag) < html.indexOf(cloudflareScriptTag), 'local script must precede Cloudflare script');
+  assert.ok(html.includes(cloudflareScriptTag));
   assert.doesNotMatch(html, /<style\b|<script\s*>|\sonclick\s*=|\sonsubmit\s*=/i);
   assert.ok(script.includes('document.getElementById("send-test").addEventListener("click", submitTestOnly);'));
 });
@@ -45,7 +48,7 @@ test('TEST endpoint validation allows only canonical HTTPS Google Apps Script We
     'function isValidWebAppUrl(value)',
     'getValidatedWebAppUrl(value) !== null'
   ]) {
-    assert.ok(script.includes(expected), `Expected validator to contain: ${expected}`);
+    assert.ok(script.includes(expected), \`Expected validator to contain: \${expected}\`);
   }
 });
 

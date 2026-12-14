@@ -23,6 +23,9 @@ test('vercel.json is valid and defines strict public and Turnstile-specific poli
   assert.match(turnstileHeaders['Content-Security-Policy'], /form-action https:\/\/script\.google\.com/);
   assert.equal(turnstileHeaders['X-Robots-Tag'], 'noindex, nofollow');
 
+  const turnstileScriptHeaders = headersForPath('/turnstile-test.js');
+  assert.equal(turnstileScriptHeaders['X-Content-Type-Options'], 'nosniff');
+
   const adminHeaders = headersForPath('/admin.html');
   assert.equal(adminHeaders['X-Robots-Tag'], 'noindex, nofollow');
   assert.ok(adminHeaders['Content-Security-Policy']);
