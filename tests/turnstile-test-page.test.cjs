@@ -48,7 +48,7 @@ test('TEST endpoint validation allows only canonical HTTPS Google Apps Script We
     'function isValidWebAppUrl(value)',
     'getValidatedWebAppUrl(value) !== null'
   ]) {
-    assert.ok(script.includes(expected), \`Expected validator to contain: \${expected}\`);
+    assert.ok(script.includes(expected), 'Expected validator to contain: ' + expected);
   }
 });
 
