@@ -46,8 +46,7 @@ test('complaints page is a local-only prototype and never submits data', async (
   await expect(page.getByRole('button', { name: 'تجربة تأكيد النموذج' })).toBeEnabled();
   await expect(page.getByText(/لا يوجد إرسال فعلي، ولا رقم متابعة/)).toBeVisible();
 
-  await page.locator('#category').selectOption({ label: 'النظافة ورفع النفايات' });
-  await page.locator('#title').fill('تراكم النفايات في الحي');
+  await page.locator('#category').selectOption({ label: 'النظافة والنفايات' });
   await page.locator('#description').fill('توجد مشكلة متكررة في رفع النفايات بأحد المواقع العامة في الحي.');
   await page.locator('#privacyConfirm').check();
   await page.getByRole('button', { name: 'تجربة تأكيد النموذج' }).click();
