@@ -82,3 +82,11 @@ td,td b{font-size:12px}
   .sample-tag{font-size:12px}
   .metric-label{font-size:12px}
 }
+
+/* CSP-compatible native progress indicators; no inline style attributes. */
+.track progress,.bar-track progress{display:block;width:100%;height:100%;border:0;appearance:none;-webkit-appearance:none;background:transparent}
+.track progress::-webkit-progress-bar,.bar-track progress::-webkit-progress-bar{background:#edf1ec;border-radius:20px}
+.track progress::-webkit-progress-value{background:#4d8370;border-radius:20px}
+.track progress::-moz-progress-bar{background:#4d8370;border-radius:20px}
+.bar-track progress::-webkit-progress-value{background:#d4ae6b;border-radius:20px}
+.bar-track progress::-moz-progress-bar{background:#d4ae6b;border-radius:20px}

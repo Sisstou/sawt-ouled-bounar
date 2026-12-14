@@ -45,7 +45,7 @@ function renderSummary(target){
   $(target).innerHTML=Object.keys(statusInfo).map(key=>{
     const count=countByStatus(key);
     const percent=total?Math.round(count/total*100):0;
-    return '<div class="summary-row"><span>'+statusInfo[key].label+'</span><div class="track"><span style="width:'+percent+'%"></span></div><strong>'+count+'</strong></div>';
+    return '<div class="summary-row"><span>'+statusInfo[key].label+'</span><div class="track"><progress max="100" value="'+percent+'" aria-label="'+statusInfo[key].label+'"></progress></div><strong>'+count+'</strong></div>';
   }).join("");
 }
 function renderRecent(){
@@ -69,7 +69,7 @@ function renderCategories(){
   const categoryData=getCategoryData();
   const max=Math.max(1,...categoryData.map(item=>item[1]));
   $("#categoryBars").innerHTML=categoryData.map(([name,count])=>
-    '<div class="bar-row"><span>'+escapeHTML(name)+'</span><div class="bar-track"><span style="width:'+(count/max*100)+'%"></span></div><strong>'+count+'</strong></div>'
+    '<div class="bar-row"><span>'+escapeHTML(name)+'</span><div class="bar-track"><progress max="'+max+'" value="'+count+'" aria-label="'+escapeHTML(name)+'"></progress></div><strong>'+count+'</strong></div>'
   ).join("");
 }
 function renderAll(){updateMetrics();renderSummary("#statusSummary");renderSummary("#analyticsStatus");renderRecent();renderRows();renderCategories();}

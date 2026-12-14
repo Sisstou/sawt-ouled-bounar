@@ -4,7 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'turnstile-test.html'), 'utf8');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const html = read('turnstile-test.html');
+const script = read('turnstile-test.js');
 
 test('TEST endpoint is supplied at runtime and never stored in the HTML form action', () => {
   const deploymentMarker = 'AK' + 'fycb';
@@ -12,7 +15,16 @@ test('TEST endpoint is supplied at runtime and never stored in the HTML form act
   assert.doesNotMatch(html, /<form[^>]*\baction\s*=/i);
   assert.ok(html.includes('<form id="test-form" method="post" target="_blank" hidden>'));
   assert.ok(html.includes('id="web-app-url" type="url"'));
-  assert.ok(html.includes('form.action = validatedEndpoint.href;'));
+  assert.ok(script.includes('form.action = validatedEndpoint.href;'));
+  assert.ok(script.includes('sitekey: "0x4AAAAAAGjDwi6fiGRlewZP"'));
+});
+
+test('Turnstile page uses external local assets and has no inline CSS, script, or event handlers', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="turnstile-test.css">'));
+  assert.ok(html.includes('<script src="turnstile-test.js" defer></script>'));
+  assert.ok(html.includes('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>'));
+  assert.doesNotMatch(html, /<style\b|<script\s*>|\sonclick\s*=|\sonsubmit\s*=/i);
+  assert.ok(script.includes('document.getElementById("send-test").addEventListener("click", submitTestOnly);'));
 });
 
 test('TEST endpoint validation allows only canonical HTTPS Google Apps Script Web App URLs', () => {
@@ -33,13 +45,13 @@ test('TEST endpoint validation allows only canonical HTTPS Google Apps Script We
     'function isValidWebAppUrl(value)',
     'getValidatedWebAppUrl(value) !== null'
   ]) {
-    assert.ok(html.includes(expected), `Expected validator to contain: ${expected}`);
+    assert.ok(script.includes(expected), `Expected validator to contain: ${expected}`);
   }
 });
 
 test('test submit stays disabled until a token and a valid TEST Web App URL are present', () => {
   assert.ok(html.includes('id="send-test" type="button" disabled'));
-  assert.ok(html.includes('!turnstileToken || !isValidWebAppUrl(url)'));
-  assert.ok(html.includes('const validatedEndpoint = getValidatedWebAppUrl(endpointInput)'));
-  assert.ok(html.includes('if (!turnstileToken || !validatedEndpoint)'));
+  assert.ok(script.includes('!turnstileToken || !isValidWebAppUrl(url)'));
+  assert.ok(script.includes('const validatedEndpoint = getValidatedWebAppUrl(endpointInput)'));
+  assert.ok(script.includes('if (!turnstileToken || !validatedEndpoint)'));
 });

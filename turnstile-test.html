@@ -6,125 +6,8 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#123b35">
   <title>اختبار Turnstile — صوت أولاد بونار</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f5f3ed; color: #183b35; }
-    body { margin: 0; padding: 24px 16px; }
-    main { max-width: 620px; margin: 7vh auto; padding: 28px; background: #fff; border: 1px solid #e4dfd2; border-radius: 18px; box-shadow: 0 12px 36px #183b3512; }
-    h1 { margin-top: 0; font-size: 1.5rem; }
-    p { line-height: 1.8; }
-    .notice { padding: 12px 14px; border-radius: 10px; background: #f5f0df; color: #55451c; }
-    #turnstile-widget { margin: 22px 0; min-height: 66px; }
-    button { border: 0; border-radius: 10px; padding: 13px 22px; background: #174c41; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    #status { margin-top: 18px; min-height: 3em; }
-    .small { color: #596963; font-size: .9rem; }
-  </style>
-  <script>
-    let turnstileToken = "";
-    let widgetReady = false;
-    let turnstileWidgetId = null;
-
-    function getValidatedWebAppUrl(value) {
-      try {
-        const url = new URL(String(value || "").trim());
-        if (
-          url.protocol !== "https:" ||
-          url.hostname !== "script.google.com" ||
-          url.port !== "" ||
-          url.username !== "" ||
-          url.password !== "" ||
-          url.search !== "" ||
-          url.hash !== "" ||
-          !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname)
-        ) {
-          return null;
-        }
-        return url;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function isValidWebAppUrl(value) {
-      return getValidatedWebAppUrl(value) !== null;
-    }
-
-    function updateSendState() {
-      const url = document.getElementById("web-app-url")?.value.trim() || "";
-      const button = document.getElementById("send-test");
-      // Fallback: read the token directly if the widget callback was delayed.
-      if (!turnstileToken && window.turnstile && turnstileWidgetId !== null) {
-        try {
-          turnstileToken = window.turnstile.getResponse(turnstileWidgetId) || "";
-        } catch (_) {
-          turnstileToken = "";
-        }
-      }
-      if (button) button.disabled = !turnstileToken || !isValidWebAppUrl(url);
-    }
-
-    function onTurnstileLoad() {
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", onTurnstileLoad, { once: true });
-        return;
-      }
-      if (!window.turnstile || widgetReady) return;
-      widgetReady = true;
-      try {
-        turnstileWidgetId = window.turnstile.render("#turnstile-widget", {
-        sitekey: "0x4AAAAAAGjDwi6fiGRlewZP",
-        callback: function (token) {
-          turnstileToken = token;
-          updateSendState();
-          document.getElementById("status").textContent = "تم التحقق من الرمز. أدخل رابط Web App الخاص ببيئة TEST لتفعيل الإرسال.";
-        },
-        "expired-callback": function () {
-          turnstileToken = "";
-          updateSendState();
-          document.getElementById("status").textContent = "انتهت صلاحية الرمز. أعد إكمال التحقق.";
-        },
-        "error-callback": function () {
-          turnstileToken = "";
-          updateSendState();
-          document.getElementById("status").textContent = "تعذر تحميل التحقق. أعد تحميل الصفحة وحاول مرة أخرى.";
-        }
-        });
-      } catch (error) {
-        widgetReady = false;
-        document.getElementById("status").textContent = "تعذر تهيئة Cloudflare Turnstile. أعد تحميل الصفحة وحاول مرة أخرى.";
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      document.getElementById("web-app-url").addEventListener("input", updateSendState);
-      updateSendState();
-    });
-
-    function submitTestOnly() {
-      const endpointInput = document.getElementById("web-app-url")?.value || "";
-      const validatedEndpoint = getValidatedWebAppUrl(endpointInput);
-      if (!turnstileToken || !validatedEndpoint) {
-        updateSendState();
-        document.getElementById("status").textContent = "أكمل تحقق Turnstile وأدخل رابط Web App صالحاً لبيئة TEST.";
-        return;
-      }
-      const payload = {
-        category: "انشغال آخر",
-        description: "اختبار تقني فقط — لا يمثل بلاغاً حقيقياً",
-        website: "",
-        turnstileToken: turnstileToken
-      };
-      const form = document.getElementById("test-form");
-      // Only the canonical URL returned by the strict HTTPS/host/path allowlist is assigned.
-      form.action = validatedEndpoint.href;
-      document.getElementById("payload").value = JSON.stringify(payload);
-      document.getElementById("send-test").disabled = true;
-      document.getElementById("status").textContent = "فُتح تبويب لعرض استجابة خادم TEST. تحقق من ظهور success: true؛ وإذا ظهرت رسالة خطأ فسجّل نصها دون مشاركة أي رمز تحقق.";
-      form.target = "_blank";
-      form.submit();
-      turnstileToken = "";
-    }
-  </script>
+  <link rel="stylesheet" href="turnstile-test.css">
+  <script src="turnstile-test.js" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
 </head>
 <body>
@@ -136,7 +19,7 @@
     <p id="web-app-help" class="small">يُستخدم الرابط لهذه الجلسة فقط، ولا يُحفظ في الصفحة أو المتصفح. يجب أن يكون رابط Google Apps Script Web App وينتهي بـ /exec.</p>
     <p>أكمل تحقق Cloudflare وأدخل الرابط أعلاه. لن يتفعّل زر الإرسال إلا بعد تحقق الشرطين.</p>
     <div id="turnstile-widget" aria-label="التحقق من Cloudflare"></div>
-    <button id="send-test" type="button" disabled onclick="submitTestOnly()">إرسال اختبار تقني واحد</button>
+    <button id="send-test" type="button" disabled>إرسال اختبار تقني واحد</button>
     <p id="status" role="status" aria-live="polite">بانتظار تحميل Cloudflare Turnstile…</p>
     <p class="small">بعد الإرسال، افتح جدول TEST_ISSUES وتحقق من ظهور صف يحمل الحالة «اختبار — غير حقيقي». لا تُدخل أسماء أو أرقام هواتف أو أي بيانات شخصية.</p>
   </main>

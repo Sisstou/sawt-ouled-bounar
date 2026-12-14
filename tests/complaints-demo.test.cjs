@@ -27,7 +27,7 @@ test('complaints prototype does not collect direct identity or attachments', () 
 
 test('complaints prototype fails closed and makes no external font or form request', () => {
   const html = read('complaints.html');
-  assert.match(html, /onsubmit="return false"/);
+  assert.doesNotMatch(html, /\sonsubmit\s*=/i);
   assert.doesNotMatch(html, /<form[^>]+(?:action|method)=/i);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
   const script = read('complaints-demo.js');
