@@ -88,3 +88,22 @@ test('deferred demo features are not advertised in the public navigation', () =>
   assert.match(html, /href="#participate">الاستبيان/);
 });
 
+test('complaints categories and description limit match the Apps Script contract', () => {
+  const html = read('complaints.html');
+  const server = read('apps-script-test/Code.gs');
+  const categoryBlock = html.match(/<select id="category" name="category" required>([\\s\\S]*?)<\\/select>/)?.[1];
+  assert.ok(categoryBlock, 'complaints category select must exist');
+  const options = [...categoryBlock.matchAll(/<option value="([^"]*)">([^<]*)<\\/option>/g)]
+    .filter((match) => match[1] !== '')
+    .map((match) => {
+      assert.equal(match[1], match[2], 'category value must exactly match its visible label');
+      return match[1];
+    });
+  const allowlistSource = server.match(/const ALLOWED_CATEGORIES = \\[([\\s\\S]*?)\\];/)?.[1];
+  assert.ok(allowlistSource, 'Apps Script category allowlist must exist');
+  const allowed = JSON.parse('[' + allowlistSource + ']');
+  assert.deepEqual(options, allowed);
+  const description = html.match(/<textarea\\b[^>]*id="description"[^>]*>/)?.[0];
+  assert.ok(description, 'description textarea must exist');
+  assert.match(description, /\\bmaxlength="1000"/);
+});

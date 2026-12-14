@@ -40,7 +40,7 @@ test('complaints prototype contains bounded text inputs and no upload controls',
   const html = read('complaints.html');
   assert.match(html, /maxlength="90"/);
   assert.match(html, /minlength="5"/);
-  assert.match(html, /maxlength="1500"/);
+  assert.match(html, /maxlength="1000"/);
   assert.match(html, /minlength="20"/);
   assert.match(html, /لا ترفق صوراً أو فيديو/);
 });
