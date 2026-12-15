@@ -74,6 +74,6 @@ test('public homepage does not load third-party font services', () => {
     .filter((value) => /^https?:\/\//i.test(value))
     .map((value) => new URL(value).hostname.toLowerCase());
 
-  assert.equal(resourceHosts.includes('fonts.googleapis.com'), false);
-  assert.equal(resourceHosts.includes('fonts.gstatic.com'), false);
+  assert.equal(resourceHosts.some((host) => host === 'fonts.googleapis.com'), false);
+  assert.equal(resourceHosts.some((host) => host === 'fonts.gstatic.com'), false);
 });
