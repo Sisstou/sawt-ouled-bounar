@@ -26,6 +26,30 @@ test('mobile navigation opens, closes on Escape and updates accessible state', a
   await expect(page.getByRole('button', { name: 'فتح القائمة' })).toBeFocused();
 });
 
+test('mobile navigation closes when clicking outside its controls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'فتح القائمة' }).click();
+  await expect(page.locator('#mainNav')).toBeVisible();
+  await page.getByRole('heading', { level: 1 }).click();
+  await expect(page.locator('#mainNav')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'فتح القائمة' })).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('mobile navigation resets its state when switching to desktop and back', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'فتح القائمة' });
+  const nav = page.locator('#mainNav');
+  await toggle.click();
+  await expect(nav).toBeVisible();
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(nav).toBeHidden();
+  await expect(page.getByRole('button', { name: 'فتح القائمة' })).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('skip link moves keyboard users to main content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
@@ -63,7 +87,6 @@ test('public page has no serious or critical automated accessibility violations'
   const serious = results.violations.filter(item => ['serious', 'critical'].includes(item.impact));
   expect(serious, JSON.stringify(serious.map(item => ({ id: item.id, help: item.help, nodes: item.nodes.length })), null, 2)).toEqual([]);
 });
-
 
 test('responsive layouts have no horizontal overflow at common phone, tablet and desktop widths', async ({ page }) => {
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
