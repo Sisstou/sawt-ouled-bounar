@@ -10,6 +10,7 @@
  * This script intentionally refuses to run without explicit TEST configuration.
  */
 const EXPECTED_TEST_SPREADSHEET_ID = "1P8FjkA9xbn83gLPlnvOJtGd2XwNIrjC_sen9LDzMdCU";
+const MAX_PAYLOAD_CHARS = 4096;
 const TEST_TAB_NAME = "TEST_ISSUES";
 const TEST_HEADERS = [
   "الرقم المرجعي",
@@ -57,6 +58,9 @@ function doPost(e) {
 
     const raw = e && e.parameter && e.parameter.payload;
     if (!raw) return json_({ success: false, error: "MISSING_PAYLOAD" });
+    if (typeof raw !== "string" || raw.length > MAX_PAYLOAD_CHARS) {
+      return json_({ success: false, error: "PAYLOAD_TOO_LARGE" });
+    }
 
     let data;
     try { data = JSON.parse(raw); }

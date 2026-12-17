@@ -77,6 +77,11 @@ function post(context, payload) {
   return JSON.parse(result.getContent());
 }
 
+function postRaw(context, raw) {
+  const result = context.doPost({ parameter: { payload: raw } });
+  return JSON.parse(result.getContent());
+}
+
 function validPayload(overrides = {}) {
   return {
     category: 'انشغال آخر',
@@ -123,6 +128,27 @@ test('doPost rejects a missing payload without external or spreadsheet calls', (
   assert.equal(result.error, 'MISSING_PAYLOAD');
   assert.equal(state.getVerificationCalls(), 0);
   assert.equal(state.getSpreadsheetOpens(), 0);
+});
+
+test('doPost rejects a 4097-character payload before fetch or spreadsheet access', () => {
+  const state = loadScript();
+  const result = postRaw(state.context, 'x'.repeat(4097));
+  assert.equal(result.error, 'PAYLOAD_TOO_LARGE');
+  assert.equal(state.getVerificationCalls(), 0);
+  assert.equal(state.getSpreadsheetOpens(), 0);
+  assert.equal(state.rows.length, 0);
+});
+
+test('doPost accepts a 4096-character payload and continues to Turnstile and Sheets logic', () => {
+  const state = loadScript();
+  const payload = JSON.stringify(validPayload());
+  const raw = payload + ' '.repeat(4096 - payload.length);
+  assert.equal(raw.length, 4096);
+  const result = postRaw(state.context, raw);
+  assert.equal(result.success, true);
+  assert.equal(state.getVerificationCalls(), 1);
+  assert.equal(state.getSpreadsheetOpens(), 1);
+  assert.equal(state.rows.length, 1);
 });
 
 test('doPost rejects malformed JSON without external or spreadsheet calls', () => {
