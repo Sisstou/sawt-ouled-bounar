@@ -39,7 +39,7 @@ test('the public page does not introduce direct identifiers or attachments', () 
 test('the intake disclosure explains review, external processing and restricted response storage', () => {
   const html = read('complaints.html');
   assert.match(html, /نسخة اختبار عامة — لا ترسل بلاغات حقيقية/);
-  assert.match(html, /جدول اختبار خاص بالإدارة/);
+  assert.match(html, /جدول الاختبار خاصاً بالإدارة/);
   assert.match(html, /لا تُنشر الردود تلقائياً/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.match(html, /لا تستخدم هذه النسخة للاعتماد عليها في بلاغ حقيقي/);
