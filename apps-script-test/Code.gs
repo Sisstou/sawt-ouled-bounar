@@ -35,7 +35,20 @@ const ALLOWED_CATEGORIES = [
 ];
 
 function doGet() {
-  return json_({ success: true, service: "Sawt Ouled Bounar TEST", status: "ready", environment: "TEST" });
+  const props = PropertiesService.getScriptProperties();
+  const configured =
+    props.getProperty("ENVIRONMENT") === "TEST" &&
+    props.getProperty("TEST_SPREADSHEET_ID") === EXPECTED_TEST_SPREADSHEET_ID &&
+    Boolean(props.getProperty("TURNSTILE_TEST_SECRET")) &&
+    Boolean(props.getProperty("TURNSTILE_ALLOWED_HOSTNAME"));
+
+  // Configuration presence is not a live health check; never report "ready".
+  return json_({
+    success: true,
+    service: "Sawt Ouled Bounar TEST",
+    status: configured ? "configured" : "not_configured",
+    environment: "TEST"
+  });
 }
 
 function doPost(e) {
