@@ -6,25 +6,26 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const form = 'https://docs.google.com/forms/d/e/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w/viewform';
 
-test('complaints page is Arabic RTL and presents the approved issue-intake flow', () => {
+test('complaints page is Arabic RTL and presents a clear new-report flow', () => {
   const html = read('complaints.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
-  assert.match(html, /أوصل انشغالك إلينا/);
-  assert.match(html, /منطقة والموضوع|اختر المنطقة والموضوع/);
-  assert.match(html, /وصفاً عاماً/);
+  assert.match(html, /تسجيل بلاغ جديد/);
+  assert.match(html, /ثلاث خطوات بسيطة/);
+  assert.match(html, /حدّد المنطقة/);
+  assert.match(html, /اختر موضوع البلاغ/);
+  assert.match(html, /اشرح المشكلة باختصار/);
   assert.match(html, /استقبال البلاغات النصية متاح/);
 });
 
-test('the public Google Form is embedded and has a direct fallback link', () => {
+test('the report action opens the approved public Google Form directly in a separate tab', () => {
   const html = read('complaints.html');
-  const form = 'https://docs.google.com/forms/d/e/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w/viewform';
-  assert.ok(html.includes(form + '?embedded=true'));
-  assert.ok(html.includes('title="نموذج بلاغات سكان حي أولاد بونار"'));
   assert.ok(html.includes('href="' + form + '"'));
-  assert.match(html, /loading="lazy"/);
-  assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.match(html, /تسجيل بلاغ الآن/);
+  assert.match(html, /target="_blank"/);
   assert.match(html, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(html, /<iframe\b/i);
 });
 
 test('the public page does not introduce direct identifiers or attachments', () => {
@@ -36,16 +37,17 @@ test('the public page does not introduce direct identifiers or attachments', () 
   assert.match(html, /الصور والفيديو غير متاحين/);
 });
 
-test('the intake disclosure explains review, external processing and restricted response storage', () => {
+test('the intake disclosure explains administrative review and external processing', () => {
   const html = read('complaints.html');
   assert.match(html, /استقبال البلاغات النصية متاح/);
+  assert.match(html, /مراجعة قبل الاعتماد/);
   assert.match(html, /سجل خاص بالإدارة/);
-  assert.match(html, /تخضع الردود للمراجعة الإدارية ولا تُنشر تلقائياً/);
+  assert.match(html, /لا تُنشر تلقائياً/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.match(html, /لا يعني تدخلاً فورياً/);
 });
 
-test('the old local demo submission script is not loaded by the public page', () => {
+test('the old local demo submission script and local form are not loaded', () => {
   const html = read('complaints.html');
   assert.doesNotMatch(html, /complaints-demo\.js|complaintDemoForm|demoStatus/);
   assert.doesNotMatch(html, /<form\b[^>]*>/i);
@@ -53,14 +55,15 @@ test('the old local demo submission script is not loaded by the public page', ()
 
 test('the complaints layout retains responsive and visible keyboard-focus styling', () => {
   const css = read('complaints.css');
-  assert.match(css, /@media\(max-width:650px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*650px\)/);
   assert.match(css, /:focus-visible/);
-  assert.match(css, /complaint-form-embed iframe/);
+  assert.match(css, /complaint-action/);
+  assert.match(css, /complaint-start-button/);
 });
 
-test('privacy copy discourages personal details and promises administrative review', () => {
+test('privacy copy discourages personal details and confirms review before approval', () => {
   const html = read('complaints.html');
   assert.match(html, /لا تذكر أسماء أشخاص/);
-  assert.match(html, /لا يكتب عنواناً سكنياً دقيقاً|لا تكتب عنواناً سكنياً دقيقاً/);
-  assert.match(html, /تخضع الردود للمراجعة الإدارية/);
+  assert.match(html, /لا تكتب عنواناً سكنياً دقيقاً/);
+  assert.match(html, /مراجعة قبل الاعتماد/);
 });
