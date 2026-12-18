@@ -25,6 +25,8 @@ test('the report action opens the approved public Google Form directly in a sepa
   assert.match(html, /تسجيل بلاغ الآن/);
   assert.match(html, /target="_blank"/);
   assert.match(html, /rel="noopener noreferrer"/);
+  assert.match(html, /قد تفقد ما كتبته إذا أغلقت الصفحة أو حدّثتها قبل الإرسال/);
+  assert.doesNotMatch(html, /صفحة آمنة منفصلة/);
   assert.doesNotMatch(html, /<iframe\b/i);
 });
 
