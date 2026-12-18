@@ -51,6 +51,14 @@ test('mobile navigation resets its state when switching to desktop and back', as
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
+test('services directory shows a verified empty state without invented listings', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'خدمات محلية موثّقة للسكان' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'لم تُنشر إدراجات بعد' })).toBeVisible();
+  await expect(page.locator('#services .service-card')).toHaveCount(0);
+  await expect(page.locator('#services a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:cityouledbounar@gmail.com');
+});
+
 test('skip link moves keyboard users to main content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
