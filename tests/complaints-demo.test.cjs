@@ -13,7 +13,7 @@ test('complaints page is Arabic RTL and presents the approved issue-intake flow'
   assert.match(html, /أوصل انشغالك إلينا/);
   assert.match(html, /منطقة والموضوع|اختر المنطقة والموضوع/);
   assert.match(html, /وصفاً عاماً/);
-  assert.match(html, /لا ترسل بلاغات حقيقية|لا تُرسل بلاغاً حقيقياً/);
+  assert.match(html, /لا ترسل بلاغات حقيقية|لا ترسل بلاغاً حقيقياً/);
 });
 
 test('the public Google Form is embedded and has a direct fallback link', () => {
