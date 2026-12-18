@@ -31,15 +31,16 @@ test('mobile navigation closes when clicking outside its controls', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: 'فتح القائمة' }).click();
   await expect(page.locator('#mainNav')).toBeVisible();
-  await page.getByRole('heading', { level: 1 }).click();
+  // Click the hero area below the sticky header and its expanded navigation panel.
+  await page.mouse.click(12, 500);
   await expect(page.locator('#mainNav')).toBeHidden();
-  await expect(page.getByRole('button', { name: 'فتح القائمة' })).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#menuToggle')).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('mobile navigation resets its state when switching to desktop and back', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'فتح القائمة' });
+  const toggle = page.locator('#menuToggle');
   const nav = page.locator('#mainNav');
   await toggle.click();
   await expect(nav).toBeVisible();
@@ -47,7 +48,7 @@ test('mobile navigation resets its state when switching to desktop and back', as
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(nav).toBeHidden();
-  await expect(page.getByRole('button', { name: 'فتح القائمة' })).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('skip link moves keyboard users to main content', async ({ page }) => {
