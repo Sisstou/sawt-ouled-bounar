@@ -40,7 +40,7 @@ test('the intake disclosure explains review, external processing and restricted 
   const html = read('complaints.html');
   assert.match(html, /استقبال البلاغات النصية متاح/);
   assert.match(html, /سجل خاص بالإدارة/);
-  assert.match(html, /لا تُنشر الردود تلقائياً/);
+  assert.match(html, /تخضع الردود للمراجعة الإدارية ولا تُنشر تلقائياً/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.match(html, /لا يعني تدخلاً فورياً/);
 });
