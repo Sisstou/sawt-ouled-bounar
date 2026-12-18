@@ -11,7 +11,7 @@ test('public homepage is Arabic RTL and includes the approved first-release sect
   for (const id of ['home', 'priorities', 'participate', 'about']) assert.match(html, new RegExp('id="' + id + '"'));
   assert.match(html, /https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA/);
   assert.match(html, /استبيان السكان · 16 سؤالاً/);
-  assert.match(html, /تسجيل انشغال<\/a>/);
+  assert.match(html, /aria-label="تسجيل انشغال، استقبال البلاغات النصية متاح"/);
   assert.match(html, /استقبال الانشغالات النصية متاح/);
   assert.doesNotMatch(html, /تسجيل انشغال \(قريباً\)|قيد التفعيل/);
 });
