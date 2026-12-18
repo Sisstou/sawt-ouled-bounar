@@ -55,8 +55,10 @@ test('the old local demo submission script and local form are not loaded', () =>
 
 test('the complaints layout retains responsive and visible keyboard-focus styling', () => {
   const css = read('complaints.css');
-  assert.match(css, /@media\s*\(max-width:\s*650px\)/);
-  assert.match(css, /:focus-visible/);
+  const baseCss = read('styles.css');
+  assert.match(css, /@media\s*\(max-width:\s*720px\)/);
+  assert.match(baseCss, /@media\s*\(max-width:\s*650px\)/);
+  assert.match(baseCss, /:focus-visible/);
   assert.match(css, /complaint-action/);
   assert.match(css, /complaint-start-button/);
 });
