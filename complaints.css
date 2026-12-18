@@ -19,3 +19,33 @@
 .action-symbol small{font-size:12px;font-weight:700;line-height:1.7}
 @media(max-width:720px){.complaint-steps{grid-template-columns:1fr;gap:9px}.complaint-steps li{padding:13px}.complaint-action{padding:20px 16px}.action-symbol{flex-basis:92px;width:92px;height:92px}.action-symbol span{font-size:34px}.action-symbol small{font-size:10px}.action-copy h2{font-size:21px}}
 @media(max-width:420px){.action-symbol{display:none}.complaint-start-button{width:100%}}
+
+
+/* Compact, balanced typography for the complaint page only. */
+.complaints-page{font-size:15px}
+.complaints-page .eyebrow{font-size:11px}
+.complaints-intro h1{font-size:clamp(26px,3.8vw,32px);line-height:1.4}
+.complaints-intro>p{font-size:14px;line-height:1.85}
+.intro-points{font-size:12px}
+.availability-banner strong{font-size:14px}
+.availability-banner p{font-size:13px;line-height:1.8}
+.form-heading h2{font-size:21px;line-height:1.45}
+.complaint-steps strong{font-size:13px}
+.complaint-steps p{font-size:12px;line-height:1.75}
+.action-copy h2{font-size:21px;line-height:1.45}
+.action-copy>p{font-size:13px;line-height:1.8}
+.complaint-start-button{font-size:14px;min-height:48px}
+.action-note{font-size:11px!important}
+.form-footnote{font-size:12px;line-height:1.8}
+.privacy-panel h2{font-size:18px;line-height:1.45}
+.privacy-panel li{font-size:13px;line-height:1.8}
+.separate-survey p{font-size:13px;line-height:1.8}
+@media(max-width:650px){
+  .complaints-page{font-size:14px}
+  .complaints-intro h1{font-size:27px}
+  .complaints-intro>p{font-size:13px}
+  .form-heading h2{font-size:19px}
+  .action-copy h2{font-size:19px}
+  .action-copy>p{font-size:12px}
+  .privacy-panel li{font-size:12px}
+}
