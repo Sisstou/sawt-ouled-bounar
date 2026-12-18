@@ -66,3 +66,19 @@ test('links opened in a new tab include reverse-tabnabbing protections when pres
     assert.ok(tokens.includes('noreferrer'), 'new-tab link must include rel=noreferrer');
   }
 });
+
+
+test('services directory is an empty verified-only placeholder', () => {
+  const html = read('index.html');
+  assert.match(html, /id="services"/);
+  assert.match(html, /لم تُنشر إدراجات بعد/);
+  assert.match(html, /قيد الإعداد/);
+  assert.doesNotMatch(html, /class="service-card"/);
+});
+
+test('public pages do not request third-party font services', () => {
+  for (const page of ['index.html', 'complaints.html']) {
+    const html = read(page);
+    assert.doesNotMatch(html, /fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/);
+  }
+});
