@@ -67,7 +67,6 @@ test('links opened in a new tab include reverse-tabnabbing protections when pres
   }
 });
 
-
 test('services directory is an empty verified-only placeholder', () => {
   const html = read('index.html');
   assert.match(html, /id="services"/);
@@ -79,6 +78,6 @@ test('services directory is an empty verified-only placeholder', () => {
 test('public pages do not request third-party font services', () => {
   for (const page of ['index.html', 'complaints.html']) {
     const html = read(page);
-    assert.doesNotMatch(html, /fonts\.googleapis\\.com|fonts\.gstatic\\.com/);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
   }
 });
