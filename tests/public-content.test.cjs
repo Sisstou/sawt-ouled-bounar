@@ -197,9 +197,12 @@ test('public page: priority topics are informational cards, not fake submission 
   assert.match(html, /ليست بلاغات مسجلة أو شكاوى قيد المعالجة/);
 });
 
-test('public page: no unverified service directory or empty statistics are advertised', () => {
+test('public page: service directory is marked pending and contains no unverified listings', () => {
   const html = read('index.html');
-  assert.doesNotMatch(html, /دليل الخدمات والمرافق|مؤشرات الحي|أخبار وإعلانات الحي/);
+  assert.match(html, /id="services"/);
+  assert.match(html, /دليل الخدمات/);
+  assert.match(html, /لم تُنشر إدراجات بعد/);
+  assert.doesNotMatch(html, /<article class="service-card"|مؤشرات الحي|أخبار وإعلانات الحي/);
 });
 
 test('public navigation script: handles mobile menu and current year without demo forms', async () => {
