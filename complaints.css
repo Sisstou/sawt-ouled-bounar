@@ -49,3 +49,15 @@
   .action-copy>p{font-size:12px}
   .privacy-panel li{font-size:12px}
 }
+
+/* Include the shared header and footer in the page-wide type scale. */
+.complaints-body{font-size:15px}
+.complaints-header .brand strong{font-size:15px}
+.complaints-header .brand small{font-size:11px}
+.complaints-header .back-home{font-size:13px}
+.complaints-body footer{font-size:11px}
+@media(max-width:650px){
+  .complaints-body{font-size:14px}
+  .complaints-header .brand strong{font-size:14px}
+  .complaints-header .back-home{font-size:12px}
+}
