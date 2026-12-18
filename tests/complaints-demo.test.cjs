@@ -42,7 +42,7 @@ test('the intake disclosure explains review, external processing and restricted 
   assert.match(html, /جدول اختبار خاص بالإدارة/);
   assert.match(html, /لا تُنشر الردود تلقائياً/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
-  assert.match(html, /لا تستخدم النموذج لطلب تدخل عاجل/);
+  assert.match(html, /لا تستخدم هذه النسخة للاعتماد عليها في بلاغ حقيقي/);
 });
 
 test('the old local demo submission script is not loaded by the public page', () => {
