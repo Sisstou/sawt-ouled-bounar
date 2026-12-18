@@ -12,7 +12,7 @@ test('public homepage is Arabic RTL and includes the approved first-release sect
   assert.match(html, /https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA/);
   assert.match(html, /استبيان السكان · 16 سؤالاً/);
   assert.match(html, /aria-label="تسجيل انشغال، استقبال البلاغات النصية متاح"/);
-  assert.match(html, /استقبال الانشغالات النصية متاح/);
+  assert.match(html, /نموذج البلاغات قيد الاختبار/);
   assert.doesNotMatch(html, /تسجيل انشغال \(قريباً\)|قيد التفعيل/);
 });
 
@@ -26,12 +26,12 @@ test('priority cards are informational and not fake reports', () => {
 test('complaints page embeds the public text-only Google Form without collecting personal fields', () => {
   const html = read('complaints.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
-  assert.match(html, /استقبال البلاغات النصية مفعّل/);
+  assert.match(html, /نسخة اختبار عامة — لا ترسل بلاغات حقيقية/);
   assert.match(html, /docs\.google\.com\/forms\/d\/e\/1FAIpQLScEVqoXxWN7yKLHX_lhgrqW07izBWd8kiJzXE5p2G0vj7nRhg\/viewform\?embedded=true/);
   assert.match(html, /title="نموذج إرسال انشغال سكان حي أولاد بونار"/);
   assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
   assert.match(html, /لا يطلب النموذج الاسم أو رقم الهاتف أو البريد الإلكتروني/);
-  assert.match(html, /جدول خاص بالإدارة/);
+  assert.match(html, /جدول اختبار خاص بالإدارة/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
   assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
