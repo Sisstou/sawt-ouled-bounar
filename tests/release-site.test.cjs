@@ -31,7 +31,7 @@ test('complaints page embeds the public text-only Google Form without collecting
   assert.match(html, /title="نموذج إرسال انشغال سكان حي أولاد بونار"/);
   assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
   assert.match(html, /لا يطلب النموذج الاسم أو رقم الهاتف أو البريد الإلكتروني/);
-  assert.match(html, /جدول اختبار خاص بالإدارة/);
+  assert.match(html, /جدول الاختبار خاصاً بالإدارة/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
   assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
