@@ -45,7 +45,7 @@
 @media(max-width:650px){
  .complaints-header{padding-inline:16px}
  .back-home{font-size:12px;padding-inline:10px}
- .complaints-page{width:min(100% - 24px,620px);padding:30px 0 52px}
+ .complaints-page{width:min(calc(100% - 24px),620px);max-width:100%;padding:30px 0 52px}
  .complaints-intro{padding-inline:5px}
  .complaints-intro>p{font-size:14px}
  .intro-points{gap:7px 13px;font-size:12px}
@@ -59,3 +59,33 @@
  .privacy-icon{flex-basis:36px;width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){.complaints-body *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Mobile overflow guard for the anonymous complaints page. */
+.complaints-page,
+.complaints-panel,
+.complaint-demo-form,
+.complaint-demo-form .form-field,
+.complaint-demo-form select,
+.complaint-demo-form textarea,
+.demo-banner,
+.privacy-panel { min-width: 0; max-width: 100%; }
+.complaints-page { box-sizing: border-box; }
+.complaints-intro h1,
+.complaints-intro p,
+.demo-banner p,
+.privacy-panel li,
+.complaint-demo-form label { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .complaints-page { width: calc(100% - 24px); }
+  .complaints-panel { width: 100%; }
+  .complaint-demo-form select,
+  .complaint-demo-form textarea { box-sizing: border-box; }
+  .field-meta { flex-wrap: wrap; }
+  .complaints-header { gap: 10px; padding-inline: 12px; }
+  .complaints-header .brand { min-width: 0; }
+  .complaints-header .brand strong,
+  .complaints-header .brand small { overflow-wrap: anywhere; }
+  .back-home { flex: 0 0 auto; white-space: nowrap; }
+  .privacy-panel { align-items: flex-start; }
+}
