@@ -23,17 +23,19 @@ test('priority cards are informational and not fake reports', () => {
   assert.doesNotMatch(html, /id="issueForm"|id="trackingForm"|DEMO-00/);
 });
 
-test('complaints page embeds the public text-only Google Form without collecting personal fields', () => {
+test('complaints page presents the text-only report link without collecting personal fields', () => {
   const html = read('complaints.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /تسجيل بلاغ جديد/);
   assert.match(html, /استقبال البلاغات النصية متاح/);
-  assert.match(html, /docs\.google\.com\/forms\/d\/e\/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w\/viewform\?embedded=true/);
-  assert.match(html, /title="نموذج بلاغات سكان حي أولاد بونار"/);
-  assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.match(html, /docs\.google\.com\/forms\/d\/e\/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w\/viewform/);
+  assert.match(html, /تسجيل بلاغ الآن/);
+  assert.match(html, /target="_blank"/);
+  assert.match(html, /rel="noopener noreferrer"/);
   assert.match(html, /لا يطلب النموذج الاسم أو رقم الهاتف أو البريد الإلكتروني/);
   assert.match(html, /سجل خاص بالإدارة/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
-  assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
+  assert.doesNotMatch(html, /<iframe\b|type=["'](?:file|email|tel)["']/i);
   assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
   assert.doesNotMatch(html, /complaints-demo\.js|complaintDemoForm|demoStatus/);
 });
