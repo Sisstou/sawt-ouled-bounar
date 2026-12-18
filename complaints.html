@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123b35">
-  <meta name="description" content="نموذج تجريبي محلي لعرض طريقة تسجيل انشغالات سكان حي أولاد بونار. لا يستقبل بلاغات حقيقية.">
-  <title>نموذج تجريبي للانشغالات | صوت سكان حي أولاد بونار</title>
+  <meta name="theme-color" content="#f5efe2">
+  <meta name="description" content="واجهة تجريبية لتسجيل انشغالات سكان حي أولاد بونار. لا تستقبل بلاغات حقيقية حالياً.">
+  <title>أوصل انشغالك إلينا | صوت سكان حي أولاد بونار</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="complaints.css">
 </head>
-<body>
+<body class="complaints-body">
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
-  <header class="site-header">
-    <a class="brand" href="index.html">
+  <header class="site-header complaints-header">
+    <a class="brand" href="index.html" aria-label="صوت سكان حي أولاد بونار - الرئيسية">
       <span class="brand-mark" aria-hidden="true">ص</span>
       <span><strong>صوت سكان</strong><small>حي أولاد بونار · جيجل</small></span>
     </a>
@@ -20,75 +20,100 @@
   </header>
 
   <main id="main-content" class="complaints-page" tabindex="-1">
-    <section class="complaints-intro">
-      <span class="eyebrow">نسخة تصميم تجريبية فقط</span>
-      <h1>نموذج تسجيل انشغال</h1>
-      <p>مساحة مقترحة لعرض مشاكل الخدمات والمرافق والحياة اليومية في حي أولاد بونار، دون إنشاء حساب أو إدخال بيانات تعريفية.</p>
+    <section class="complaints-intro" aria-labelledby="pageTitle">
+      <span class="eyebrow">مشاركة مجتمعية · حي أولاد بونار</span>
+      <h1 id="pageTitle">أوصل انشغالك إلينا</h1>
+      <p>ساعدنا على فهم ما يحتاج إلى تحسين في الحي. اكتب انشغالك بوضوح، دون ذكر معلومات شخصية.</p>
+      <div class="intro-points" aria-label="مبادئ استقبال الانشغالات">
+        <span><b aria-hidden="true">✓</b> دون حساب شخصي</span>
+        <span><b aria-hidden="true">✓</b> نص فقط في المرحلة الأولى</span>
+        <span><b aria-hidden="true">✓</b> مراجعة قبل أي اعتماد</span>
+      </div>
     </section>
 
     <section class="complaints-panel" aria-labelledby="formTitle">
       <div class="availability-banner demo-banner" role="status">
         <span class="availability-icon" aria-hidden="true">!</span>
         <div>
-          <strong>تنبيه: استقبال البلاغات الحقيقية غير مفعّل</strong>
-          <p>هذا اختبار للواجهة فقط. عند الضغط على زر التجربة لن يُرسل النص إلى أي خادم ولن يُحفظ في قاعدة بيانات أو ملف.</p>
+          <strong>نسخة تجريبية — استقبال البلاغات الحقيقية غير مفعّل بعد</strong>
+          <p>يمكنك معاينة طريقة تعبئة النموذج فقط. لن يتم إرسال أي نص أو حفظه أو إنشاء رقم متابعة.</p>
         </div>
       </div>
 
-      <form class="complaint-form-preview complaint-demo-form" id="complaintDemoForm" autocomplete="off" onsubmit="return false">
-        <span class="eyebrow">المرحلة الأولى · نص فقط</span>
-        <h2 id="formTitle">ما الانشغال الذي تريد طرحه؟</h2>
-        <p class="muted">اكتب وصفاً موضوعياً ومختصراً. لا تذكر أسماء أشخاص أو أرقام هواتف أو عناوين سكن دقيقة أو معلومات خاصة.</p>
+      <form class="complaint-demo-form" id="complaintDemoForm" autocomplete="off" novalidate>
+        <div class="form-heading">
+          <span class="eyebrow">نموذج الانشغال</span>
+          <h2 id="formTitle">ما الذي تريد لفت الانتباه إليه؟</h2>
+          <p class="muted">الحقول المعلّمة بنجمة مطلوبة في النموذج التجريبي.</p>
+        </div>
 
-        <label for="category">تصنيف الانشغال <span aria-hidden="true">*</span></label>
-        <select id="category" name="category" required>
-          <option value="">اختر المجال المناسب</option>
-          <option value="الكهرباء والإنارة">الكهرباء والإنارة العمومية</option>
-          <option value="مياه الشرب">مياه الشرب والتزود</option>
-          <option value="الصرف الصحي وتصريف المياه">الصرف الصحي وتصريف المياه</option>
-          <option value="الطرقات والأرصفة">الطرقات والأرصفة</option>
-          <option value="النظافة والنفايات">النظافة ورفع النفايات</option>
-          <option value="النقل والمواصلات">النقل والمواصلات</option>
-          <option value="الصحة">الصحة والخدمات الصحية</option>
-          <option value="التعليم">التعليم ومحيط المؤسسات</option>
-          <option value="المرافق العمومية">المرافق العمومية</option>
-          <option value="البيئة والمساحات الخضراء">البيئة والمساحات الخضراء</option>
-          <option value="السلامة والتهيئة">السلامة والتهيئة العامة</option>
-          <option value="انشغال آخر">انشغال آخر</option>
-        </select>
+        <div class="form-field">
+          <label for="area">منطقة الانشغال <span aria-hidden="true">*</span></label>
+          <select id="area" name="area" required>
+            <option value="">اختر المنطقة</option>
+            <option value="الوسط">الوسط</option>
+            <option value="الساحلية">الساحلية</option>
+            <option value="الشرقية">الشرقية</option>
+            <option value="الغربية">الغربية</option>
+            <option value="العليا">العليا</option>
+            <option value="السفلى">السفلى</option>
+            <option value="طوالبية">طوالبية</option>
+            <option value="لاكريك">لاكريك</option>
+          </select>
+        </div>
 
-        <label for="title">عنوان مختصر <span aria-hidden="true">*</span></label>
-        <input id="title" name="title" type="text" minlength="5" maxlength="90" required autocomplete="off" placeholder="مثال: ضعف الإنارة في أحد الشوارع">
+        <div class="form-field">
+          <label for="category">مجال الانشغال <span aria-hidden="true">*</span></label>
+          <select id="category" name="category" required>
+            <option value="">اختر المجال المناسب</option>
+            <option value="الطرقات والأرصفة">الطرقات والأرصفة</option>
+            <option value="الإنارة العمومية">الإنارة العمومية</option>
+            <option value="النظافة والنفايات">النظافة والنفايات</option>
+            <option value="مياه الشرب">مياه الشرب</option>
+            <option value="الصرف الصحي">الصرف الصحي</option>
+            <option value="النقل والمواصلات">النقل والمواصلات</option>
+            <option value="التهيئة والعمران">التهيئة والعمران</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
 
-        <label for="description">تفاصيل الانشغال <span aria-hidden="true">*</span></label>
-        <textarea id="description" name="description" rows="6" minlength="20" maxlength="1500" required placeholder="اشرح المشكلة ومكانها العام إن لزم، دون ذكر عنوان دقيق أو بيانات شخصية."></textarea>
-        <p class="field-hint">من 20 إلى 1500 حرف. لا ترفق صوراً أو فيديو في هذه المرحلة.</p>
+        <div class="form-field">
+          <label for="description">وصف الانشغال <span aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="7" minlength="20" maxlength="1000" required placeholder="اشرح المشكلة باختصار، واذكر المكان العام عند الحاجة دون كتابة عنوان دقيق أو معلومات شخصية."></textarea>
+          <div class="field-meta">
+            <span id="descriptionHint">من 20 إلى 1000 حرف.</span>
+            <span id="charCount" aria-live="polite">0 / 1000</span>
+          </div>
+        </div>
 
         <label class="privacy-confirm" for="privacyConfirm">
-          <input id="privacyConfirm" type="checkbox" required>
-          <span>أؤكد أن النص لا يتضمن اسمي أو رقم هاتفي أو عنواناً دقيقاً أو بيانات شخصية تخصني أو تخص غيري.</span>
+          <input id="privacyConfirm" name="privacyConfirm" type="checkbox" required>
+          <span>أؤكد أن الوصف لا يتضمن اسمي أو رقم هاتفي أو عنواناً دقيقاً أو بيانات شخصية تخصني أو تخص غيري.</span>
         </label>
 
-        <button class="button button-primary demo-submit" type="submit">تجربة تأكيد النموذج</button>
+        <button class="button button-primary demo-submit" type="submit">تجربة النموذج</button>
         <div class="form-status" id="demoStatus" role="status" aria-live="polite" tabindex="-1"></div>
-        <p class="form-footnote">لا يوجد إرسال فعلي، ولا رقم متابعة، ولا حفظ محلي أو خارجي. لا تستخدم هذه الصفحة لتقديم بلاغ عاجل أو حقيقي.</p>
+        <p class="form-footnote">عند تفعيل الاستقبال لاحقاً، ستُراجع الانشغالات قبل اعتمادها. لا تستخدم هذه الصفحة حالياً لإرسال بلاغ حقيقي أو عاجل.</p>
       </form>
     </section>
 
-    <section class="privacy-panel" aria-labelledby="privacyTitle">
-      <h2 id="privacyTitle">كيف نحافظ على الخصوصية؟</h2>
-      <ul>
-        <li>لا توجد حقول للاسم أو الهاتف أو البريد الإلكتروني أو العنوان الدقيق.</li>
-        <li>تجنّب إدخال أسماء الأشخاص أو اتهامات غير موثقة أو تفاصيل قد تكشف هوية أحد.</li>
-        <li>النموذج الحالي لا يرسل النص إلى أي خدمة ولا يخزنه الموقع محلياً أو خارجياً. قد يحتفظ المتصفح مؤقتاً بحالة الحقول وفق إعداداته.</li>
-        <li>عند بناء الاستقبال الحقيقي، ستُنشر سياسة واضحة تشرح من يطّلع على البلاغات ومدة الاحتفاظ بها وكيفية التعامل معها.</li>
-        <li>البلاغات النصية فقط في المرحلة الأولى؛ الصور والفيديو مؤجلة.</li>
-      </ul>
-    </section>
+    <aside class="privacy-panel" aria-labelledby="privacyTitle">
+      <div class="privacy-icon" aria-hidden="true">◈</div>
+      <div>
+        <h2 id="privacyTitle">خصوصيتك أولاً</h2>
+        <ul>
+          <li>لا نطلب الاسم أو رقم الهاتف أو البريد الإلكتروني.</li>
+          <li>لا تذكر أسماء أشخاص أو اتهامات أو تفاصيل قد تكشف هوية أحد.</li>
+          <li>لا تكتب عنواناً سكنياً دقيقاً؛ يكفي تحديد المنطقة العامة.</li>
+          <li>المرحلة الأولى مخصصة للنصوص فقط؛ الصور والفيديو غير متاحين.</li>
+          <li>لن يُنشر أي انشغال تلقائياً؛ يخضع المحتوى للمراجعة قبل اعتماده.</li>
+        </ul>
+      </div>
+    </aside>
 
     <div class="separate-survey">
       <p>للمشاركة الفعلية المتاحة حالياً في تحديد أولويات الحي:</p>
-      <a class="button button-primary" href="index.html#participate">الانتقال إلى استبيان السكان</a>
+      <a class="button button-secondary" href="index.html#participate">الانتقال إلى استبيان السكان</a>
     </div>
   </main>
 

@@ -24,17 +24,16 @@ test('complaints page is an Arabic text-only local demo with real intake disable
   const html = read('complaints.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /استقبال البلاغات الحقيقية غير مفعّل/);
-  assert.match(html, /تجربة تأكيد النموذج/);
-  assert.match(html, /لا ترفق صوراً أو فيديو/);
-  assert.match(html, /لا يخزنه الموقع محلياً أو خارجياً/);
-  assert.match(html, /قد يحتفظ المتصفح مؤقتاً بحالة الحقول/);
+  assert.match(html, /تجربة النموذج/);
+  assert.match(html, /الصور والفيديو غير متاحين/);
+  assert.match(html, /لن يتم إرسال أي نص أو حفظه/);
   assert.match(html, /autocomplete="off"/);
   assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
   assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
   assert.doesNotMatch(html, /<form\b[^>]*(?:action|method)=/i);
   const script = read('complaints-demo.js');
   assert.match(script, /event\.preventDefault\(\)/);
-  assert.match(script, /لم يُرسل البلاغ ولم يُحفظ أي نص/);
+  assert.match(script, /لم يُرسل أي بلاغ ولم يُحفظ أي نص/);
   assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|indexedDB/i);
 });
 

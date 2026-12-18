@@ -1,21 +1,61 @@
-
-/* Demo-only anonymous text intake form. No production endpoint. */
-.demo-banner{background:#fff5e5}
-.complaint-demo-form{max-width:720px}
-.complaint-demo-form h2{color:var(--green)}
-.complaint-demo-form input:not([type="checkbox"]),
-.complaint-demo-form select,
-.complaint-demo-form textarea{background:#fff;color:#263f36;border:1px solid #cbd8cf;opacity:1}
-.complaint-demo-form input:not([type="checkbox"]):focus-visible,
-.complaint-demo-form select:focus-visible,
-.complaint-demo-form textarea:focus-visible{outline:3px solid #9a641e;outline-offset:2px}
-.complaint-demo-form textarea{min-height:150px;resize:vertical}
-.complaint-demo-form .field-hint{font-size:12px;color:#52645d;margin:6px 0 0}
-.privacy-confirm{display:flex!important;align-items:flex-start;gap:10px;padding:13px;background:#f4f6f1;border:1px solid var(--line);border-radius:10px;line-height:1.8}
-.privacy-confirm input{width:20px;height:20px;flex:0 0 20px;margin:3px 0 0;accent-color:var(--green)}
-.demo-submit{width:100%;margin-top:20px}
-.form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.9}
-.form-status:not(:empty){display:block}
-.form-status.success{background:#e8f4ec;color:#245d39;border:1px solid #b9d8c3}
-.form-status.error{background:#fff0ed;color:#823c32;border:1px solid #e5c0b8}
-@media(max-width:650px){.complaint-demo-form{width:100%}.privacy-confirm{font-size:13px}}
+/* Arabic RTL issue-intake page — warm sand and gold palette. */
+.complaints-body{background:#f7f4ec;color:#263c34;font-family:Tahoma,Arial,sans-serif}
+.complaints-header{background:#fffdf8;border-bottom-color:#e8dfce}
+.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #d8c9aa;border-radius:10px;color:#5b492d;font-size:13px;font-weight:700}
+.complaints-page{width:min(920px,calc(100% - 36px));margin:0 auto;padding:44px 0 72px}
+.complaints-intro{padding:8px 4px 26px}
+.complaints-intro .eyebrow,.complaint-demo-form .eyebrow{color:#8a672e}
+.complaints-intro h1{margin:8px 0 10px;color:#243c32;font-size:clamp(30px,5vw,44px);line-height:1.35}
+.complaints-intro>p{max-width:700px;margin:0;color:#59665d;font-size:16px;line-height:1.9}
+.intro-points{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px;color:#52645a;font-size:13px}
+.intro-points span{display:inline-flex;align-items:center;gap:7px}
+.intro-points b{color:#94713b}
+.complaints-panel{padding:24px;background:#fffdf8;border:1px solid #e6ddcc;border-radius:22px;box-shadow:0 18px 48px rgba(73,57,29,.08)}
+.demo-banner{display:flex;align-items:flex-start;gap:13px;margin-bottom:26px;padding:15px 17px;background:#fff5e4;border:1px solid #ead7b4;border-radius:14px;color:#674c22}
+.availability-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#ead5aa;color:#5d451e;font-weight:800}
+.demo-banner strong{display:block;font-size:14px}
+.demo-banner p{margin:4px 0 0;font-size:13px;line-height:1.8;color:#705d3e}
+.complaint-demo-form{max-width:740px;margin:0 auto}
+.form-heading{margin-bottom:22px}
+.form-heading h2{margin:5px 0;color:#243c32;font-size:24px;line-height:1.5}
+.form-heading .muted{margin:0;color:#657168;font-size:13px}
+.form-field{margin:19px 0}
+.complaint-demo-form label{display:block;margin-bottom:8px;color:#293f35;font-size:14px;font-weight:700}
+.complaint-demo-form label span{color:#9a6a2b}
+.complaint-demo-form select,.complaint-demo-form textarea{display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #cfc5b2;border-radius:11px;background:#fff;color:#263c34;font:inherit;font-size:15px;line-height:1.7}
+.complaint-demo-form textarea{min-height:170px;resize:vertical}
+.complaint-demo-form select:focus-visible,.complaint-demo-form textarea:focus-visible,.privacy-confirm input:focus-visible{outline:3px solid #b98b45;outline-offset:2px}
+.complaint-demo-form textarea::placeholder{color:#7b837b;opacity:1}
+.field-meta{display:flex;justify-content:space-between;gap:12px;margin-top:6px;color:#657168;font-size:12px}
+.privacy-confirm{display:flex!important;align-items:flex-start;gap:11px;margin:23px 0 16px!important;padding:15px;background:#f7f3e9;border:1px solid #e6dcc8;border-radius:12px;line-height:1.8}
+.privacy-confirm input{width:21px;height:21px;flex:0 0 21px;margin:3px 0 0;accent-color:#80602f}
+.privacy-confirm span{font-weight:500!important;color:#394b40!important}
+.demo-submit{width:100%;min-height:54px;margin-top:4px;background:#d8b36e;color:#273a30;font-size:15px}
+.demo-submit:hover{background:#e4c487}
+.form-status{margin-top:15px;padding:13px 15px;border-radius:11px;background:#edf4eb;border:1px solid #c7d9c3;color:#2d5836;font-size:14px;line-height:1.8}
+.form-status:empty{display:none}
+.form-footnote{margin:15px 0 0;color:#657168;font-size:12px;line-height:1.9;text-align:center}
+.privacy-panel{display:flex;gap:16px;margin-top:22px;padding:22px;background:#f1eadb;border:1px solid #e2d4b8;border-radius:18px}
+.privacy-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#e3d1ad;color:#634b24;font-size:24px}
+.privacy-panel h2{margin:0 0 8px;color:#394537;font-size:18px}
+.privacy-panel ul{margin:0;padding-right:19px;color:#536052;font-size:13px;line-height:2}
+.separate-survey{margin-top:28px;text-align:center;color:#59665d;font-size:14px}
+.button-secondary{min-height:46px;margin-top:5px;border:1px solid #c8b58f;background:#fffdf8;color:#584628}
+.complaints-page :is(a,button,select,textarea,input){scroll-margin-top:90px}
+@media(max-width:650px){
+ .complaints-header{padding-inline:16px}
+ .back-home{font-size:12px;padding-inline:10px}
+ .complaints-page{width:min(100% - 24px,620px);padding:30px 0 52px}
+ .complaints-intro{padding-inline:5px}
+ .complaints-intro>p{font-size:14px}
+ .intro-points{gap:7px 13px;font-size:12px}
+ .complaints-panel{padding:16px 13px;border-radius:17px}
+ .demo-banner{padding:12px;gap:9px}
+ .demo-banner strong{font-size:13px}
+ .demo-banner p{font-size:12px}
+ .form-heading h2{font-size:21px}
+ .complaint-demo-form select,.complaint-demo-form textarea{font-size:16px}
+ .privacy-panel{padding:16px;gap:11px}
+ .privacy-icon{flex-basis:36px;width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.complaints-body *{scroll-behavior:auto!important;transition:none!important}}
