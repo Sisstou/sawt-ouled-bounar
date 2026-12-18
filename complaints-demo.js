@@ -1,19 +1,29 @@
-/* Local-only interaction for the complaints design prototype.
- * Deliberately contains no fetch/XHR, storage, cookies, analytics or tracking.
- */
+/* Local-only preview behavior. No network, storage, cookies or analytics. */
 (() => {
   const form = document.getElementById("complaintDemoForm");
   const status = document.getElementById("demoStatus");
-  if (!form || !status) return;
+  const description = document.getElementById("description");
+  const charCount = document.getElementById("charCount");
+  if (!form || !status || !description || !charCount) return;
+
+  const updateCount = () => {
+    charCount.textContent = `${description.value.length} / 1000`;
+  };
+
+  description.addEventListener("input", updateCount);
+  updateCount();
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    status.textContent = "";
+    status.className = "form-status";
+
     if (!form.reportValidity()) return;
 
-    status.className = "form-status success";
     status.textContent =
-      "تم اختبار النموذج بنجاح. هذه رسالة تجريبية فقط: لم يُرسل البلاغ ولم يُحفظ أي نص، ولم يُنشأ رقم متابعة. استقبال البلاغات الحقيقية ما زال غير مفعّل.";
+      "اكتملت معاينة النموذج بنجاح. للتوضيح: لم يُرسل أي بلاغ ولم يُحفظ أي نص، ولم يُنشأ رقم متابعة. استقبال البلاغات الحقيقية غير مفعّل حالياً.";
     form.reset();
+    updateCount();
     status.focus();
   });
 })();
