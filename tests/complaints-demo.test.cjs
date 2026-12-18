@@ -13,12 +13,12 @@ test('complaints page is Arabic RTL and presents the approved issue-intake flow'
   assert.match(html, /أوصل انشغالك إلينا/);
   assert.match(html, /منطقة والموضوع|اختر المنطقة والموضوع/);
   assert.match(html, /وصفاً عاماً/);
-  assert.match(html, /لا ترسل بلاغات حقيقية|لا ترسل بلاغاً حقيقياً/);
+  assert.match(html, /استقبال البلاغات النصية متاح/);
 });
 
 test('the public Google Form is embedded and has a direct fallback link', () => {
   const html = read('complaints.html');
-  const form = 'https://docs.google.com/forms/d/e/1FAIpQLScEVqoXxWN7yKLHX_lhgrqW07izBWd8kiJzXE5p2G0vj7nRhg/viewform';
+  const form = 'https://docs.google.com/forms/d/e/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w/viewform';
   assert.ok(html.includes(form + '?embedded=true'));
   assert.ok(html.includes('title="نموذج إرسال انشغال سكان حي أولاد بونار"'));
   assert.ok(html.includes('href="' + form + '"'));
@@ -38,11 +38,11 @@ test('the public page does not introduce direct identifiers or attachments', () 
 
 test('the intake disclosure explains review, external processing and restricted response storage', () => {
   const html = read('complaints.html');
-  assert.match(html, /نسخة اختبار عامة — لا ترسل بلاغات حقيقية/);
-  assert.match(html, /جدول الاختبار خاصاً بالإدارة/);
+  assert.match(html, /استقبال البلاغات النصية متاح/);
+  assert.match(html, /سجل خاص بالإدارة/);
   assert.match(html, /لا تُنشر الردود تلقائياً/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
-  assert.match(html, /لا تستخدم هذه النسخة للاعتماد عليها في بلاغ حقيقي/);
+  assert.match(html, /لا يعني تدخلاً فورياً/);
 });
 
 test('the old local demo submission script is not loaded by the public page', () => {
@@ -62,5 +62,5 @@ test('privacy copy discourages personal details and promises administrative revi
   const html = read('complaints.html');
   assert.match(html, /لا تذكر أسماء أشخاص/);
   assert.match(html, /لا يكتب عنواناً سكنياً دقيقاً|لا تكتب عنواناً سكنياً دقيقاً/);
-  assert.match(html, /لم يتم بعد اختبار دورة الإرسال والحفظ كاملةً/);
+  assert.match(html, /تخضع الردود للمراجعة الإدارية/);
 });
