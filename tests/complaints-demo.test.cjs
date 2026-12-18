@@ -11,65 +11,56 @@ test('complaints page is Arabic RTL and presents the approved issue-intake flow'
   const html = read('complaints.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /أوصل انشغالك إلينا/);
-  assert.match(html, /منطقة الانشغال/);
-  assert.match(html, /مجال الانشغال/);
-  assert.match(html, /وصف الانشغال/);
-  assert.match(html, /لن يُنشر أي انشغال تلقائياً/);
+  assert.match(html, /منطقة والموضوع|اختر المنطقة والموضوع/);
+  assert.match(html, /وصفاً عاماً/);
+  assert.match(html, /استقبال البلاغات النصية متاح/);
 });
 
-test('the area selector contains the eight approved neighborhood areas', () => {
+test('the public Google Form is embedded and has a direct fallback link', () => {
   const html = read('complaints.html');
-  for (const area of ['الوسط', 'الساحلية', 'الشرقية', 'الغربية', 'العليا', 'السفلى', 'طوالبية', 'لاكريك']) {
-    assert.ok(html.includes(`<option value="${area}">${area}</option>`), `missing area: ${area}`);
-  }
+  const form = 'https://docs.google.com/forms/d/e/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w/viewform';
+  assert.ok(html.includes(form + '?embedded=true'));
+  assert.ok(html.includes('title="نموذج بلاغات سكان حي أولاد بونار"'));
+  assert.ok(html.includes('href="' + form + '"'));
+  assert.match(html, /loading="lazy"/);
+  assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.match(html, /rel="noopener noreferrer"/);
 });
 
-test('the category selector contains only the first-phase issue categories', () => {
+test('the public page does not introduce direct identifiers or attachments', () => {
   const html = read('complaints.html');
-  for (const category of ['الطرقات والأرصفة', 'الإنارة العمومية', 'النظافة والنفايات', 'مياه الشرب', 'الصرف الصحي', 'النقل والمواصلات', 'التهيئة والعمران', 'أخرى']) {
-    assert.ok(html.includes(`<option value="${category}">${category}</option>`), `missing category: ${category}`);
-  }
-});
-
-test('the public form collects no direct identifiers, precise address or attachments', () => {
-  const html = read('complaints.html');
-  assert.doesNotMatch(html, /type="tel"|type="email"|name="phone"|name="email"|name="address"|type="file"|name="title"|id="title"/i);
-  assert.match(html, /name="area"/);
-  assert.match(html, /name="category"/);
-  assert.match(html, /name="description"/);
-  assert.match(html, /maxlength="1000"/);
-  assert.match(html, /minlength="20"/);
+  assert.doesNotMatch(html, /type=["'](?:tel|email|file)["']/i);
+  assert.doesNotMatch(html, /name=["'](?:phone|email|address|title)["']/i);
+  assert.match(html, /لا يطلب النموذج الاسم أو رقم الهاتف أو البريد الإلكتروني/);
   assert.match(html, /لا تكتب عنواناً سكنياً دقيقاً/);
   assert.match(html, /الصور والفيديو غير متاحين/);
 });
 
-test('the prototype is explicitly disabled for real submissions and fails closed', () => {
+test('the intake disclosure explains review, external processing and restricted response storage', () => {
   const html = read('complaints.html');
-  assert.match(html, /استقبال البلاغات الحقيقية غير مفعّل/);
-  assert.match(html, /لن يتم إرسال أي نص أو حفظه/);
-  assert.doesNotMatch(html, /\sonsubmit\s*=/i);
-  assert.doesNotMatch(html, /<form[^>]+(?:action|method)=/i);
-  const script = read('complaints-demo.js');
-  assert.match(script, /event\.preventDefault\(\)/);
-  assert.match(script, /لم يُرسل أي بلاغ ولم يُحفظ أي نص/);
-  assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|indexedDB/i);
+  assert.match(html, /استقبال البلاغات النصية متاح/);
+  assert.match(html, /سجل خاص بالإدارة/);
+  assert.match(html, /تخضع الردود للمراجعة الإدارية ولا تُنشر تلقائياً/);
+  assert.match(html, /قد تعالج Google بيانات تقنية/);
+  assert.match(html, /لا يعني تدخلاً فورياً/);
 });
 
-test('the prototype has an accessible character counter and mobile-friendly controls', () => {
+test('the old local demo submission script is not loaded by the public page', () => {
   const html = read('complaints.html');
+  assert.doesNotMatch(html, /complaints-demo\.js|complaintDemoForm|demoStatus/);
+  assert.doesNotMatch(html, /<form\b[^>]*>/i);
+});
+
+test('the complaints layout retains responsive and visible keyboard-focus styling', () => {
   const css = read('complaints.css');
-  const script = read('complaints-demo.js');
-  assert.match(html, /id="charCount" aria-live="polite"/);
-  assert.match(html, /id="demoStatus" role="status" aria-live="polite"/);
-  assert.match(script, /description\.addEventListener\("input", updateCount\)/);
   assert.match(css, /@media\(max-width:650px\)/);
-  assert.match(css, /min-height:54px/);
   assert.match(css, /:focus-visible/);
+  assert.match(css, /complaint-form-embed iframe/);
 });
 
-test('privacy copy avoids claiming control over browser-managed temporary state', () => {
+test('privacy copy discourages personal details and promises administrative review', () => {
   const html = read('complaints.html');
-  assert.match(html, /لا نطلب الاسم أو رقم الهاتف أو البريد الإلكتروني/);
   assert.match(html, /لا تذكر أسماء أشخاص/);
-  assert.match(html, /لن يُنشر أي انشغال تلقائياً/);
+  assert.match(html, /لا يكتب عنواناً سكنياً دقيقاً|لا تكتب عنواناً سكنياً دقيقاً/);
+  assert.match(html, /تخضع الردود للمراجعة الإدارية/);
 });

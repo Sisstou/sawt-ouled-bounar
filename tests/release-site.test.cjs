@@ -11,6 +11,9 @@ test('public homepage is Arabic RTL and includes the approved first-release sect
   for (const id of ['home', 'priorities', 'participate', 'about']) assert.match(html, new RegExp('id="' + id + '"'));
   assert.match(html, /https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA/);
   assert.match(html, /استبيان السكان · 16 سؤالاً/);
+  assert.match(html, /aria-label="تسجيل انشغال عبر النموذج النصي"/);
+  assert.match(html, /استقبال الانشغالات النصية متاح/);
+  assert.doesNotMatch(html, /تسجيل انشغال \(قريباً\)|قيد التفعيل/);
 });
 
 test('priority cards are informational and not fake reports', () => {
@@ -20,21 +23,19 @@ test('priority cards are informational and not fake reports', () => {
   assert.doesNotMatch(html, /id="issueForm"|id="trackingForm"|DEMO-00/);
 });
 
-test('complaints page is an Arabic text-only local demo with real intake disabled', () => {
+test('complaints page embeds the public text-only Google Form without collecting personal fields', () => {
   const html = read('complaints.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
-  assert.match(html, /استقبال البلاغات الحقيقية غير مفعّل/);
-  assert.match(html, /تجربة النموذج/);
-  assert.match(html, /الصور والفيديو غير متاحين/);
-  assert.match(html, /لن يتم إرسال أي نص أو حفظه/);
-  assert.match(html, /autocomplete="off"/);
+  assert.match(html, /استقبال البلاغات النصية متاح/);
+  assert.match(html, /docs\.google\.com\/forms\/d\/e\/1FAIpQLSeO8n1m7mnr3Y2kHaa5gS2x1rqKsdH_KY51bjqdTdwEmqTJ8w\/viewform\?embedded=true/);
+  assert.match(html, /title="نموذج بلاغات سكان حي أولاد بونار"/);
+  assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.match(html, /لا يطلب النموذج الاسم أو رقم الهاتف أو البريد الإلكتروني/);
+  assert.match(html, /سجل خاص بالإدارة/);
+  assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.doesNotMatch(html, /type=["'](?:file|email|tel)["']/i);
   assert.doesNotMatch(html, /name=["'](?:name|phone|email|address)["']/i);
-  assert.doesNotMatch(html, /<form\b[^>]*(?:action|method)=/i);
-  const script = read('complaints-demo.js');
-  assert.match(script, /event\.preventDefault\(\)/);
-  assert.match(script, /لم يُرسل أي بلاغ ولم يُحفظ أي نص/);
-  assert.doesNotMatch(script, /fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|indexedDB/i);
+  assert.doesNotMatch(html, /complaints-demo\.js|complaintDemoForm|demoStatus/);
 });
 
 test('mobile navigation uses accessible state and no storage or network submission', () => {
