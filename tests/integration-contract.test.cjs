@@ -84,7 +84,8 @@ test('eyebrow text uses a higher-contrast color on light backgrounds', () => {
 
 test('deferred demo features are not advertised in the public navigation', () => {
   const html = read('index.html');
-  assert.doesNotMatch(html, /#tracking|#news|#services|#statistics|متابعة تجريبية|سجّل انشغالك/);
+  assert.doesNotMatch(html, /#tracking|#news|#statistics|متابعة تجريبية|سجّل انشغالك/);
+  assert.match(html, /href="#services">دليل الخدمات/);
   assert.match(html, /href="#participate">الاستبيان/);
 });
 
