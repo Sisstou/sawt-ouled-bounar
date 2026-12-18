@@ -13,7 +13,7 @@ test('complaints page is Arabic RTL and presents the approved issue-intake flow'
   assert.match(html, /أوصل انشغالك إلينا/);
   assert.match(html, /منطقة والموضوع|اختر المنطقة والموضوع/);
   assert.match(html, /وصفاً عاماً/);
-  assert.match(html, /لا تُنشر تلقائياً|لا يُنشر أي انشغال تلقائياً|تخضع الردود للمراجعة الإدارية/);
+  assert.match(html, /لا ترسل بلاغات حقيقية|لا تُرسل بلاغاً حقيقياً/);
 });
 
 test('the public Google Form is embedded and has a direct fallback link', () => {
@@ -38,9 +38,9 @@ test('the public page does not introduce direct identifiers or attachments', () 
 
 test('the intake disclosure explains review, external processing and restricted response storage', () => {
   const html = read('complaints.html');
-  assert.match(html, /استقبال البلاغات النصية مفعّل/);
-  assert.match(html, /جدول خاص بالإدارة/);
-  assert.match(html, /لا تُنشر تلقائياً/);
+  assert.match(html, /نسخة اختبار عامة — لا ترسل بلاغات حقيقية/);
+  assert.match(html, /جدول اختبار خاص بالإدارة/);
+  assert.match(html, /لا تُنشر الردود تلقائياً/);
   assert.match(html, /قد تعالج Google بيانات تقنية/);
   assert.match(html, /لا تستخدم النموذج لطلب تدخل عاجل/);
 });
@@ -62,5 +62,5 @@ test('privacy copy discourages personal details and promises administrative revi
   const html = read('complaints.html');
   assert.match(html, /لا تذكر أسماء أشخاص/);
   assert.match(html, /لا يكتب عنواناً سكنياً دقيقاً|لا تكتب عنواناً سكنياً دقيقاً/);
-  assert.match(html, /تخضع الردود للمراجعة الإدارية/);
+  assert.match(html, /لم يتم بعد اختبار دورة الإرسال والحفظ كاملةً/);
 });
