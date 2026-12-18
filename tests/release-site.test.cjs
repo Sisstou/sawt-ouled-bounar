@@ -68,3 +68,14 @@ test('links opened in a new tab include reverse-tabnabbing protections when pres
     assert.ok(tokens.includes('noreferrer'), 'new-tab link must include rel=noreferrer');
   }
 });
+
+test('public homepage does not load third-party font services', () => {
+  const html = read('index.html');
+  const resourceHosts = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)]
+    .map(([, value]) => value)
+    .filter((value) => /^https?:\/\//i.test(value))
+    .map((value) => new URL(value).hostname.toLowerCase());
+
+  assert.equal(resourceHosts.some((host) => host === 'fonts.googleapis.com'), false);
+  assert.equal(resourceHosts.some((host) => host === 'fonts.gstatic.com'), false);
+});
