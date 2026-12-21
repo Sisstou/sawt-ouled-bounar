@@ -9,7 +9,7 @@ test('public homepage is Arabic RTL and includes the approved first-release sect
   const html = read('index.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
   for (const id of ['home', 'priorities', 'participate', 'about']) assert.match(html, new RegExp('id="' + id + '"'));
-  assert.match(html, /https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA/);
+  assert.ok(html.includes('https://forms.gle/7Urq2sMsp8pBR7FRA'));
   assert.match(html, /استبيان السكان · 16 سؤالاً/);
   assert.match(html, /aria-label="تسجيل انشغال عبر النموذج النصي"/);
   assert.match(html, /استقبال الانشغالات النصية متاح/);
