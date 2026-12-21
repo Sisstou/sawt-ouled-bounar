@@ -81,7 +81,7 @@ test('services directory is an empty verified-only placeholder', () => {
 test('public pages do not request third-party font services', () => {
   for (const page of ['index.html', 'complaints.html']) {
     const html = read(page);
-    assert.doesNotMatch(html, /fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/);
+    assert.doesNotMatch(html, /fonts\.googleapis\\.com|fonts\.gstatic\\.com/);
   }
 });
 
@@ -90,5 +90,5 @@ test('homepage retains privacy-conscious GA4 without custom report-content event
   assert.match(html, /G-JC7SY14QER/);
   assert.match(html, /allow_google_signals: false/);
   assert.match(html, /allow_ad_personalization_signals: false/);
-  assert.doesNotMatch(html, /gtag\\(['"]event['"],[^)]*(?:complaint|report|description)/i);
+  assert.doesNotMatch(html, /gtag\(['"]event['"],[^)]*(?:complaint|report|description)/i);
 });
