@@ -9,7 +9,8 @@ test('public homepage is Arabic RTL and includes the approved first-release sect
   const html = read('index.html');
   assert.match(html, /<html lang="ar" dir="rtl">/);
   for (const id of ['home', 'priorities', 'participate', 'about']) assert.match(html, new RegExp('id="' + id + '"'));
-  assert.match(html, /https:\/\/forms\.gle\/7Urq2sMsp8pBR7FRA/);
+  const hrefs = [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.some((href) => href === 'https://forms.gle/7Urq2sMsp8pBR7FRA'));
   assert.match(html, /استبيان السكان · 16 سؤالاً/);
   assert.match(html, /aria-label="تسجيل انشغال عبر النموذج النصي"/);
   assert.match(html, /استقبال الانشغالات النصية متاح/);
@@ -67,4 +68,31 @@ test('links opened in a new tab include reverse-tabnabbing protections when pres
     assert.ok(tokens.includes('noopener'), 'new-tab link must include rel=noopener');
     assert.ok(tokens.includes('noreferrer'), 'new-tab link must include rel=noreferrer');
   }
+});
+
+
+test('services directory is an empty verified-only placeholder', () => {
+  const html = read('index.html');
+  assert.match(html, /id="services"/);
+  assert.match(html, /لم تُنشر إدراجات بعد/);
+  assert.match(html, /قيد الإعداد/);
+  assert.doesNotMatch(html, /class="service-card"/);
+});
+
+test('public pages do not request third-party font services', () => {
+  const fontHosts = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
+  for (const page of ['index.html', 'complaints.html', 'styles.css']) {
+    const html = read(page);
+    const urls = html.match(/(?:https?:)?\/\/[^\s"'<>()]+/gi) ?? [];
+    assert.deepEqual(urls.filter((u) => URL.canParse(u, 'https://site.invalid') &&
+      fontHosts.has(new URL(u, 'https://site.invalid').hostname)), []);
+  }
+});
+
+test('homepage retains privacy-conscious GA4 without custom report-content events', () => {
+  const html = read('index.html');
+  assert.match(html, /G-JC7SY14QER/);
+  assert.match(html, /allow_google_signals: false/);
+  assert.match(html, /allow_ad_personalization_signals: false/);
+  assert.doesNotMatch(html, /gtag\(['"]event['"],[^)]*(?:complaint|report|description)/i);
 });
