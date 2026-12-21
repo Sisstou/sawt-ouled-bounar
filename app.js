@@ -1,5 +1,6 @@
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
+const mobileMenuQuery = window.matchMedia("(max-width: 650px)");
 
 function setMenuOpen(isOpen) {
   if (!menuToggle || !mainNav) return;
@@ -16,7 +17,7 @@ menuToggle?.addEventListener("click", () => {
 mainNav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     setMenuOpen(false);
-    if (window.matchMedia("(max-width: 650px)").matches) {
+    if (mobileMenuQuery.matches) {
       const href = link.getAttribute("href") || "";
       const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
       if (target) {
@@ -25,6 +26,20 @@ mainNav?.querySelectorAll("a").forEach((link) => {
       }
     }
   });
+});
+
+mobileMenuQuery.addEventListener?.("change", (event) => {
+  if (!event.matches) setMenuOpen(false);
+});
+
+document.addEventListener("click", (event) => {
+  if (
+    mainNav?.classList.contains("open") &&
+    !mainNav.contains(event.target) &&
+    !menuToggle?.contains(event.target)
+  ) {
+    setMenuOpen(false);
+  }
 });
 
 document.addEventListener("keydown", (event) => {
