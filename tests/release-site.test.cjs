@@ -80,9 +80,12 @@ test('services directory is an empty verified-only placeholder', () => {
 });
 
 test('public pages do not request third-party font services', () => {
+  const fontHosts = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
   for (const page of ['index.html', 'complaints.html']) {
     const html = read(page);
-    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+    const urls = html.match(/(?:https?:)?\/\/[^\s"'<>()]+/gi) ?? [];
+    assert.deepEqual(urls.filter((u) => URL.canParse(u, 'https://site.invalid') &&
+      fontHosts.has(new URL(u, 'https://site.invalid').hostname)), []);
   }
 });
 
